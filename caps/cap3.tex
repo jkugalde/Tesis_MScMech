@@ -2,11 +2,11 @@
 
 \section{Flujo de trabajo}
 
-El objetivo de este trabajo es la evaluación experimental de la fabricación aditiva de piezas de titanio mediante CSAM. Para tales efectos, el flujo de trabajo general requiere de un sistema de movimiento robotizado o CNC, estrategias de deposición definidas, y metodologías de evaluación apropiadas.
+El objetivo de este trabajo es la evaluación experimental de la FA de piezas casi finales mediante CSAM. Para tales efectos, el flujo de trabajo general requiere de un sistema de movimiento robotizado o CNC, estrategias de deposición definidas, y metodologías de evaluación apropiadas.
 
-Dado que la infraestructura de la Universidad de Chile no cuenta con sistemas de CS con más de tres ejes de libertad, y considerando que el estado del arte fundamenta la variación del ángulo de deposición como un parámetro relevante para la exploración aditiva, se plantea implementar un sistema de CSAM a partir de la adaptación de una máquina CNC y su integración con los componentes de CS disponibles. La caracterización de este sistema integrado, junto con la de los materiales de trabajo, constituye la primera etapa del flujo propuesto. Esta etapa concluye con la determinación de los rangos para los parámetros operativos y para los parámetros de hardware, condicionado a la verificación de deposición viable sobre sustrato plano.
+Dado que la infraestructura de la Universidad de Chile no cuenta con sistemas de CS con más de tres ejes de libertad, y considerando que el estado del arte fundamenta la variación del ángulo de deposición como un parámetro relevante para la exploración aditiva, se plantea implementar un sistema de CSAM a partir de la adaptación de una máquina CNC y su integración con los componentes de CS disponibles. La caracterización de este sistema integrado, junto con la de los materiales de trabajo, constituye la primera etapa del flujo propuesto. Esta etapa concluye con la determinación de los rangos para los PO y para los PH, condicionado a la verificación de deposición viable sobre sustrato plano.
 
-A partir de ello, la etapa 2 inicia la exploración experimental mediante la caracterización de trazos monocapa. En esta etapa se abordan aspectos como el perfil de deposición, la compensación angular, el solapamiento entre trazos adyacentes y las trayectorias curvilíneas, con el objetivo de optimizar la construcción de paredes homogéneas y definir la resolución espacial del proceso.
+A partir de ello, la etapa 2 inicia la exploración experimental mediante la caracterización de trazos monocapa. En esta etapa se abordan aspectos como el PD, la compensación angular, el solapamiento entre trazos adyacentes y las trayectorias curvilíneas, con el objetivo de optimizar la construcción de paredes homogéneas y definir la resolución espacial del proceso.
 
 En la etapa 3 se estudia la construcción por capas sucesivas sobre depósitos previos, buscando estrategias que permitan mantener una estructura de pared homogénea y dimensionalmente estable a medida que se avanza en la dirección $Z$. De este modo, se establecen los parámetros que habilitan la fabricación de geometrías tridimensionales elementales, así como sus limitaciones inherentes. Estas geometrías primitivas se fabrican y se iteran, tanto en diseño como en parámetros de proceso, hasta obtener resultados morfológicamente aceptables y un proceso repetible.
 
@@ -60,26 +60,26 @@ La conversión de esta máquina para uso en CS requiere dos adaptaciones princip
 
 \subsubsection{Calefactor de gases}
 
-El calefactor de gases es de fabricación propia. Consiste en una estructura tubular de acero inoxidable con dos cámaras concéntricas: el gas ingresa radialmente hacia la cámara 1, y fluye axialmente hasta la entrada de la cámara 2 y luego hasta la salida, donde se conecta con la tobera mediante una rosca NPT 1/4 hembra. En la cámara interior se aloja un calefactor eléctrico tipo barra de 1~kW monofásico con disipadores anulares adosados mediante prisioneros, los cuales además cuentan con perforaciones para el paso del flujo de gas. Esta configuración de doble cámara permite mantener la superficie exterior del calefactor refrigerada, reduciendo el riesgo térmico sobre los componentes cercanos.
+El calefactor de gases es de fabricación propia. Consiste en una estructura tubular de acero inoxidable con dos cámaras concéntricas: el gas ingresa radialmente hacia la cámara 1, y fluye axialmente hasta la entrada de la cámara 2 y luego hasta la salida, donde se conecta con la tobera mediante una rosca NPT 1/4 hembra. En la cámara interior se aloja un calefactor eléctrico de inmersión de 2 kW monofásico. Esta configuración de doble cámara permite mantener la superficie exterior del calefactor refrigerada, reduciendo el riesgo térmico sobre los componentes cercanos.
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.9\linewidth]{imgs/kalefa.png}
-	\caption[Modelo 3D para calefactor de 1kW ]{Modelo 3D para calefactor de 1kW a) vista isométrica b) vista en corte}
+	\caption[Modelo 3D para calefactor de 2kW ]{Modelo 3D para calefactor de 2kW a) vista isométrica b) vista en corte}
 	\label{fig:kalefa}
 \end{figure}
 
-El control de temperatura se implementa mediante un controlador PID digital comercial modelo \textbf{[COMPLETAR: modelo PID]}, que opera a través de un relé de estado sólido. La temperatura de proceso se mide con una termocupla tipo K modelo \textbf{[COMPLETAR: modelo termocupla]}, dispuesta radialmente en la salida del calefactor, aguas arriba de la tobera. De este modo, la variable controlada es la temperatura del gas en la entrada de la tobera, lo cual constituye la temperatura de estancamiento $T_0$ del proceso.
+El control de temperatura se implementa mediante un controlador PID digital comercial, que opera a través de un relé de estado sólido. La temperatura de proceso se mide con una termocupla tipo K, dispuesta radialmente en la salida del calefactor, aguas arriba de la tobera. De este modo, la variable controlada es la temperatura del gas en la entrada de la tobera, lo cual constituye la temperatura de estancamiento $T_0$ del proceso.
 
 \subsubsection{Gases de proceso}
 
-El gas portador utilizado es nitrógeno (N\textsubscript{2}) con una pureza del \textbf{[COMPLETAR: \%]} por ciento. El suministro se realiza desde dos cilindros de \textbf{[COMPLETAR: volumen]} litros a una presión máxima de \textbf{[COMPLETAR: presión]} bar, cada uno equipado con manómetro y regulador de presión independiente. Los dos cilindros operan en líneas separadas: uno suministra el gas portador principal al calefactor, y el otro alimenta el gas de arrastre del alimentador de polvos. Esta separación permite controlar de forma independiente la presión de proceso y la tasa de inyección de partículas.
+El gas portador utilizado es nitrógeno (N\textsubscript{2}) con una pureza del 99.9$\%$ por ciento (comercialmente puro). El suministro se realiza desde dos cilindros de 9 $m^{3}$, implicando una presión máxima de CALETA DE bar, cada uno equipado con manómetro y regulador de presión independiente. Los dos cilindros operan en líneas separadas: uno suministra el gas portador principal al calefactor, y el otro alimenta el gas de arrastre del alimentador de polvos. Esta separación permite controlar de forma independiente la presión de proceso y la tasa de inyección de partículas.
 
-El calefactor requiere un pre-calentamiento antes de iniciar la operación de CS, para lo cual se hace circular aire a presión desde un compresor para ahorrar costos. El cambio hacia el gas de proceso se hace manualmente a través de una válvula de 3 posiciones.
+El calefactor requiere un pre-calentamiento antes de iniciar la operación de CS, para lo cual se hace circular aire a presión desde un compresor, para ahorrar costos. El cambio hacia el gas de proceso se hace manualmente a través de una válvula de 3 posiciones.
 
 \subsubsection{Alimentador de polvos}
 
-El alimentador de polvos utilizado es un modelo PF-SB-2855 de marca \textit{Metallizing Equipment Co}, el cual opera mediante disco rotatorio para regular la tasa de alimentación (Figura \ref{fig:alim}). Este equipo se conecta a uno de los tanques de N2, su presión máxima de operación es de 2.5 bar, cuenta con un rotámetro de hasta 32 SLPM (\textit{standard liter per minute}).
+El alimentador de polvos utilizado es un modelo PF-SB-2855 de marca \textit{Metallizing Equipment Co}, el cual opera mediante disco rotatorio para regular la tasa de alimentación (Figura \ref{fig:alim}). Este equipo se conecta a uno de los tanques de N2, su presión máxima de operación es de 10 bar, cuenta con un rotámetro de hasta 32 SLPM (\textit{standard liter per minute}).
 
 \begin{figure}[h!]
 	\centering
@@ -100,9 +100,9 @@ A partir del trabajo de Cerda et al., se fabricaron dos toberas convergente-dive
 	\label{fig:toberas}
 \end{figure}
 
-Las toberas disponen de una entrada tipo downstream para la inyección de polvo; en caso de que esta configuración no resulte efectiva, se contempla la alternativa de emplear la entrada upstream. La entrada que no se utiliza queda sellada mediante un prisionero y sellante. Adicionalmente, y en caso de que se use la entrada upstream, se plantea conectar una termocupla en la entrada downstream con el fin de obtener una estimación más precisa de la temperatura de remanso $T_{0}$.
+Las toberas disponen de una entrada tipo downstream para la inyección de polvo; en caso de que esta configuración no resulte efectiva, se contempla la alternativa de emplear la entrada upstream. La entrada que no se utiliza queda sellada mediante un prisionero y cinta de teflón. Adicionalmente, y en caso de que se use la entrada upstream, se plantea conectar una termocupla en la entrada downstream con el fin de obtener una estimación más precisa de la temperatura de estancamiento $T_{0}$.
 
-La diferencia principal entre las dos toberas radica en la presencia de una sección de barril en la tobera T2: esta extensión downstream de la sección divergente aumenta el tiempo de residencia de las partículas en el jet, favoreciendo la transferencia de momentum y de calor desde el gas hacia las partículas, y permitiendo un mejor desarrollo y estabilización del flujo. En consecuencia, se espera que la tobera con barril produzca mayores velocidades de impacto y temperaturas de partícula. Por otro lado, la sección de barril puede incrementar las pérdidas energéticas por fricción y presentar mayor desgaste por erosión en operación prolongada.La tobera T1, al carecer de barril, presenta una longitud total menor, lo que podría reducir la dispersión radial del jet y disminuir el diámetro efectivo del punto de deposición (\textit{spot}). 
+La diferencia principal entre las dos toberas radica en la presencia de una sección de barril en la tobera T2: esta extensión downstream de la sección divergente aumenta el tiempo de residencia de las partículas en el jet, favoreciendo la transferencia de momentum y de calor desde el gas hacia las partículas, y permitiendo un mejor desarrollo y estabilización del flujo. En consecuencia, se espera que la tobera con barril produzca mayores velocidades de impacto y temperaturas de partícula. Por otro lado, la sección de barril puede incrementar las pérdidas energéticas por fricción y presentar mayor desgaste por erosión en operación prolongada. La tobera T1, al carecer de barril, presenta una longitud total menor, lo que podría reducir la dispersión radial del jet y disminuir el diámetro efectivo del punto de deposición (\textit{spot}). 
 
 \begin{table}[h]
 	\centering
@@ -137,22 +137,11 @@ A continuación se describen cada una de ellas de acuerdo a la numeración en la
 	\label{montfinal}
 \end{figure}
 
-\textbf{1)} En la salida del calefactor se instala una extensión tubular de bronce cuya 
-función es aumentar la distancia entre el cuerpo principal del calefactor y 
-la estructura de la máquina CNC, reduciendo así los efectos de transferencia 
-de calor por radiación. Esta extensión se ancla a la máquina mediante el 
-conjunto de soportes mostrado en la Figura~\ref{fig:carro}, sincronizando 
-sus movimientos con los ejes $X$ y $Z$. En este mismo conjunto se monta una 
-pieza portadora de un imán permanente, cuya función es activar el sensor de 
-fin de carrera del eje $Z$ en la posición de referencia.
 
-
-
-\textbf{2)} Dado que la masa del calefactor es significativa en relación a la capacidad 
-de carga del cabezal de la Pocket NC, se incorporó un apoyo rodante en la 
-parte posterior del calefactor. Este consiste en soportes de acero 
-inoxidable, un perfil de aluminio de sección T-slot 3030 y un rodamiento 
-axial, permitiendo que el calefactor deslice libremente sobre la mesa de 
+\textbf{1)} Dado que la masa del calefactor es considerable en relación a la capacidad 
+de carga del cabezal de la Pocket NC (y además genera volteo), se incorporó un apoyo rodante en la parte posterior del calefactor. Este consiste en soportes de acero 
+inoxidable cortado en láser, perfiles de aluminio T-slot 3030 y un par rodamientos
+axiales, permitiendo que el calefactor deslice libremente sobre la mesa de 
 trabajo sin sobrecargar el cabezal.
 
 
@@ -163,17 +152,16 @@ trabajo sin sobrecargar el cabezal.
 	\label{fig:carro}
 \end{figure}
 
-\textbf{3)} Sobre la mesa de trabajo se montan piezas circulares de soporte que cumplen 
-dos funciones: fijar el sustrato mediante patrones de apernadura, y canalizar 
-el flujo de gas y material particulado no adherido hacia la parte posterior 
-del espacio de trabajo, donde es capturado por el sistema de extracción (Figura \ref{fig:parte2}). Los anclajes al eje B de la máquina están espaciados de la base perforada a través de separadores de bronce con rosca.
-
-\textbf{4)}Para confinar el flujo de gases y polvo, el espacio de trabajo se encierra 
+\textbf{2)}Para confinar el flujo de gases y polvo, el espacio de trabajo se encierra 
 mediante un fuelle de silicona fabricado a medida. El material empleado es 
 silicona de alta temperatura (hasta \SI{290}{\celsius}) de la marca 
 Smooth-On, la cual combina resistencia térmica con alta elasticidad, 
 permitiendo el desplazamiento libre de la tobera sobre el sustrato sin 
 comprometer el sellado del espacio.
+
+\textbf{3)} Sobre el espacio de trabajo se montan piezas circulares de acero, la primera fija al fuelle al eje B de rotación, mientras que la segunda, se fija encima de la primera pieza mediante separadores de bronce hexagonales y pernos. Como se observa en la Figura \ref{fig:parte2} la segunda pieza se transforma en la superficie de trabajo, los orificios permiten no solo la evacuación de polvo que no logra adherirse, sino que también sostiene al sustrato por vacío.
+
+
 
 \begin{figure}[h!]
 	\centering
@@ -182,10 +170,19 @@ comprometer el sellado del espacio.
 	\label{fig:parte2}
 \end{figure}
 
-\textbf{5)} Finalmente, los rieles lineales de la máquina CNC se protegen mediante 
+\textbf{4)} Los rieles lineales de la máquina CNC se protegen mediante 
 placas de aluminio compuesto fijadas a las partes móviles de la máquina, 
-previniendo el desgaste por polvo sobre los mecanismos 
-de guía.
+previniendo el desgaste por polvo sobre los mecanismos de guía.
+
+\textbf{5)} En la salida del calefactor se instala una extensión tubular de bronce cuya 
+función es aumentar la distancia entre el cuerpo principal del calefactor y 
+la estructura de la máquina CNC, reduciendo así los efectos de transferencia 
+de calor por radiación. Esta extensión se ancla a la máquina mediante el 
+conjunto de soportes mostrado en la Figura~\ref{fig:carro}, sincronizando 
+sus movimientos con los ejes $X$ y $Z$. Esta modificación es opcional en función de los experimentos, alternativamente se puede montar el extremo del calefactor directamente en los soportes de acero en lugar de la extensión de bronce.
+
+\textbf{6)} Desde uno de los pernos del anclaje al eje X se fija una pieza metálica que porta un imán permanente, cuya función es activar el sensor de fin de carrera del eje $Z$ en la posición de referencia.
+
 
 \subsection{Sistema de extracción}
 
@@ -221,74 +218,75 @@ Cabe destacar que esta estimación corresponde a un jet libre no confinado, por 
 
 \subsection{Material pulverizado y sustrato}
 
-El material utilizado para los depósitos corresponde a polvo de titanio
-comercialmente puro Grado~4 (CP-Ti Gr.~4) Metco 4010 de Oerlikon, fabricado mediante el proceso
-de hidruración-deshidruración (HDH) a partir de materia prima forjada,
-lo cual confiere a las partículas una morfología poliédrica irregular, con facetas planas bien definidas (\textit{blocky}) (Figura \ref{polvi}). Las principales características del polvo, según la
-hoja de datos del proveedor~\cite{Metco4010}, se resumen en la
-Tabla~\ref{tab:polvo_cpti}.
+El material utilizado para los depósitos corresponde a polvo de aluminio esférico 54NS-1 de la empresa Metco (Figura \ref{polvi}). Se seleccionó este material por la facilidad de deposición y disponibilidad en el Laboratorio de Pulvimetalurgia de la UChile. Las principales características del polvo, según la
+hoja de datos del proveedor, se resumen en la
+Tabla~\ref{tab:polvo_cpti}. Las características de un depósito estándar se observan en la Tabla \ref{tab:polvo_cptii}
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.7\linewidth]{imgs/bloki.png}
-	\caption[Imagen obtenida por microscopía (SEM) del polvo 4010 C]{Imagen obtenida por microscopía (SEM) del polvo 4010 C. }
+	\caption[Imagen obtenida por microscopía (SEM) del polvo 54NS-1]{Imagen obtenida por microscopía (SEM) del polvo 54NS-1. }
 	\label{polvi}
 \end{figure}
 
 \begin{table}[h]
 	\centering
-	\caption[Características del polvo CP-Ti Grado~4 empleado]{Características del polvo CP-Ti Grado~4 empleado
-		(Oerlikon Metco, serie Metco~4010~\cite{Metco4010}).}
+	\caption[Características del polvo de aluminio 54NS-1]{Características del polvo de aluminio 54NS-1.}
 	\label{tab:polvo_cpti}
 	\begin{tabular}{ll}
 		\hline
 		\textbf{Parámetro} & \textbf{Valor} \\
 		\hline
-		Función primaria & Biocompatibilidad \\
-		Composición nominal & Ti Grado~4 (ASTM) \\
-		Proceso de fabricación & HDH a partir de material forjado \\
-		Morfología & Angular (\textit{blocky}) \\
-		Distribución granulométrica & $-45{+}11~\mu$m \\
-		Temperatura de fusión & \SI{1649}{\celsius} \\
-		Fe máx. (wt\%) & 0{,}50 \\
-		O máx. (wt\%) & 0{,}40 \\
-		C máx. (wt\%) & 0{,}08 \\
-		N máx. (wt\%) & 0{,}05 \\
-		H máx. (wt\%) & 0{,}015 \\
+		Composición nominal & 99$\%$ aluminio \\
+		Proceso de fabricación & Atomización por gas \\
+		Morfología & Esférico \\
+		Distribución granulométrica & $-75{+}45~\mu$m \\
+		Temperatura de fusión & \SI{660}{\celsius} \\
+		Densidad aparente & 1{,}3 $\mathrm{g/cm^{3}}$ \\
 		\hline
 	\end{tabular}
 \end{table}
 
-Para estos experimentos, el sustrato constituye un elemento de sacrificio:
+\begin{table}[h]
+	\centering
+	\caption[Características de un depósito de aluminio 54NS-1]{Características de un depósito de aluminio 54NS-1.}
+	\label{tab:polvo_cptii}
+	\begin{tabular}{ll}
+		\hline
+		\textbf{Parámetro} & \textbf{Valor} \\
+		\hline
+		Rugosidad superficial & 12.5 -25 $\mathrm{\mu m}$ \\
+		Macrodureza & 80-90 HR15Y  \\
+		Microdureza & 33-45 HV0.3 \\
+		Densidad & 2{,}48 $\mathrm{g/cm^{3}}$ \\
+		Porosidad & 5-10 $\%$ \\
+		Resistencia & 15-20 MPa \\
+		\hline
+	\end{tabular}
+\end{table}
+
+Para estos experimentos el sustrato constituye un elemento de sacrificio:
 el objetivo es obtener la pieza depositada, por lo que el criterio de
 selección prioriza la facilidad de adhesión por sobre cualquier otra
 consideración funcional.
 
 El sustrato elegido corresponde a aluminio 1100, suministrado en formato
-de plancha de 5~mm de espesor, cortado mediante sierra y CNC en las
+de plancha de 3 mm de espesor, cortado mediante sierra manual
 geometrías requeridas por cada experimento. Este material fue seleccionado
 por su amplia disponibilidad comercial y por constituir un sustrato de
 referencia habitual en experimentos de CS, gracias a su bajo límite de
 fluencia y elevada plasticidad \cite{Yin2014substrate}.
 
-Su microestructura es esencialmente monofásica ---fase $\alpha$-Al con
-escasa presencia de precipitados--- lo que le confiere una respuesta
+Su microestructura es esencialmente monofásica: fase $\alpha$-Al con
+escasa presencia de precipitados. Esto confiere una respuesta
 plástica homogénea y un endurecimiento por deformación progresivo bajo
 impacto a alta velocidad. Esta combinación favorece el colapso superficial
-continuo y el anclaje mecánico por incrustación de las partículas de Ti,
-promoviendo el contacto íntimo metal--metal necesario para la adhesión
-\cite{Binder2011}. La asimetría de dureza entre el Ti proyectado
-($\sim$150--180~HV) y el sustrato de Al ($\sim$30--50~HV)
-\cite{Callister2018} concentra la deformación plástica en el sustrato,
-condición que, como se discutió en la sección anterior, es favorable para
-la deposición.
-
-Respecto a la capa de óxido nativo ---principalmente
+continuo y el anclaje mecánico por incrustación de las partículas de Al,
+promoviendo el contacto íntimo metal-metal necesario para la adhesión
+\cite{Binder2011}. Así la capa de óxido nativo (principalmente
 Al\textsubscript{2}O\textsubscript{3}, de alta dureza y estabilidad
-química--- su presencia no constituye una limitación crítica, ya que
-durante el impacto la deformación plástica intensa en el metal subyacente
-induce la fractura y dispersión del óxido, permitiendo el contacto
-metal--metal necesario para la formación del enlace \cite{Assadi2003}.
+química) no constituye una limitación crítica.
+
 Asimismo, dado que la escala de tiempo del impacto es varios órdenes de
 magnitud inferior a la escala de difusión térmica, la elevada conductividad
 del aluminio 1100 no interviene en la dinámica interfacial adiabática; su
@@ -312,26 +310,30 @@ Este código G se escribe a través de programas específicos implementados en P
 
 La máquina no dispone de un sistema de deflexión o bloqueo del jet, por lo que no es posible detener la proyección de partículas en los movimientos sin fabricar de las trayectorias, o durante la preparación del jet antes de fabricar.
 
+La máquina se aperna a una mesa, la cual se cierra con paneles de acrílico y una compuerta frontal abatible.
+
 \subsection{Caracterización del espacio de trabajo}
 
-Con el sistema ensamblado se realizaron pruebas de movimiento para determinar el espacio de trabajo útil respecto a las capacidades nominales de la máquina original. Posicionando la tobera en contacto con la periferia del área de trabajo y recorriendo su contorno, se comprueba que es posible recorrer la circunferencia completa deformando ligeramente la protección de silicona. En consecuencia, el espacio de trabajo útil puede definirse en coordenadas cilíndricas según el Cuadro~\ref{tab:espacio_trabajo} para la configuración estándar de la máquina con el eje A a 90°.
+Con el sistema completamente ensamblado se realizaron pruebas de movimiento para determinar el espacio de trabajo útil respecto a las capacidades nominales de la máquina original. Debe notarse que las componentes pueden reconfigurarse (cambiar la altura de la superficie de trabajo, tobera, zona sujetada por los soportes de acero) de distintas maneras, no obstante, se reportan los rangos definitivos (en coordenadas cilíndricas) en el Cuadro \ref{tab:espacio_trabajo} considerando la máquina con el eje A a 90°.
+
+El rango de R está limitado por la circunferencia donde se ubican los pernos de fijación hacia los separadores de bronce. El rango de Z está limitado por el recorrido disponible desde el cero fijado por el iman hasta la colisión de la tuerca del eje Z con parte del chasis.
 
 \begin{table}[h]
 	\centering
-	\caption[Espacio de trabajo útil del sistema en coordenadas cilíndricas]{Espacio de trabajo útil del sistema en coordenadas cilíndricas.}
+	\caption[Espacio de trabajo útil del sistema en coordenadas cilíndricas]{Espacio de trabajo útil del sistema en coordenadas cilíndricas para A en 90°.}
 	\label{tab:espacio_trabajo}
-	\begin{tabular}{ccc}
+	\begin{tabular}{cc}
 		\hline
-		Parámetro & Mínimo & Máximo \\
+		Parámetro & Rango \\
 		\hline
-		$r$ [mm]      & 0   & \textbf{[COMPLETAR]} \\
-		$\theta$ [°]  & 0   & 360 \\
-		$z$ [mm]      & 0   & \textbf{[COMPLETAR]} \\
+		$R$ [mm]      & 0-50  \\
+		$B $ [°] & 0-360° \\
+		$Z$ [mm]      & 0-70\\
 		\hline
 	\end{tabular}
 \end{table}
 
-Este rango se ve reducido al utilizar el eje A, puesto que la deformación impuesta sobre la protección de silicona aumenta con la desviación angular respecto a la normal, con la profundidad en $z$ y con la desviación radial respecto al centro del área de trabajo, tal como se ilustra en la Figura~\ref{fig:espacio_A}. Dado que la literatura reporta un ángulo crítico de deposición para titanio por encima del cual la eficiencia cae drásticamente~\cite{WU2025642}, se fija el rango operativo del eje A en un mínimo de 70° respecto a la superficie del sustrato. 
+La combinación de estos valores está sustancialmente determinada por la orientación del eje A, puesto que la deformación impuesta sobre la protección de silicona aumenta con la desviación angular respecto a la normal, con la profundidad en $Z$ y con la desviación radial respecto al centro del área de trabajo, tal como se ilustra en la Figura~\ref{fig:espacio_A}.
 
 \begin{figure}[h!]
 	\centering
@@ -340,7 +342,10 @@ Este rango se ve reducido al utilizar el eje A, puesto que la deformación impue
 	\label{fig:espacio_A}
 \end{figure}
 
-Es importante notar que en fabricación aditiva tridimensional se generan nuevas superficies al construir las paredes que definen un objeto. En un sistema cartesiano convencional, la deposición ocurre siempre sobre la cara superior de la pared en construcción, siguiendo un paradigma de fabricación estrictamente planar. Sin embargo, un sistema con mayor número de grados de libertad ofrece capacidades adicionales: permite depositar de manera oblicua o normal a las caras laterales de las paredes ya fabricadas (Figura~\ref{fig:deposicion_oblicua}), eliminando la necesidad de soportes. En este caso, el ángulo crítico se evalúa respecto a la cara lateral de la pared, lo cual resulta más favorable geométricamente que respecto a la cara superior. Este modo de deposición queda fuera del alcance de la presente investigación, ya que la protección de silicona restringe el acceso lateral a las paredes fabricadas.
+Por tal razón, no es sencillo imponer una limitación directa en este eje, su rango se explorará principalmente mediante experimentos de deposición oblicua, como se propone en los trabajos de Chepillo et al.~\cite{Chepillo2024} y Wu et al.~\cite{WU2025642}.
+
+\begin{comment}
+Es importante notar que en FA tridimensional se generan nuevas superficies al construir las paredes que definen un objeto. En un sistema cartesiano convencional, la deposición ocurre siempre sobre la cara superior de la pared en construcción, siguiendo un paradigma de fabricación estrictamente planar. Sin embargo, un sistema con mayor número de grados de libertad ofrece capacidades adicionales: permite depositar de manera oblicua o normal a las caras laterales de las paredes ya fabricadas (Figura~\ref{fig:deposicion_oblicua}), eliminando la necesidad de soportes. En este caso, el ángulo crítico se evalúa respecto a la cara lateral de la pared, lo cual resulta más favorable geométricamente que respecto a la cara superior. Este modo de deposición queda fuera del alcance de la presente investigación, ya que la protección de silicona restringe el acceso lateral a las paredes fabricadas.
 
 \begin{figure}[h!]
 	\centering
@@ -350,7 +355,7 @@ Es importante notar que en fabricación aditiva tridimensional se generan nuevas
 \end{figure}
 
 
-Se reconoce que la protección de silicona constituye un mecanismo sencillo para otorgar contención al proceso; sin embargo, limita la versatilidad de las estrategias y trayectorias de deposición posibles. Una alternativa a esta solución consistiría en construir un recinto rígido y translúcido que cubra la totalidad de la máquina —por ejemplo, una caja de acrílico o policarbonato— equipado con un sistema de extracción de polvo, complementado con cubiertas localizadas sobre las zonas críticas de la máquina, tales como rieles lineales y sectores con movimiento relativo. Una opción adicional sería la incorporación de cortinas de aire dirigidas hacia las superficies a proteger, desviando el polvo suspendido antes de que pueda contaminarlas.
+Se reconoce que la protección de silicona constituye un mecanismo sencillo para otorgar contención al proceso; sin embargo, limita la versatilidad de las estrategias y trayectorias de deposición posibles. Una alternativa a esta solución consistiría en construir un recinto rígido y translúcido hermético que cubra la totalidad de la máquina, equipado con uno o varios puntos de extracción de polvo, complementado con cubiertas localizadas sobre las zonas críticas de la máquina, tales como rieles lineales y sectores con movimiento relativo. Una opción adicional sería la incorporación de cortinas de aire dirigidas hacia las superficies a proteger, desviando el polvo suspendido antes de que pueda contaminarlas.
 
 Dado que no es factible la deposición completamente normal a las caras laterales de las paredes fabricadas ni la generación de soportes funcionales, se plantea que un voladizo limitado podría generarse mediante una deposición oblicua ejecutada sobre el borde de una pared ya consolidada o sobrecompensando una pared en fabricación, de modo que el material depositado sobresalga lateralmente, como se observa en la Figura \ref{fig:sopob}
 
@@ -361,7 +366,10 @@ Dado que no es factible la deposición completamente normal a las caras laterale
 	\label{fig:sopob}
 \end{figure}
 
-La velocidad máxima de cada eje se verifica con el sistema completamente ensamblado, incluyendo todas las conexiones de polvo, gases y alimentación eléctrica. Durante estas pruebas no se detecta pérdida de pasos ni se registra el sonido característico de desincronización en ninguno de los ejes. Dado que el control de los motores paso a paso de la Pocket NC opera en lazo abierto —sin retroalimentación de posición— la ausencia de estos indicadores constituye el criterio de validación disponible, por lo que se estima que las velocidades máximas nominales se mantienen bajo las condiciones de carga impuestas.
+
+\end{comment}
+
+La velocidad máxima de cada eje se verifica con el sistema completamente ensamblado, incluyendo todas las conexiones de polvo, gases y alimentación eléctrica. Durante estas pruebas no se detecta pérdida de pasos ni se registra el sonido característico de desincronización en ninguno de los ejes. Dado que el control de los motores paso a paso de la Pocket NC opera en lazo abierto la ausencia de estos indicadores constituye el criterio de validación disponible, por lo que se estima que las velocidades máximas nominales se mantienen bajo las condiciones de carga impuestas.
 
 \subsection{Resumen de parámetros operativos}
 
@@ -375,22 +383,25 @@ En el Cuadro~\ref{tab:parametros} se presentan los acrónimos y rangos operativo
 		\hline
 		Símbolo & Parámetro & Mínimo & Máximo \\
 		\hline
-		$T_0$       & Temperatura de estancamiento [°C]   & 25 & 480 \\
-		$p_0$       & Presión de estancamiento [bar]      & 10   & 20   \\
-		$\theta$    & Ángulo de deposición [°]            & 70  & 90  \\
+		$T_0$       & Temperatura de estancamiento [°C]   & 25 & 320 \\
+		$p_0$       & Presión de estancamiento [bar]      & 0   & 30   \\
+		$p_{p}$     & Presión de alimentación [bar] & 0 & 10\\
+		$\theta$    & Ángulo de deposición [°]            & -  & 90  \\
 		$v_f$       & Velocidad de avance [mm/min]          & 0 & 1524 \\
-		$d_s$       & Distancia de standoff [mm]          & 0 & 50 \\
+		$d_s$       & Distancia de standoff [mm]          & 0 & 70 \\
 		\hline
 	\end{tabular}
 \end{table}
+
+La temperatura de estancamiento está limitada por la corriente de fuga en el calefactor, la cual activa el diferencial del circuito a temperaturas mayores a 330° C aproximadamente. La presión de estancamiento está restringida por el dispensador de polvos, el cual no puede sobrepasar los 10 bares de $p_{p}$ por limitaciones constructivas del dispositivo.
 
 \section{Planificación de experimentos de una capa}
 
 \subsection{Características de las toberas}
 
-Los perfiles de depósito obtenidos experimentalmente están directamente condicionados por las características geométricas y fluidodinámicas de las toberas empleadas. Por ello, antes de planificar los experimentos de pista única, corresponde describir estas toberas y contrastar su desempeño nominal de diseño con el comportamiento real a medir, a modo de establecer el marco de referencia dentro del cual se interpretan los resultados experimentales posteriores.
+Los PD a obtener experimentalmente están directamente condicionados por las características geométricas y fluidodinámicas de las toberas empleadas. Por ello, antes de planificar los experimentos de pista única, corresponde describir estas toberas y contrastar su desempeño nominal de diseño con el comportamiento real a medir, a modo de establecer el marco de referencia dentro del cual se interpretan los resultados posteriores.
 
-Las toberas fabricadas fueron simuladas numéricamente en Cerda et al., las
+Las toberas fabricadas fueron simuladas numéricamente por Cerda et al., las
 condiciones iniciales se muestran en el Cuadro~\ref{tab:condiciones_cerda}. Los resultados
 principales de estas simulaciones se resumen en el Cuadro~\ref{tab:resultados_toberas},
 e incluyen la velocidad y temperatura de impacto de la partícula con mayor velocidad para cada
@@ -412,7 +423,7 @@ diseño de tobera seleccionado.
 		Temperatura de salida          & \SI{300}{K}          \\
 		Rango granulométrico $d_p$     & 10--50~$\mu$m        \\
 		Morfología del polvo           & Esférica             \\
-		Material del polvo             & Ti~CP                \\
+		Material del polvo             & Ti                \\
 		Gas de proceso & $N_{2}$ \\
 		\hline
 	\end{tabular}
@@ -441,7 +452,7 @@ calculada mediante la ecuación~\ref{vcrit}. Este resultado puede atribuirse a l
 insuficiente longitud de la sección divergente y, por tanto, al reducido tiempo de
 residencia disponible para que las partículas aceleren y sigan la trayectoria del gas
 de manera efectiva. Así, la sección de barril en $T_{2}$ otorga más tiempo de residencia y estabiliza el 
-flujo, logrando generar deposición, aunque escasa. En la Figura \ref{fig:perfiltobs} se observan los perfiles de deposición simulados durante 1 segundo en posición estática en Cerda et al. para distintas toberas, el perfil para la tobera $T_{2}$ se observa en azul.
+flujo, logrando generar deposición, aunque escasa. En la Figura \ref{fig:perfiltobs} se observan los PD simulados durante 1 segundo en posición estática en Cerda et al. para distintas toberas, el perfil para la tobera $T_{2}$ se observa en azul.
 
 \begin{figure}[h!]
 	\centering
@@ -452,19 +463,13 @@ flujo, logrando generar deposición, aunque escasa. En la Figura \ref{fig:perfil
 
 Una diferencia relevante entre las simulaciones de Cerda et al. y las 
 condiciones experimentales de la presente investigación radica en la 
-morfología del polvo: las simulaciones asumen partículas esféricas, 
-mientras que el polvo Oerlikon Metco serie 4010 empleado aquí presenta 
-morfología irregular de tipo HDH (\textit{blocky}). Esta distinción 
-afecta principalmente al coeficiente de arrastre $C_D$, que para 
-partículas no esféricas es mayor que el correspondiente a una esfera 
-del mismo diámetro equivalente, lo que implica una aceleración 
-ligeramente superior bajo las mismas condiciones de gas~\cite{Yin2022review}. 
-Por tanto, las velocidades de impacto reportadas por Cerda et al. 
-constituyen una estimación conservadora para el polvo HDH empleado, y 
-los perfiles de temperatura de partícula permanecen cualitativamente 
-válidos dado que el número de Biot se mantiene pequeño en ambos casos.
+morfología y material del polvo: las simulaciones utilizan polvo de titanio con un rango de diámetros menor que el aluminio a utilizar. Esto
+afecta principalmente al arrastre al cambiar el área proyectada de la partícula. Por tanto, las velocidades de impacto reportadas por Cerda et al. constituyen una estimación conservadora para el polvo HDH a emplear.
+ 
+Los perfiles de temperatura de partícula permanecen cualitativamente 
+válidos dado que el número de Biot se mantiene pequeño en ambos casos (poner cual es).
 
-Un factor crítico que no fue abordado directamente en el estudio de Cerda et al.\ es el análisis 
+Un factor crítico que no fue abordado directamente en el estudio de Cerda et al. es el análisis 
 de la longitud crítica de Fanno, descrita en la sección 2.1.2. Este parámetro 
 representa la longitud máxima de ducto de sección constante a partir de la cual un flujo 
 supersónico con fricción alcanzaría condiciones sónicas, y su evaluación permite 
@@ -564,26 +569,20 @@ operando exclusivamente con nitrógeno.
 
 En la Figura~\ref{fig:temp_gas} se presentan los perfiles de temperatura del
 gas a lo largo del eje de la tobera obtenidos de la simulación. Se observa que la temperatura en regiones cercanas a la salida de las toberas difícilmente alcanza los 570 K (296° C). Estos
-resultados confirman que el proceso es nominalmente
-compatible protección de silicona a implementar en la máquina, validando el diseño del sistema de
-protección descrito en la sección 3.1.3.
-
-
+resultados confirman que el proceso es
+compatible con la protección de silicona a implementar en la máquina, validando el diseño del sistema descrito en la sección 3.1.3.
 
 Ambas toberas serán evaluadas experimentalmente mediante una trayectoria
 rectilínea de referencia, y la selección de la tobera de trabajo se realizará
 de manera cualitativa en función de la facilidad de deposición: se preferirá
-aquella que logre adherencia a menor velocidad crítica para igual flujo másico.
-En caso de que la diferencia no sea apreciable, la selección se realizará
-mediante análisis comparativo del perfil de depósito obtenido.
+aquella que logre mayor adherencia apreciable en igualdad de parámetros.
+En caso de que la diferencia no sea facilmente distinguible, la selección se realizará
+mediante análisis comparativo del PD obtenido.
 
-\subsection{Caracterización del perfil de deposición}
+\subsection{Caracterización del PD}
 
-Una vez establecidas las condiciones operativas del sistema --- temperatura de
-estancamiento $T_0$ y presión de estancamiento $p_0$ fijadas en los valores
-máximos alcanzables por el equipo --- se realizan experimentos de variación
-paramétrica para estudiar la influencia de las variables de trayectoria sobre
-el perfil de depósito. Los parámetros estudiados son la velocidad de avance
+Una vez establecidas las condiciones operativas del sistema y fijando en sus valores máximos a la temperatura de  estancamiento $T_0$ y presión de estancamiento $p_0$, se realizan experimentos de variación
+paramétrica para estudiar la influencia de lps PT sobre el PD. Los parámetros estudiados son la velocidad de avance
 $v_f$, el ángulo de deposición $\theta$ y la distancia de standoff $d_s$,
 variados de manera individual manteniendo los restantes en sus valores de
 referencia.
@@ -606,7 +605,7 @@ superficial del depósito. Se muestra un ejemplo en la Figura~\ref{perf}, utiliz
 \end{figure}
 
 El perfil promedio se ajusta en primera instancia mediante mínimos
-cuadrados a una función Gaussiana de la forma:
+cuadrados a una función Gaussiana de la forma indicada en la ecuación \ref{eq:gaussiana}:
 
 \begin{equation}
 	h(y) = h_0 \exp\left(-\frac{y^2}{2\sigma^2}\right)
@@ -623,7 +622,7 @@ perfil puede presentar hombros pronunciados o una forma más plana en la zona
 central, alejándose del decaimiento Gaussiano puro~\cite{Vanerio2021}. Por
 esta razón, la calidad del ajuste Gaussiano se evaluará mediante el coeficiente
 de determinación $R^2$, y en caso de ajuste insuficiente se explorarán
-funciones alternativas, como la super-Gaussiana generalizada:
+funciones alternativas, como la super-Gaussiana generalizada en \ref{eq:supergaussiana}:
 
 \begin{equation}
 	h(y) = h_0 \exp\left(-\left(\frac{y^2}{2\sigma^2}\right)^n\right)
@@ -643,7 +642,7 @@ individuales y la distribución de óxidos interpartícula, características
 que no son accesibles mediante perfilometría superficial y que son
 determinantes para la integridad del depósito~\cite{Huang2020, Yin2022review}.
 
-Cabe señalar que no existe a priori un perfil de deposición óptimo universal, puesto que 
+Cabe señalar que no existe a priori un PD óptimo universal, puesto que 
 los criterios de evaluación relevantes son en parte contrapuestos. Un perfil de menor 
 deposición presenta menor ancho y altura de cordón, lo que se traduce en mayor resolución 
 geométrica y menor convexidad superficial, facilitando la compensación de pared en etapas 
@@ -721,7 +720,7 @@ Cabe notar que, a diferencia de la impresión FDM de polímeros, la
 fabricación de piezas metálicas implica requisitos de servicio potencialmente 
 exigentes, por lo que la optimización de los parámetros operativos en cada 
 sector de la pieza está directamente condicionada por las dependencias del 
-perfil de deposición y el potencial de subsanación que pueda aportar un 
+PD y el potencial de subsanación que pueda aportar un 
 tratamiento térmico posterior. Por ejemplo, es probable que se quiera optimizar la precisión y el detalle en el exterior, mientras que en el interior se desea disminuir el tiempo de fabricación. Tal análisis queda fuera del alcance de este 
 trabajo; en consecuencia, se operará con los mismos parámetros tanto para 
 pistas externas como para pistas de relleno.
@@ -749,7 +748,7 @@ subsiguientes.
 Del estudio de compensación oblicua se desprende también la posibilidad de 
 explorar la generación de voladizos en condición de sobredeposición, en 
 respuesta a los requerimientos expuestos en la Sección 3.2.6. En 
-este caso, el criterio rector es igualmente la minimización de la rugosidad 
+este caso, el criterio es igualmente la minimización de la rugosidad 
 superficial de la pared resultante. Debe notarse que el escaneo del perfilómetro sobre la superficie superior de un depósito con voladizo no permitirá observar el ángulo de pared, por la superposición del material, por lo que alternativamente el ángulo de pared debe ser medido desde un corte metalográfico o escaneando el depósito lateralmente.
 
 Para el estudio del solapamiento se evaluará la rugosidad superficial en 
@@ -759,13 +758,8 @@ es minimizar $R_a$, no se descarta que cierta rugosidad residual resulte
 beneficiosa para la adhesión de las capas sucesivas: Bruera et 
 al.~\cite{Bruera2023adhesion} demuestran que, en cold spray, la relación 
 entre rugosidad superficial y adhesión no es monótona, sino que existe un 
-valor óptimo de rugosidad —del orden de $R_z \approx 34\,\mu\text{m}$ para 
-el sistema Cu/AISI~304— a partir del cual la adhesión disminuye, y que 
-dicho óptimo depende además de la dureza del sustrato. Dado que esta 
-dependencia no ha sido caracterizada para el sistema Ti/Ti en condición de 
-interfaz entre capas depositadas por CSAM, la determinación del criterio de 
-optimización de $R_a$ requiere validación experimental en el presente 
-trabajo.
+valor óptimo de rugosidad a partir del cual la adhesión disminuye, y que 
+dicho óptimo depende además de la dureza del sustrato.
 
 Aun cuando determinadas configuraciones resulten exitosas en los estudios 
 paramétricos, es previsible que emerjan limitaciones de distinta naturaleza. 
@@ -790,7 +784,7 @@ recorre de forma continua.
 Una segunda restricción deriva del carácter continuo de la deposición: 
 deben minimizarse los depósitos indeseados en las zonas de transición entre 
 pistas consecutivas. Las acciones contempladas para este fin incluyen el 
-aumento puntual de la velocidad de travesía, la reducción del ángulo de 
+aumento puntual de la velocidad transversal, la reducción del ángulo de 
 incidencia y el alejamiento transitorio de la zona de deposición al término 
 de cada pista.
 
@@ -863,13 +857,12 @@ del depósito previo presenta mayor resistencia a la deformación plástica
 como consecuencia del endurecimiento por deformación acumulado durante los 
 impactos anteriores, lo que eleva efectivamente la velocidad crítica local 
 requerida para la adhesión~\cite{Schmidt2006}. A esto se suma la 
-posibilidad de oxidación superficial del titanio entre pasadas sucesivas, 
+posibilidad de oxidación superficial del aluminio entre pasadas sucesivas, 
 cuya capa de óxido nativo puede inhibir la formación de unión metálica 
 directa entre partícula y sustrato~\cite{Huang2020}.
 
 La evaluación cuantitativa de la adhesión inter-capa y su dependencia 
-paramétrica —mediante análisis metalográfico de secciones transversales o 
-caracterización del esfuerzo de corte inter-lámina— constituiría un 
+paramétrica (mediante análisis metalográfico de secciones transversales) constituiría un 
 criterio de aceptabilidad relevante para establecer interrelaciones entre 
 velocidad de fabricación y resistencia mecánica inter-capa, así como para 
 proyectar el efecto de un tratamiento térmico posterior sobre el conjunto 
@@ -879,7 +872,7 @@ precisión geométrica de las piezas por sobre su desempeño mecánico.
 
 \subsection{Geometrías 3D}
 
-La validación del sistema como plataforma de fabricación aditiva se realiza mediante la 
+La validación del sistema como plataforma de FA se realiza mediante la 
 fabricación de geometrías de complejidad creciente, evaluadas cualitativamente en términos 
 de integridad estructural y con una \textbf{tolerancia dimensional de referencia de $\pm 2$ mm }
 respecto a las dimensiones nominales de diseño, medida sobre las cotas principales de cada 

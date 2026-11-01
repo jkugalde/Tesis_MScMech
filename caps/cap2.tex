@@ -41,11 +41,11 @@ Por otra parte, los sistemas de CS pueden clasificarse en configuraciones de alt
 El proceso se ejecuta desplazando la herramienta (o pistola) sobre la superficie a cubrir en sucesivas pasadas a través de una arquitectura cinemática, como una máquina CNC o brazo robótico. La acumulación de material depende de parámetros operativos como el flujo másico de polvo, la velocidad de desplazamiento y el número de pasadas, entre otros.
 
 Los depósitos obtenidos por CS suelen presentar porosidad residual, 
-rugosidad superficial y tensiones residuales de compresión. Por esta razón, dependiendo de la aplicación, es frecuente aplicar tratamientos posteriores como recocido o mecanizado de acabado para mejorar las propiedades finales del recubrimiento.
+rugosidad superficial y tensiones residuales de compresión. Por esta razón, dependiendo de la aplicación, es frecuente aplicar tratamientos posteriores como recocido o mecanizado de acabado para mejorar las cafracterísticas finales del recubrimiento.
  
 \subsection{Dinámica del gas}
 
-En la Figura \ref{fig:2} se presenta una representación esquemática de una tobera de Laval, la cual está constituida por una región convergente donde el gas en régimen subsónico es acelerado hasta alcanzar la condición sónica en la garganta. Posteriormente, el flujo transita a régimen supersónico en la sección divergente, donde el incremento de área produce una expansión del gas que se traduce en un aumento adicional de su velocidad.
+En la Figura \ref{fig:2} se muestra una representación esquemática de una tobera de Laval. En la región convergente el gas en régimen subsónico es acelerado hasta alcanzar la condición sónica en la garganta. Posteriormente, el flujo transita a régimen supersónico en la sección divergente, donde el incremento de área produce una expansión del gas, aumentando su velocidad.
 
 El cambio de régimen ocurra una vez que se supera el umbral establecido por la razón de presiones críticas entre el interior y exterior del sistema, generando el fénomeno de \textit{choking} o estrangulamiento, como denota la ecuación \ref{eq:condicion_supersonica}.
 
@@ -79,7 +79,7 @@ donde \( v \) es la velocidad local del flujo y \( a \) es la velocidad local de
 \end{equation}
 
 donde, \( R \) es la constante universal de los gases ideales, 
-\( M_{mol} \) es la masa molar del gas propulsor, y \( T \) es la temperatura estática local del flujo.
+\( M_{mol} \) es la masa molar del gas propulsor, y \( T \) es la temperatura estática local del flujo (controlable).
 
 En la condición de estrangulamiento, el flujo siempre se encuentra en Mach 1 en la garganta, luego procede a expandirse, y acelerar, en la sección divergente. Asumiendo un flujo isoentrópico, la ecuación trascendental para encontrar el número de Mach a la salida es:
 
@@ -87,10 +87,9 @@ En la condición de estrangulamiento, el flujo siempre se encuentra en Mach 1 en
 	\frac{A}{A^*} = \frac{1}{M} \left[ \frac{2}{\gamma+1} \left( 1 + \frac{\gamma-1}{2} M^2 \right) \right]^{\frac{\gamma+1}{2(\gamma-1)}}
 \end{equation}
 
-donde \( A \) es el área de la sección transversal local de la tobera, \( A^* \) es el área de la garganta en condición sónica (\( M = 1 \)), \( M \) es el número de Mach local del flujo, y \( \gamma \) es el coeficiente de calores específicos 
-del gas propulsor. La cual suele resolverse de manera iterativa y da dos soluciones, donde la supersónica es la solución válida. 
+donde \( A \) es el área de la sección transversal local de la tobera, \( A^* \) es el área de la garganta en condición sónica (\( M = 1 \)). Esta ecuación cual suele resolverse de manera iterativa y genera dos soluciones, donde la supersónica es la válida. 
 
-Conocido el número de Mach, es posible encontrar la velocidad a la sálida mediante:
+Conocido el número de Mach a la salida, es posible encontrar la velocidad en la salida mediante:
 
 \begin{equation}
 	v_e = M_{e} \sqrt{\frac{\gamma R T_0}{M_{mol}\left(1 + \frac{\gamma-1}{2}M_{e}^2\right)}}
@@ -99,31 +98,38 @@ Conocido el número de Mach, es posible encontrar la velocidad a la sálida medi
 
 donde \( v_e \) es la velocidad del gas a la salida de la tobera, $M_{e}$ el número de Mach a la salida y \( T_0 \) es la temperatura de estancamiento antes de la tobera.
 
-A modo de ilustración, considerando dos casos extremos del proceso.
-Para nitrógeno (\( \gamma = 1.4 \), \( M_{mol} = 28\times10^{-3} \) 
-kg/mol) a temperatura de estancamiento moderada (\( T_0 = 400 \) K) 
-con \( M_e = 3 \), la ecuación~\ref{eq:velocidad_salida} entrega 
-\( v_e \approx 620 \) m/s. En el extremo opuesto, empleando helio 
-(\( \gamma = 1.667 \), \( M_{mol} = 4\times10^{-3} \) kg/mol) a alta 
-temperatura (\( T_0 = 1000 \) K) con \( M_e = 4 \), se obtiene 
-\( v_e \approx 1980 \) m/s. Este contraste ilustra el efecto combinado 
-de \( T_0 \) y de la masa molar del gas: a igualdad de condiciones 
-de estancamiento, un gas más liviano produce una velocidad de salida 
-significativamente mayor, dado que \( v_e \propto \sqrt{T_0/M_{mol}} \).
+A modo de ilustración, la Tabla \ref{tab:velocidad_gases} presenta dos
+casos representativos de expansión de gases a través de una tobera:
 
-La elección del gas propulsor responde a tres criterios: rendimiento 
-aerodinámico, inercia química y costo. El helio presenta un factor 
-$\gamma/M_{mol}$ aproximadamente ocho veces superior al del nitrógeno, 
-lo que se traduce en velocidades de salida casi tres veces mayores a 
-igual $T_0$; sin embargo, su costo industrial es entre 50 y 150 veces 
-mayor\cite{Champagne2016unique}. El nitrógeno, en cambio, se emplea 
-por su carácter inerte, que previene la oxidación superficial de las 
-partículas durante la aceleración, y su desventaja aerodinámica 
-respecto al helio se compensa incrementando $T_0$, dado que 
-$v_e \propto \sqrt{T_0/M_{mol}}$\cite{Huang2020}.
+\begin{table}[htbp]
+	\centering
+	\caption{Comparación de la velocidad de salida para dos condiciones
+		de expansión de gases.}
+	\label{tab:velocidad_gases}
+	\begin{tabular}{lcc}
+		\hline
+		\textbf{Parámetro} &
+		\textbf{Caso 1: Nitrógeno} &
+		\textbf{Caso 2: Helio} \\
+		\hline
+		Relación de calores específicos, $\gamma$ & 1.4 & 1.667 \\
+		Masa molar, $M_{\mathrm{mol}}$ [kg/mol] &
+		$28\times10^{-3}$ & $4\times10^{-3}$ \\
+		Temperatura de estancamiento, $T_0$ [K] & 400 & 400 \\
+		Número de Mach de salida, $M_e$ & 3 & 4 \\
+		Velocidad de salida, $v_e$ [m/s] & 620 & 1250 \\
+		\hline
+	\end{tabular}
+\end{table}
 
+Los resultados muestran que la combinación de una menor masa molar y mayor relación de calores específicos permite alcanzar velocidades de
+salida considerablemente superiores para una misma temperatura de estancamiento\cite{Huang2020}. En particular, el helio alcanza
+una velocidad aproximadamente 2 veces mayor que la obtenida con
+nitrógeno en los casos considerados. De esta manera, el factor $\gamma /M_{mol}$ es fundamental para la selección de un gas propulsor. 
 
-Nótese que en la ecuación~\ref{eq:velocidad_salida} la velocidad de salida del gas depende de la temperatura de estancamiento \( T_0 \), pero no de la presión de estancamiento \( p_0 \). Por lo tanto, una vez superada la condición de estrangulamiento, incrementar la presión de operación no produce un aumento en la velocidad del gas a la salida. Sin embargo, el aumento de presión sí incrementa la densidad del gas y, en consecuencia, el flujo másico a través de la tobera. Esto se traduce en una mayor tasa de transferencia de momentum lineal hacia las partículas, favoreciendo su aceleración. Así, la presión y la temperatura de operación actúan como parámetros independientes en el proceso: la temperatura determina la velocidad del gas, mientras que la presión regula la cantidad de momentum disponible para transferir a las partículas.
+Esta característica aerodinámica debe ser considerada en conjunto con el costo económico del gas a seleccionar, pues por ejemplo, a igual temperatura de estancamiento el helio alcanza una velocidad dos veces mayor a la del nitrógeno, su costo industrial es entre 50 y 150 veces mayor\cite{Champagne2016unique}. Nótese que los gases ejemplificados poseen la característica química de ser intertes, lo cual es fundamental para evitar fenómenos como la corrosión en el depósito.
+
+Nótese que en la ecuación~\ref{eq:velocidad_salida} la velocidad de salida del gas depende de la temperatura de estancamiento \( T_0 \), pero no de la presión de estancamiento \( p_0 \). Por lo tanto, una vez superada la condición de estrangulamiento, incrementar la presión de operación no produce un aumento en la velocidad del gas a la salida de acuerdo a tal modelo. Sin embargo, el aumento de presión sí incrementa la densidad del gas y, en consecuencia, el flujo másico a través de la tobera. Esto se traduce en una mayor tasa de transferencia de momentum lineal hacia las partículas de polvo, favoreciendo su aceleración, aunque aumentando los costos del proceso. Así, la presión y la temperatura de operación actúan como parámetros independientes en el proceso: la temperatura determina la velocidad del gas, mientras que la presión regula la cantidad de momentum disponible para transferir a las partículas.
 
 El análisis anterior asume flujo isoentrópico a lo largo de toda la tobera. 
 Sin embargo, en la práctica, la fricción viscosa con las paredes introduce 
@@ -226,8 +232,8 @@ de la partícula es despreciable y su temperatura puede considerarse uniforme,
 de modo que el calentamiento queda gobernado exclusivamente por la convección
 externa. En ese régimen, partículas más pequeñas equilibran su temperatura
 con la del gas más rápidamente debido a su mayor relación superficie-volumen.
-Para el titanio, cuya conductividad térmica es moderada
-($k_p \approx \SI{17}{W.m^{-1}.K^{-1}}$) y considerando un diámetro de partícula de 50 $\mu m$, el $Bi$ toma un valor cercano a 0.003, por lo que el gradiente térmico de las partículas es despreciable, luego, asumir temperaturas uniformes para estas podría ser justificado.
+Para el aluminio, cuya conductividad térmica es elevada
+($k_p \approx \SI{237}{W.m^{-1}.K^{-1}}$) y considerando un diámetro de partícula de 50 $\mu m$, el $Bi$ toma un valor cercano a 0.0002, por lo que el gradiente térmico de las partículas es despreciable, luego, asumir temperaturas uniformes para estas podría ser justificado.
 
 A diferencia de otros procesos de proyección térmica, en CS las partículas
 no alcanzan su punto de fusión, por lo que la temperatura de impacto no es
@@ -261,10 +267,10 @@ mecánicas antes del primer impacto.
 Las partículas que inciden sobre la superficie experimentan una desaceleración 
 abrupta desde velocidades en el rango \(10^2-10^3\) m/s hasta el reposo en un intervalo de tiempo del orden de \(10^{-8}\) s. Esta desaceleración genera una onda de presión que se propaga a través de la partícula a la velocidad del sonido en el sólido.
 
-Por ejemplo, para el titanio, dicha velocidad es de aproximadamente 
-5100 m/s, considerablemente mayor que la velocidad 
+Por ejemplo, para el aluminio, dicha velocidad es de aproximadamente 
+6400 m/s, considerablemente mayor que la velocidad 
 de impacto, de modo que la onda recorre el diámetro de una partícula 
-de 45~\(\mu\)m en cerca de 9~ns. La presión de contacto en los 
+de 45~\(\mu\)m en cerca de 7~ns. La presión de contacto en los 
 primeros instantes puede estimarse a través de la relación de Hugoniot 
 para impacto simétrico\cite{Marsh1980}:
 
@@ -275,7 +281,7 @@ para impacto simétrico\cite{Marsh1980}:
 
 donde $\rho_0$ es la densidad del material en reposo, $U_s$ es la 
 velocidad de propagación de la onda de choque, y $u_p$ es la velocidad 
-de partícula del material (no del polvo). Para metales, $U_s$ y $u_p$ 
+de partícula detrás del frente de choque. Para metales, $U_s$ y $u_p$ 
 se relacionan empíricamente mediante:
 \begin{equation}
 	U_s = c_0 + s \, u_p
@@ -293,12 +299,12 @@ $u_p \approx v_i/2$, por lo que la presión de contacto resulta:
 	\label{eq:hugoniot_P}
 \end{equation}
 
-Para el titanio, con $\rho_0 = 4510$~kg/m$^3$, $c_0 = 5020$~m/s y 
-$s \approx 1.066$\cite{Marsh1980}, y considerando velocidades de 
+Para el aluminio, con $\rho_0 = 2700$~kg/m$^3$, $c_0 = 5328$~m/s y 
+$s \approx 1.338$\cite{Marsh1980}, y considerando velocidades de 
 impacto en el rango $v_i = 600$--$900$~m/s, la ecuación 
 \ref{eq:hugoniot_P} entrega presiones de contacto de aproximadamente 
-7--12~GPa, lo cual supera ampliamente el límite de fluencia estático 
-del material ($\sigma_y \approx 400$~MPa).
+5--9~GPa, lo cual supera ampliamente el límite de fluencia estático 
+del material ($\sigma_y \approx 35$--$280$~MPa).
 
 La elevada tasa de deformación resultante, del orden de 
 \(\dot{\varepsilon} \sim 10^6\)--\(10^9\)~s\(^{-1}\)~\cite{Assadi2003}, 
@@ -341,7 +347,7 @@ comportamiento isótropo~\cite{Grujicic2004}.En la Figura \ref{fig:5} se observa
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.85\linewidth]{imgs/pip.jpg}
-	\caption[Simulación de la deformación plástica y el campo de temperatura en el impacto de una partícula de cobre en distintos momentos]{Simulación de la deformación plástica y el campo de temperatura en el impacto de una partícula de cobre en distintos momentos, la cual incluye endurecimiento Johnson-Cook y ablandamiento. Se muestra la escala de colores para la deformación plástica en a), y para le temperatura en Kelvin en b). \cite{HassaniGangaraj2018}}
+	\caption[Simulación de la deformación plástica y el campo de temperatura en el impacto de una partícula de cobre en distintos momentos]{Simulación de la deformación plástica y el campo de temperatura en el impacto de una partícula de cobre en distintos momentos, la cual incluye endurecimiento Johnson-Cook y ablandamiento. Se muestra la escala de colores para la deformación plástica en a), y para la temperatura en Kelvin en b). \cite{HassaniGangaraj2018}}
 	\label{fig:5}
 \end{figure}
 
@@ -376,7 +382,7 @@ tensiones residuales son de naturaleza tensora debido a la contracción por enfr
 Las tensiones compresivas favorecen la integridad mecánica del depósito al inhibir la propagación de microgrietas en la interfaz 
 partícula-sustrato\cite{Champagne2016unique}. Sin embargo, cuando los esfuerzos compresivos en el plano de la interfaz son excesivos, pueden inducir pandeo local (\textit{buckling}) en depósitos de pared delgada o generar esfuerzos de cizalle en los bordes del depósito que comprometen la adhesión al sustrato.
 
-Como se mencionó, los esfuerzos tensivos surgen del enfriamiento diferencial entre el depósito —que se contrae térmicamente al enfriarse desde la temperatura de impacto— y el sustrato, que permanece comparativamente frío durante el proceso \cite{Yin2022review}. Cuando esta contracción está restringida por la adherencia interfacial, se generan tensiones de tracción que facilitan la apertura de grietas normales a la superficie y la delaminación por tracción directa en la interfaz. En la práctica, el perfil de esfuerzos residuales resultante es la superposición de ambas contribuciones: el efecto de \textit{peening} tiende a dominar a temperaturas de gas moderadas, mientras que el gradiente térmico cobra mayor relevancia al procesar materiales de alta conductividad térmica o al emplear temperaturas de precalentamiento elevadas \cite{Moridi2014}.
+Como se mencionó, los esfuerzos surgen del enfriamiento diferencial entre el depósito (que se contrae térmicamente al enfriarse desde la temperatura de impacto) y el sustrato, que permanece comparativamente frío durante el proceso \cite{Yin2022review}. Cuando esta contracción está restringida por la adherencia interfacial, se generan tensiones de tracción que facilitan la apertura de grietas normales a la superficie y la delaminación por tracción directa en la interfaz. En la práctica, el perfil de esfuerzos residuales resultante es la superposición de ambas contribuciones: el efecto de \textit{peening} tiende a dominar a temperaturas de gas moderadas, mientras que el gradiente térmico cobra mayor relevancia al procesar materiales de alta conductividad térmica o al emplear temperaturas de precalentamiento elevadas \cite{Moridi2014}.
 
 Sin embargo, la energía elástica almacenada en la partícula deformada introduce 
 también una tendencia al rebote elástico (\textit{elastic springback}), mediante 
@@ -403,14 +409,14 @@ de energía es máxima y la deformación es axialmente simétrica.
 \end{figure}
 
 
-A medida que $\theta$ aumenta, la componente normal disminuye y la eficiencia de deposición decrece, existiendo un \textbf{ángulo crítico} más allá del cual la partícula no logra adherirse \cite{Wong2013}. Para el titanio depositado con $N_{2}$, dicho ángulo se sitúa en torno a los 40°-45° respecto a la normal de la superficie, dependiendo del par partícula-sustrato \cite{Binder2011}.
+A medida que $\theta$ aumenta, la componente normal disminuye y la eficiencia de deposición decrece, existiendo un \textbf{ángulo crítico} más allá del cual la partícula no logra adherirse \cite{Wong2013}. Por ejemplo, para el titanio depositado con $N_{2}$, dicho ángulo se sitúa en torno a los 40°-45° respecto a la normal de la superficie, dependiendo del par partícula-sustrato \cite{Binder2011}.
 
 La respuesta del sustrato al impacto está gobernada por la relación entre
 sus propiedades mecánicas y las de la partícula proyectada. Cuando existe
-una marcada asimetría de dureza entre ambos materiales ---como ocurre,
+una marcada asimetría de dureza entre ambos materiales (como ocurre,
 por ejemplo, en la proyección de titanio sobre aluminio, donde el primero
 presenta $\sim$150--180~HV en estado recocido \cite{Callister2018} frente
-a los $\sim$30--50~HV del segundo--- la deformación plástica se concentra
+a los $\sim$30--50~HV del segundo) la deformación plástica se concentra
 en el sustrato, generando un cráter que promueve el anclaje mecánico por
 incrustación \cite{Binder2011}. No obstante, este mismo mecanismo
 dificulta la fragmentación de la capa de óxido nativa: cuando la
@@ -423,7 +429,7 @@ de tiempo del impacto es varios órdenes de magnitud inferior a la escala
 de difusión térmica, la conductividad del sustrato no tiene influencia
 apreciable sobre la dinámica de la ASI; el comportamiento térmico en la
 interfaz queda determinado por las condiciones adiabáticas locales, con
-independencia de la difusividad bulk de los materiales involucrados.
+independencia de la difusividad de los materiales involucrados.
 
 Adicionalmente, la microestructura del sustrato influye en la uniformidad
 de la deformación bajo impacto. Un material de microestructura homogénea
@@ -508,7 +514,7 @@ inoxidable producen depósitos con mayor porosidad residual\cite{Papyrin2007}. A
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.75\linewidth]{imgs/morfo.jpg}
-	\caption[Relación entre la velocidad de impacto de partículas de Ti, la porosidad y la microdureza]{Relación entre la velocidad de impacto de partículas de Ti, la porosidad y la microdureza: (a) porosidad en función de la velocidad de impacto, (b) microdureza en función de la velocidad y (c) microdureza en función de la porosidad. \cite{Huang2020}}
+	\caption[Relación entre la velocidad de impacto de partículas de Ti, la porosidad y la microdureza]{Relación entre la velocidad de impacto de partículas de Ti esféricas e irregulares, la porosidad y la microdureza: (a) porosidad en función de la velocidad de impacto, (b) microdureza en función de la velocidad y (c) microdureza en función de la porosidad. \cite{Huang2020}}
 	\label{fig:11}
 \end{figure}
 
@@ -587,7 +593,7 @@ de uso frecuente en CS.
 
 Operar dentro de la ventana de deposición 
 es condición necesaria pero no suficiente para garantizar adhesión: 
-la temperatura de precalentamiento del gas, el ángulo de impacto, 
+la temperatura de precalentamiento del polvo, el ángulo de impacto, 
 el estado superficial del sustrato y la morfología del polvo modulan 
 la eficiencia de deposición (sección 2.1.7) incluso cuando la velocidad de partícula 
 se encuentra dentro del rango admisible\cite{Papyrin2007}. 
@@ -609,7 +615,7 @@ temperatura de fusión [K], $\rho_p$ la densidad de la partícula
 [\si{kg.m^{-3}}], y $c_p$ la capacidad calorífica específica a presión 
 constante [\si{J.kg^{-1}.K^{-1}}]. Los factores $F_1$ y 
 $F_2$ son coeficientes adimensionales determinados 
-experimentalmente, los cuales valen 0.4 y 0.3 respectivamente para el caso del titanio, de acuerdo a Wong et al.\cite{Wong2013}.
+experimentalmente, los cuales valen, por ejemplo, 0.4 y 0.3 respectivamente para el caso del titanio, de acuerdo a Wong et al.\cite{Wong2013}.
 
 \subsection{Eficiencia de deposición}
 
@@ -640,26 +646,18 @@ donde $Q$ es el flujo volumétrico de polvo, $t$ el tiempo del proceso con proye
 Desde una perspectiva física, la DE está directamente vinculada a la fracción
 de partículas que alcanzan o superan la velocidad crítica $v_c$ al momento del
 impacto, como se observa en las Figura \ref{fig:ventana_deposicion} y \ref{fig:wongde}. Las partículas con velocidad de impacto $v_p < v_c$ rebotan sin
-adherirse, mientras que aquellas con $v_p \geq v_c$ sufren la inestabilidad
-de corte adiabático necesaria para la unión metalúrgica. En consecuencia, la
+adherirse, mientras que aquellas con $v_p \geq v_c$ sufren la ASI necesaria para la unión metalúrgica. En consecuencia, la
 DE puede interpretarse como una medida integral de cuán efectivamente el sistema
-— tobera, gas propulsor y parámetros de proceso — acelera las partículas por
-encima de dicho umbral~\cite{Assadi2003, Schmidt2006}.
+(tobera, gas propulsor y parámetros de proceso) acelera las partículas por
+encima de dicho umbral \cite{Assadi2003, Schmidt2006}.
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.6\linewidth]{imgs/wongde.png}
-	\caption[Efecto de la velocidad y forma de partícula sobre la eficiencia de deposición en CS de titanio puro]{Efecto de la velocidad y forma de partícula sobre la eficiencia de deposición\cite{Wong2013}.}
+	\caption[Efecto de la velocidad y forma de partícula sobre la eficiencia de deposición en CS de titanio puro]{Efecto de la velocidad y forma de partícula sobre la eficiencia de deposición en CS de titanio puro\cite{Wong2013}.}
 	\label{fig:wongde}
 \end{figure}
 
-Esta dependencia implica que la DE es sensible a todos los factores que afectan
-la velocidad de impacto: presión y temperatura del gas, geometría de la tobera,
-tamaño y densidad de las partículas, y distancia de trabajo. En particular, para
-materiales de alta resistencia como el Ti-6Al-4V, cuya velocidad crítica es
-elevada, la DE tiende a ser baja en condiciones de proceso moderadas, lo que
-refuerza la importancia del diseño de tobera y la selección de parámetros
-operacionales para maximizar la fracción de partículas depositadas~\cite{Moridi2014}.
 
 \subsection{Perfil de deposición}
 
@@ -668,7 +666,7 @@ de erosión, modulado por la distribución espacial de partículas en
 torno al eje de la tobera. Dicha distribución está ligada a los 
 fenómenos convectivos del jet supersónico, la morfología e inercia 
 de las partículas, y el cambio progresivo en el ángulo de incidencia 
-local producto de la acumulación de capas anteriores. El resultado 
+local producto de la acumulación de capas anteriores, como se ha mencionado en las secciones anteriores. El resultado 
 macroscópico de estos fenómenos es el \textbf{perfil de deposición} 
 (\textbf{PD}), que describe la distribución espacial del espesor 
 depositado en función de la posición radial respecto al eje del 
@@ -689,8 +687,7 @@ el centro del depósito.
 
 En términos generales, el PD se aproxima a una distribución 
 Gaussiana simétrica respecto al eje de la tobera~\cite{Kotoban2017}, como se observa en la Figura \ref{Kotokoto}, 
-de modo que sus parámetros estadísticos --- valor máximo, desviación 
-estándar y ancho a media altura --- son los descriptores habituales 
+de modo que sus parámetros estadísticos son los descriptores habituales 
 para caracterizar la geometría del depósito. Sin embargo, la 
 aproximación Gaussiana no es universalmente válida: dependiendo de 
 las condiciones de proceso y la geometría de la tobera, el PD puede 
@@ -752,21 +749,20 @@ De manera análoga, las capas subsecuentes exhiben una eficiencia de deposición
 
 Para fines predictivos, el PD puede modelarse analíticamente como 
 el producto de la distribución espacial de flujo de partículas del 
-jet --- aproximada como Gaussiana --- y una función de eficiencia de 
+jet (aproximada como Gaussiana) y una función de eficiencia de 
 deposición local que depende del ángulo de incidencia y la velocidad 
 de impacto en cada punto radial~\cite{Kotoban2017}. Este enfoque 
 permite estimar la geometría del depósito a partir de los parámetros 
 de proceso sin recurrir a simulaciones CFD completas, y constituye 
 una base para los modelos de planificación de trayectoria en 
-manufactura aditiva por cold spray.
-
+manufactura aditiva por CS
 
 
 \section{Fabricación por CS}
 
 \subsection{Parámetros relevantes}
 
-Cualquier proceso de fabricación está determinado por distintas categorías de parámetros, las cuales podemos dividir como: \textbf{parámetros de hardware (PH)}, \textbf{parámetros operativos (PO)} y \textbf{parámetros de trayectoria (PT)}. Los PH están asociados a la construcción del equipo y los componentes instalados, definiendo los rangos de operación disponibles, como lo sería el espacio de trabajo. Los PO suelen tratarse de valores numéricos que definen características generales del proceso, como velocidad transversal de la herramienta, aceleración y temperatura de proceso, entre otros. Estos parámetros varían, por lo general, dependiendo del tipo de material a tratar y el compromiso tiempo/calidad objetivo. Por último, los PT están ligados a la definición geométrica de las rutas de la herramienta. Entre estos se encuentran las estrategias y parámetros de hatching o rasterizado, que corresponden al patrón de pasadas paralelas con que la herramienta recorre y cubre una superficie (Figura \ref{fig_hachi}), y cuya separación entre líneas adyacentes —denominada distancia de hatching o scan step— determina el grado de solapamiento entre pasadas consecutivas.
+Cualquier proceso de fabricación está determinado por distintas categorías de parámetros, las cuales podemos dividir como: \textbf{parámetros de hardware (PH)}, \textbf{parámetros operativos (PO)} y \textbf{parámetros de trayectoria (PT)}. Los PH están asociados a la construcción del equipo y los componentes instalados, definiendo los rangos de operación disponibles, como lo sería el espacio de trabajo. Los PO suelen tratarse de valores numéricos que definen características generales del proceso, como velocidad transversal de la herramienta, aceleración y temperatura de proceso, entre otros. Estos parámetros varían, por lo general, dependiendo del tipo de material a tratar y el compromiso tiempo/calidad objetivo. Por último, los PT están ligados a la definición geométrica de las rutas de la herramienta. Entre estos se encuentran las estrategias y parámetros de hatching o rasterizado, que corresponden al patrón de pasadas paralelas con que la herramienta recorre y cubre una superficie (Figura \ref{fig_hachi}), y cuya separación entre líneas adyacentes, denominada distancia de hatching o scan step, determina el grado de solapamiento entre pasadas consecutivas.
 
 \begin{figure}[h!]
 	\centering
@@ -775,9 +771,9 @@ Cualquier proceso de fabricación está determinado por distintas categorías de
 	\label{fig_hachi}
 \end{figure}
 
-En el proceso de cold spray convencional, los parámetros operativos más relevantes incluyen la presión y temperatura del gas propulsor, el tipo de gas utilizado, la tasa de alimentación de polvo, la velocidad transversal de la boquilla y la distancia de standoff, como se ha discutido en la sección anterior. A estos se suman parámetros de trayectoria como el ángulo de spray, el paso de escaneo y el patrón de movimiento de la boquilla, los cuales ejercen una influencia significativa sobre el espesor, la porosidad y las tensiones residuales del depósito. 
+En el proceso de CS convencional, los PO más relevantes incluyen la presión y temperatura del gas propulsor, el tipo de gas utilizado, la tasa de alimentación de polvo, la velocidad transversal de la boquilla y la distancia de standoff, como se ha discutido en la sección anterior. A estos se suman parámetros de trayectoria como el ángulo de spray, el paso de escaneo y el patrón de movimiento de la boquilla, los cuales ejercen una influencia significativa sobre el espesor, la porosidad y las tensiones residuales del depósito. 
 
-En cuanto a la estrategia de trayectoria, el enfoque tradicional en cold spray para recubrimiento superficial consiste en un patrón de rasterizado rectilíneo planar: la boquilla recorre pasadas paralelas en una dirección fija, desplazándose lateralmente una distancia igual al paso de hatching al completar cada línea, hasta cubrir la totalidad de la superficie objetivo \cite{Garfias2023}. El solapamiento entre pasadas adyacentes es intencional y su magnitud está determinada por la relación entre el paso de hatching y el ancho del spot de deposición, de modo que la superposición de perfiles gaussianos consecutivos produzca un espesor acumulado más uniforme. En deposición multicapa, es práctica habitual alternar la dirección del rasterizado entre capas sucesivas mediante una estrategia de cross-hatching (patrón en el que la dirección de las pasadas se rota entre capas, típicamente 90°, generando una trama cruzada), con el fin de reducir la anisotropía mecánica del depósito asociada a la direccionalidad de las interfaces entre pasadas \cite{Yin2018anisotropy}.
+En cuanto a los PT, el enfoque tradicional en CS para recubrimiento superficial consiste en un patrón de rasterizado rectilíneo planar: la boquilla recorre pasadas paralelas en una dirección fija, desplazándose lateralmente una distancia igual al paso de hatching al completar cada línea, hasta cubrir la totalidad de la superficie objetivo \cite{Garfias2023}. El solapamiento entre pasadas adyacentes es intencional y su magnitud está determinada por la relación entre el paso de hatching y el ancho del spot de deposición, de modo que la superposición de perfiles gaussianos consecutivos produzca un espesor acumulado más uniforme. En deposición multicapa, es práctica habitual alternar la dirección del rasterizado entre capas sucesivas mediante una estrategia de cross-hatching (patrón en el que la dirección de las pasadas se rota entre capas, típicamente 90°, generando una trama cruzada), con el fin de reducir la anisotropía mecánica del depósito asociada a la direccionalidad de las interfaces entre pasadas \cite{Yin2018anisotropy}.
 
 En un estudio de Wu et al, se demostró que la trayectoria tiene influencia significativa sobre la historia térmica del depósito y la distribución de tensiones residuales, sin diferencias apreciables en microestructura ni propiedades mecánicas\cite{Wu2021trajectories}. Asimismo, los depósitos generados presentaron características anisotrópicas atribuibles a la direccionalidad de las pasadas, las cuales no son eliminadas por tratamiento térmico post-deposición, aunque este mejora el desempeño mecánico.
 
@@ -789,9 +785,9 @@ $z$ entre capas sucesivas necesario para alcanzar el espesor final deseado del r
 	\centering
 	\caption[Parámetros del proceso de CS clasificados por categoría]{Parámetros del proceso de CS clasificados por categoría.}
 	\label{tab:parametros_cs}
-	\begin{tabular}{llp{6cm}}
+	\begin{tabular}{llp{7cm}}
 		\hline
-		\textbf{Categoría} & \textbf{Símbolo / Acrónimo} & \textbf{Parámetro} \\
+		\textbf{Categoría} & \textbf{Símbolo} & \textbf{Parámetro} \\
 		\hline
 		\multirow{4}{*}{\textbf{Hardware (PH)}}
 		& $L_n$       & Longitud de la boquilla \\
@@ -818,11 +814,11 @@ $z$ entre capas sucesivas necesario para alcanzar el espesor final deseado del r
 	\end{tabular}
 \end{table}
 
-La selección de los parámetros operativos y de trayectoria no responde a una optimización univariable sino a un balance entre objetivos que frecuentemente se contraponen. En primer lugar, si bien aumentar el número de capas permite construir geometrías de mayor altura, la inclinación de las paredes del depósito crece con la altura acumulada, lo que reduce progresivamente la eficiencia de deposición al aumentar el ángulo efectivo de impacto de las partículas respecto a la superficie local. Existe por tanto un punto de operación más allá del cual continuar depositando resulta contraproducente en términos de eficiencia, independientemente de la altura máxima alcanzable.
+La selección de los PO y de los PT no responde a una optimización univariable sino a un balance entre objetivos que frecuentemente se contraponen. En primer lugar, si bien aumentar el número de capas permite construir geometrías de mayor altura, la inclinación de las paredes del depósito crece con la altura acumulada, lo que reduce progresivamente la eficiencia de deposición al aumentar el ángulo efectivo de impacto de las partículas respecto a la superficie local. Existe por tanto un punto de operación más allá del cual continuar depositando resulta contraproducente en términos de eficiencia, independientemente de la altura máxima alcanzable.
 
  En segundo lugar, minimizar la porosidad no es necesariamente el objetivo en todos los casos: existen aplicaciones donde una porosidad controlada es deseable, como en recubrimientos con función de disipación de energía, estructuras con permeabilidad específica, o superficies de contacto que requieren retención de lubricante. Dado que la porosidad depende de varios parámetros (como la velocidad transversal de la herramienta), su valor puede modularse ajustando las condiciones operativas según el requerimiento funcional. 
  
- Finalmente, un factor determinante puede ser el costo, principalmente por el consumo de gas propulsor: a diferencia de la energía eléctrica, el gas —en particular el nitrógeno o el helio— representa un costo directo proporcional al tiempo de operación, lo que introduce una presión hacia la minimización del tiempo de fabricación que debe ponderarse frente a los objetivos de calidad microestructural y geométrica del depósito.
+ Finalmente, un factor determinante puede ser el costo, principalmente por el consumo de gas propulsor. El gas representa un costo directo proporcional al tiempo de operación, lo que introduce una presión hacia la minimización del tiempo de fabricación que debe ponderarse frente a los objetivos de calidad microestructural y geométrica del depósito.
 
 \subsection{Características de productos por CS}
 
@@ -835,8 +831,8 @@ de estancamiento del gas portador. A mayor
 presión de estancamiento, mayor velocidad de las partículas, mayor
 aplastamiento de los splats individuales y, en consecuencia, una superficie
 más uniforme. Winnicki et al. estudiaron sistemáticamente
-este efecto en recubrimientos compuestos Al+Al$_2$O$_3$ depositados por LPCS,
-variando la presión entre 0.5 y 0.7~MPa y la temperatura entre 573 y 673~K,
+este efecto en recubrimientos compuestos Al+Al$_2$O$_3$ depositados por CS a baja presión,
+variando la presión entre 0.5 y 0.7 MPa y la temperatura entre 573 y 673 K,
 y confirmaron la influencia de ambos parámetros sobre la estereometría
 superficial del depósito \cite{Winnicki2014stereometry}.
 
@@ -897,7 +893,7 @@ procesos de mecanizado convencional para ajustar tolerancias dimensionales o mej
 
 \subsection{Estructura de costos}
 
-El costo total de una operación de cold spray puede descomponerse en tres 
+El costo total de una operación de CS puede descomponerse en tres 
 componentes principales: el costo de los materiales consumibles, el costo 
 operativo del proceso y el costo de los tratamientos posteriores requeridos \cite{Helfritch2015economics}.
 
@@ -917,7 +913,7 @@ fabricación tiene un impacto directo y lineal sobre este componente del costo,
 lo que introduce una presión hacia la optimización de la velocidad de 
 deposición y la eficiencia de la trayectoria. 
 
-La elección del gas propulsor tiene una incidencia directa y significativa 
+La elección del gas propulsor tiene una incidencia significativa 
 sobre este componente del costo. El helio produce velocidades de partícula 
 considerablemente mayores que el nitrógeno para las mismas condiciones de 
 presión y temperatura, debido a su menor masa molar y mayor constante 
@@ -961,7 +957,7 @@ específica \cite{Stier2014, Helfritch2015economics, CerdaLobos2024}.
 
 
 El \textbf{costo del polvo} constituye el segundo componente relevante. Los 
-polvos para cold spray, al requerir distribuciones granulométricas controladas 
+polvos para CS, al requerir distribuciones granulométricas controladas 
 y morfologías específicas, son considerablemente más costosos que el material 
 en formatos comerciales estándar \cite{Stier2014}. Para titanio en particular, el proceso de 
 atomización puede multiplicar el costo del material bruto por un factor de 
@@ -1025,7 +1021,7 @@ objetivo central de cualquier estrategia de reducción de costos en CS.
 
 \subsection{Aplicaciones típicas}
 
-Las aplicaciones más consolidadas del cold spray son los recubrimientos 
+Las aplicaciones más consolidadas del CS son los recubrimientos 
 funcionales y la reparación dimensional de componentes, aprovechando en ambos 
 casos las ventajas del proceso en estado sólido: ausencia de zona afectada 
 por calor, tensiones residuales compresivas, baja oxidación y preservación 
@@ -1080,7 +1076,7 @@ depósito y el sustrato: la adhesión debe ser suficiente para soportar las
 cargas de servicio, lo que en algunos casos requiere tratamiento térmico 
 posterior para consolidar la interfaz~\cite{Moridi2014}.
 
-En aplicaciones de recubrimiento, el cold spray se emplea para conferir 
+En aplicaciones de recubrimiento, el CS se emplea para conferir 
 propiedades superficiales específicas sin alterar el sustrato subyacente. 
 Las funcionalidades más frecuentes son:
 
@@ -1094,7 +1090,7 @@ Las funcionalidades más frecuentes son:
 	
 	\item \textbf{Protección anticorrosión:} recubrimientos de zinc o 
 	aluminio sobre acero estructural o naval, donde el depósito actúa como 
-	ánodo de sacrificio. A diferencia de la galvanización, el cold spray 
+	ánodo de sacrificio. A diferencia de la galvanización, el CS 
 	no requiere inmersión en baño fundido ni genera efluentes, lo que lo 
 	hace viable para reparaciones en campo~\cite{Champagne2016unique}.
 	
@@ -1123,7 +1119,7 @@ manufactura sustractiva, en la que la pieza emerge por remoción de material
 desde un bloque inicial, y con la manufactura formativa, en la que el 
 material es conformado por deformación plástica o fundición.
 
-Para que un proceso de fabricación aditiva sea funcionalmente viable, el material depositado debe, por una parte, permanecer en la posición definida por la trayectoria —condición que asegura la fidelidad geométrica y la constructibilidad capa a capa— y, por otra, desarrollar una adhesión intercapa suficiente para que la estructura soporte su propio peso y permita su manipulación, incluso cuando el modelo requiera postproceso para alcanzar sus propiedades mecánicas finales.
+Para que un proceso de fabricación aditiva sea funcionalmente viable, el material depositado debe, por una parte, permanecer en la posición definida por la trayectoria, condición que asegura la fidelidad geométrica y la constructibilidad capa a capa, y por otra, desarrollar una adhesión intercapa suficiente para que la estructura soporte su propio peso y permita su manipulación, incluso cuando el modelo requiera postproceso para alcanzar sus propiedades mecánicas finales.
 
 La adición controlada de material otorga ventajas que no son accesibles en 
 procesos convencionales. En primer lugar, permite una mayor eficiencia en 
@@ -1140,7 +1136,7 @@ requiere acceso de herramienta a cada cara, la FA construye la pieza sin
 restricciones de acceso, permitiendo voladizos, cavidades internas y 
 estructuras reticulares \cite{Gibson2015}.
 
-La libertad geométrica que ofrece la FA encuentra su complemento computacional en la optimización topológica (OT), método numérico que, dado un dominio de diseño y condiciones de borde, determina la distribución óptima de material minimizando una función objetivo —típicamente la flexibilidad global— sujeta a una restricción de volumen, produciendo geometrías de alta relación rigidez-masa con morfologías orgánicas y no convexas \cite{Meng2020topology}, como se observa en la Figura \ref{optiam}. Estas geometrías resultan en general irrealizables mediante procesos sustractivos convencionales, pero son directamente manufacturables por FA. La integración de ambas tecnologías ha consolidado el paradigma del \textit{Design for Additive Manufacturing} (DfAM), en el cual las restricciones propias del proceso —ángulo de voladizo, resolución mínima y anisotropía microestructural— se incorporan como restricciones dentro del problema de optimización \cite{Meng2020topology}.
+La libertad geométrica que ofrece la FA encuentra su complemento computacional en la optimización topológica (OT), método numérico que, dado un dominio de diseño y condiciones de borde, determina la distribución óptima de material minimizando una función objetivo sujeta a una restricción de volumen, produciendo geometrías de alta relación rigidez-masa con morfologías orgánicas y no convexas \cite{Meng2020topology}, como se observa en la Figura \ref{optiam}. Estas geometrías resultan en general irrealizables mediante procesos sustractivos convencionales, pero son directamente manufacturables por FA. La integración de ambas técnicas ha consolidado el paradigma del \textit{Design for Additive Manufacturing} (DfAM), en el cual las restricciones propias del proceso (ángulo de voladizo, resolución mínima y anisotropía microestructural) se incorporan como restricciones dentro del problema de optimización \cite{Meng2020topology}.
 
 \begin{figure}[h!]
 	\centering
@@ -1152,7 +1148,7 @@ La libertad geométrica que ofrece la FA encuentra su complemento computacional 
 En contrapartida, la FA presenta limitaciones relevantes. Las tasas de 
 deposición son generalmente bajas en comparación con procesos de fabricación 
 en serie, y los costos por pieza suelen ser mayores a escala industrial. 
-Por esto, la MA encuentra su nicho competitivo en contextos donde el volumen 
+Por esto, la FA encuentra su nicho competitivo en contextos donde el volumen 
 de producción es pequeño a mediano y las piezas son de geometría compleja o 
 altamente personalizadas, como componentes aeronáuticos o espaciales 
 estructurales, implantes biomédicos, entre otros \cite{Herzog2016}.
@@ -1174,12 +1170,11 @@ fabricación planar, en el que cada capa se deposita en un plano horizontal
 fijo y la pieza crece en la dirección vertical mediante la acumulación 
 sucesiva de estas láminas, como se ejemplifica en el diagrama para un proceso de impresión FDM en la Figura \ref{nonpla}. Este enfoque simplifica considerablemente la 
 planificación de trayectorias, pues el problema 
-se reduce a la generación de contornos e infill en planos paralelos, 
+se reduce a la generación de contornos y rellenos en planos paralelos, 
 estrategia que es compatible con sistemas de tres ejes de libertad. No 
 obstante, la fabricación planar impone restricciones geométricas propias: 
-las superficies inclinadas presentan un efecto de escalonado (\textit{staircase 
-	effect}) cuya severidad depende del espesor de capa, y los voladizos 
-pueden requerir para cierto rango estructuras de soporte sacrificiales que deben ser removidas en 
+las superficies inclinadas presentan un efecto de escalonado cuya severidad depende del espesor de capa, y los voladizos 
+pueden requerir para cierto rango estructuras de soporte desechables que deben ser removidas en 
 postproceso, incrementando el tiempo de fabricación y pudiendo comprometer 
 la integridad superficial de la pieza~\cite{Gibson2015}.
 
@@ -1188,7 +1183,7 @@ superficies curvas o en direcciones variables, aprovechando los grados de
 libertad adicionales de sistemas con cuatro o más ejes. Esta capacidad 
 reduce el efecto de escalonado en superficies inclinadas (Figura \ref{nonpla}), puede eliminar 
 la necesidad de soportes en ciertas geometrías y permite orientar el 
-material de manera favorable respecto a las cargas de servicio~\cite{AFSHARI2025284}. 
+material de manera favorable respecto a las cargas de servicio, aunque aumentando la complejidad para la generación de trayectorias \cite{AFSHARI2025284}. 
 
 \begin{figure}[h!]
 	\centering
@@ -1211,14 +1206,13 @@ bajo vacío y utiliza un haz de electrones como fuente de energía.
 
 En SLM, el material se encuentra en un lecho de polvo sobre el que se 
 traza la sección transversal de la pieza mediante un haz láser de alta 
-energía, el cual funde completamente las partículas y las suelda con la 
-capa inferior. Completada una capa, la plataforma desciende un espesor 
+energía, el cual calienta las partículas y genera soldaduras, incluyendo con las partículas de la capa inferior. Completada una capa, la plataforma desciende un espesor 
 de capa (típicamente 20--60~\(\mu\)m), se deposita polvo nuevo y se 
 repite el proceso hasta completar el volumen~\cite{Gibson2015}, como se muestra en la Figura \ref{fig:sinter}. El proceso 
 ocurre en cámara con atmósfera inerte de nitrógeno o argón para evitar 
 la oxidación del material fundido. La granulometría y morfología del polvo 
 tienen un papel determinante en la resolución espacial y en la transferencia 
-de calor durante la fusión: polvos esféricos con distribución estrecha 
+de calor: polvos esféricos con distribución estrecha 
 (típicamente 10--45~\(\mu\)m para SLM) favorecen la densificación y 
 reproducibilidad del proceso~\cite{Herzog2016}.
 
@@ -1235,11 +1229,10 @@ construcción por capas de polvo. Adicionalmente, la cohesión incompleta
 entre partículas introduce una porosidad intrínseca, cuya magnitud depende 
 fuertemente de parámetros operativos como la potencia del láser, la 
 velocidad de escaneo y la densidad de energía volumétrica: valores 
-insuficientes generan fusión incompleta, mientras que valores excesivos 
-inducen evaporación del material y formación de poros por 
-\textit{keyholing}~\cite{Aboulkhair2014porosity}. Esta porosidad no deseada 
+insuficientes generan soldadura incompleta, mientras que valores excesivos 
+inducen evaporación del material y formación de poros\cite{Aboulkhair2014porosity}. Esta porosidad no deseada 
 puede tratarse mediante los mismos procedimientos descritos para depósitos 
-de cold spray: recocido o HIP para reducir porosidad y aliviar tensiones 
+de CS: recocido o HIP para reducir porosidad y aliviar tensiones 
 residuales.
 
 No obstante, la porosidad no constituye en todos los casos una condición 
@@ -1267,8 +1260,7 @@ Entre los materiales y aplicaciones más representativos de SLM en metales se en
 	combustión y toberas de cohetes, donde se requiere resistencia mecánica 
 	a alta temperatura. 
 	
-	\item \textbf{Aceros inoxidables y aceros de herramienta (316L, 
-		17-4~PH, 1.2709):} utilizados en dispositivos de sujeción con canales de refrigeración 
+	\item \textbf{Aceros inoxidables y aceros de herramienta (316L):} utilizados en dispositivos de sujeción con canales de refrigeración 
 	conformados, moldes de inyección y componentes estructurales en 
 	industria aeronáutica y automotriz donde se requiere resistencia a la 
 	corrosión combinada con complejidad geométrica.
@@ -1283,11 +1275,11 @@ Entre los materiales y aplicaciones más representativos de SLM en metales se en
 \end{itemize}
 
 Las aleaciones de titanio, y en particular el Ti-6Al-4V, constituyen un 
-caso de especial interés para la manufactura aditiva. Su baja maquinabilidad, 
+caso de especial interés para la FA. Su baja maquinabilidad, 
 debida a la combinación de alta dureza, baja conductividad térmica y 
 reactividad química con las herramientas de corte, encarece notablemente 
 su procesamiento por vías convencionales y genera un elevado desperdicio 
-de material en operaciones sustractivas. La manufactura aditiva permite 
+de material en operaciones sustractivas. La FA permite 
 explotar aún más sus características de ligereza y resistencia al disponer 
 la materia de forma optimizada según el campo de esfuerzos del diseño, 
 produciendo piezas de geometría compleja en estado cercano a la forma 
@@ -1298,7 +1290,7 @@ soportes estructurales, brackets y componentes de airframe con optimización
 topológica que pueden reducir la masa hasta un 25--30\% respecto al diseño 
 convencional manteniendo la vida a fatiga requerida; en medicina, implantes 
 ortopédicos de cadera, rodilla y columna vertebral con estructuras de 
-celda porosa (\textit{lattice}) que emulan la rigidez del hueso esponjoso 
+celda porosa que emulan la rigidez del hueso esponjoso 
 y favorecen la osteointegración; y en industria espacial, toberas y 
 componentes de propulsión donde la relación resistencia-peso es 
 crítica~\cite{Herzog2016}.
@@ -1339,7 +1331,7 @@ El titanio comercialmente puro, aunque de menor resistencia
 que el Ti-6Al-4V, comparte las mismas dificultades de procesamiento 
 convencional y presenta ventajas adicionales en términos de ductilidad, 
 biocompatibilidad y menor costo de materia prima. Su aplicación en 
-manufactura aditiva es de interés creciente, particularmente en 
+FA es de interés creciente, particularmente en 
 implantes médicos de carga moderada y recubrimientos funcionales, donde 
 la combinación de porosidad controlada y osteointegración favorecida 
 por la superficie de titanio puro supera en algunos aspectos a la 
@@ -1350,7 +1342,7 @@ Para mitigar estos efectos, los procesos PBF utilizan \textbf{estructuras
 forman parte de la pieza final pero cumplen dos funciones esenciales. 
 Primero, actúan como conductores térmicos que disipan el calor generado 
 en zonas críticas hacia la placa base, reduciendo los gradientes y el 
-riesgo de alabeo. Segundo, y al igual que en otras técnicas de FA, funcionan como andamios estructurales que 
+riesgo de \textit{warping}. Segundo, y al igual que en otras técnicas de FA, funcionan como andamios estructurales que 
 permiten construir voladizos, superficies inclinadas a ángulos menores 
 de aproximadamente 45° respecto a la horizontal, y geometrías sin 
 conectividad con la estructura principal, que de otro modo quedarían sin 
@@ -1360,12 +1352,12 @@ y su diseño tiene un impacto directo en el costo y tiempo total del proceso.
 
 \subsection{FA mediante CS}
 
-\subsubsection{Cold Spray Additive Manufacturing: concepto y fundamentos}
+\subsubsection{Cold Spray Additive Manufacturing (CSAM): concepto y fundamentos}
 
 El CS es esencialmente una tecnología de deposición controlada de material en el
 espacio, lo cual lo convierte en un candidato natural para ser implementado como
 método de fabricación aditiva de piezas tridimensionales. A diferencia de los
-procesos AM basados en fusión, el CS opera íntegramente en estado sólido: la
+procesos de FA basados en fusión, el CS opera íntegramente en estado sólido: la
 unión entre partículas y sustrato se logra mediante deformación plástica severa
 en el impacto, sin que el material alcance su temperatura de fusión en ninguna
 etapa del proceso. Esta característica le confiere ventajas estructurales
@@ -1375,18 +1367,16 @@ afectadas térmicamente, la mínima oxidación del material depositado y la
 preservación de la microestructura del polvo
 alimentador~\cite{Papyrin2007, Gibson2015}.
 
-Para implementar el CS como proceso AM, se requieren adaptaciones respecto al
+Para implementar el CS como proceso de FA, se requieren adaptaciones respecto al
 esquema convencional de recubrimiento. En CS estándar, el objetivo es depositar
 una capa delgada y homogénea sobre una superficie plana; en CSAM, en cambio, el
 objetivo es construir un volumen tridimensional con control geométrico preciso.
 Esto implica gestionar la acumulación progresiva de capas, el control del perfil
 de deposición, la trayectoria del efector final y la coherencia mecánica del
-depósito en su conjunto. A este conjunto de tecnologías y metodologías orientadas
-a la construcción aditiva mediante CS se le denomina \textbf{Cold Spray Additive
-	Manufacturing (CSAM)}~\cite{Moridi2014, Champagne2016unique}.
+depósito en su conjunto \cite{Moridi2014, Champagne2016unique}.
 
 Desde el punto de vista de las propiedades del material, los depósitos CSAM
-presentan en condición \textit{as-sprayed} una porosidad residual y una
+presentan en condición \textit{as-sprayed} (en verde) una porosidad residual y una
 cohesión interpartícula limitada, determinadas principalmente por la energía
 cinética de impacto y la deformabilidad del material. La densificación y la
 recuperación de propiedades mecánicas se logran típicamente mediante tratamientos
@@ -1416,8 +1406,8 @@ procesado por fusión.
 Lynch et al.~\cite{Lynch2013topology} demostraron la fabricabilidad de 
 componentes estructurales de geometría compleja mediante CSAM al integrar 
 optimización topológica en el ciclo de diseño. Partiendo de las restricciones 
-propias del proceso —línea de visión, ángulo de deposición, transiciones 
-graduales entre planos y geometría de sección transversal del depósito— los 
+propias del proceso (línea de visión, ángulo de deposición, transiciones 
+graduales entre planos y geometría de sección transversal del depósito) los 
 autores establecieron un conjunto de directrices de diseño para CSAM y las 
 aplicaron sobre un componente estructural real, depositado sobre un soporte 
 removible diseñado específicamente para satisfacer las restricciones 
@@ -1444,7 +1434,7 @@ atributo puede mejorarse controlando parámetros operacionales como la distancia
 de \textit{standoff} (por el cono de dispersión) y, principalmente, mediante el uso de
 microtoberas. 
 
-En el contexto del cold spray, el término microtobera (micronozzle) fue introducido por Sova et al.~\cite{Sova2013micronozzle, Sova2013velocity} para designar toberas convergente-divergentes cuya dimensión característica es sensiblemente inferior al rango convencional del proceso —diámetros de salida típicos de 4 a 10~mm— alcanzando diámetros del orden del milímetro o inferiores. La denominación no responde a una escala micrométrica en sentido metrológico estricto, sino a la reducción relativa de escala respecto a los sistemas estándar, motivada por el objetivo de aumentar la resolución espacial del depósito. Se observan microtoberas usadas por Sova et al. en la Figura \ref{microtobi}.
+En el contexto del CS, el término microtobera (micronozzle) fue introducido por Sova et al.~\cite{Sova2013micronozzle, Sova2013velocity} para designar toberas convergente-divergentes cuya dimensión característica es sensiblemente inferior al rango convencional del proceso (diámetros de salida típicos de 4 a 10~mm) alcanzando diámetros del orden del milímetro o inferiores. La denominación no responde a una escala micrométrica en sentido metrológico estricto, sino a la reducción relativa de escala respecto a los sistemas estándar, motivada por el objetivo de aumentar la resolución espacial del depósito. Se observan microtoberas usadas por Sova et al. en la Figura \ref{microtobi}.
 
 \begin{figure}[h!]
 	\centering
@@ -1558,7 +1548,7 @@ deflexión $\theta$, la distancia de desplazamiento lateral $s$ y la
 distancia de retroceso de la tobera $d$, equivalente al espesor de capa. 
 Los valores óptimos determinados para el sistema estudiado son $\theta = 
 \ang{30}$ y $s = 2\sigma$, donde $\sigma$ es la desviación estándar del 
-perfil gaussiano del depósito individual. En la Figura \ref{stratti} se observa un diagrama para la estrategia de teselación triangular, donde se refuerza el borde del depósito para generar una pared homogénea. En la Figura \ref{stratti2} se representa una estrategia análoga, con pistas superpuestas para generar volumenes mayores a una pared de un solo trazo.
+perfil gaussiano del depósito individual. En la Figura \ref{stratti} se observa un diagrama para la \textbf{estrategia de teselación triangular}, donde se refuerza el borde del depósito para generar una pared homogénea. En la Figura \ref{stratti2} se representa una estrategia análoga, con pistas superpuestas para generar volumenes mayores a una pared de un solo trazo.
 
 \begin{figure}[h!]
 	\centering
@@ -1642,10 +1632,9 @@ validado con materiales como acero inoxidable 316L, Cu, Ti y
 Ti-6Al-4V~\cite{Vaz2024MK316L}. 
 
 Bagherifard y colaboradores del Politecnico di Milano han abordado el problema
-del control geométrico en CSAM mediante modelos físicos del perfil de depósito.
+del control geométrico en CSAM mediante modelos físicos del PD.
 Vanerio et al.~\cite{Vanerio2021} desarrollaron un modelo 3D basado en
-ecuaciones en derivadas parciales capaz de simular la evolución del perfil de
-depósito en función de parámetros operacionales como la velocidad de barrido, el
+ecuaciones en derivadas parciales capaz de simular la evolución del PD en función de parámetros operacionales como la velocidad de barrido, el
 ángulo de incidencia, la distancia de trabajo y el número de pasadas. El modelo
 permite además simular condiciones complejas como pistas superpuestas con
 distintos ángulos, sustratos curvos y perfiles no gaussianos, constituyendo una
@@ -1655,7 +1644,7 @@ Avanzando sobre
 este modelo físico, Falco et al.~\cite{Falco2025DNN} proponen un marco
 computacional que integra un algoritmo de \textit{slicing} adaptativo con redes
 neuronales profundas entrenadas sobre datos generados por modelos analíticos
-físicos, permitiendo predecir el perfil de depósito con mayor eficiencia que los
+físicos, permitiendo predecir el PD con mayor eficiencia que los
 enfoques puramente físicos e incluyendo estrategias de planificación de
 trayectoria orientadas a maximizar la precisión geométrica y la eficiencia de
 material. La aplicación directa de redes neuronales al CSAM enfrenta sin embargo
@@ -1668,94 +1657,3 @@ reciente~\cite{Falco2025ColdSA} consolida los avances en estrategias de
 trayectoria y modelado de forma en CSAM, identificando el control geométrico
 como el principal obstáculo para la adopción industrial generalizada de esta
 tecnología.
-
-
-\subsubsection{CSAM de titanio comercialmente puro}
-
-Dado que el CS opera en estado sólido y no genera los gradientes térmicos
-propios de procesos como la sinterización láser selectiva (SLS), resulta
-especialmente atractivo para la fabricación aditiva de titanio
-comercialmente puro (CP-Ti), donde el control microestructural y la
-ausencia de oxidación son requisitos críticos~\cite{Yin2022review}. A
-diferencia del Ti-6Al-4V, el CP-Ti presenta mayor ductilidad intrínseca
-y una velocidad crítica de deposición más baja, lo que favorece altas
-eficiencias de deposición. 
-
-El proceso de CS permite además tasas de
-deposición del orden de varios \si{kg/h}, considerablemente superiores
-a las de las tecnologías AM basadas en fusión de lecho de
-polvo~\cite{Lomo2023CSAM}, lo que posiciona al CSAM de CP-Ti como una
-alternativa de alto rendimiento para la fabricación de piezas de gran
-escala.
-
-La viabilidad de fabricar componentes bulk de baja porosidad mediante
-CSAM de CP-Ti con nitrógeno como gas propulsor fue demostrada por
-MacDonald et al.~\cite{MacDonald2017}, quienes emplearon polvo de
-morfología irregular producido por el proceso Armstrong. Como se observa
-en la Figura~\ref{fig:peeq}, las partículas de morfología coral presentan
-una deformación plástica equivalente notablemente mayor que las esféricas
-tras el impacto, lo que se traduce en un mayor grado de aplastamiento y
-una menor fracción de vacíos interparticulares. Los autores reportaron que
-esta mayor deformabilidad favorece la densificación durante el impacto,
-constituyendo una ruta de bajo costo para la fabricación de piezas de
-geometría compleja. Sin embargo, los depósitos en condición
-\textit{as-sprayed} presentan porosidad residual y propiedades mecánicas
-considerablemente inferiores a las del material forjado~\cite{Lomo2023CSAM},
-lo que hace necesaria la aplicación de tratamientos post-proceso para
-alcanzar propiedades estructuralmente aceptables.
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.7\linewidth]{imgs/peeq.png}
-	\caption[Simulación de impacto entre partículas de titanio esféricas y con forma de coral]{Simulación de impacto y PEEQ (deformación plástica equivalente) entre partículas de titanio esféricas y con forma de coral a) esféricas y b) forma de coral.\cite{MacDonald2017}.}
-	\label{fig:peeq}
-\end{figure}
-
-Esta limitación ha motivado el estudio sistemático del prensado
-isostático en caliente (HIP) como tratamiento de consolidación.
-Petrovskiy et al.~\cite{Petrovskiy2019} reportaron que depósitos CS de
-CP-Ti en condición \textit{as-sprayed} exhiben una resistencia a
-tracción de tan solo \SI{110}{MPa}, atribuible a la débil cohesión
-interparticular y a la porosidad residual. Tras HIP a \SI{110}{MPa} y
-\SI{1173}{K}, la resistencia aumentó a \SI{480}{MPa} mediante la mejora
-de la difusión interfacial y la eliminación de la porosidad de pequeña
-escala; no obstante, la ductilidad resultante ($\sim$8\%) permaneció por
-debajo de la del titanio puro forjado, indicando que la porosidad
-residual de mayor escala constituye el factor limitante.
-
- Kumar
-et al.~\cite{Kumar2025} profundizaron en esta problemática identificando
-dos regímenes de consolidación dependientes de la presión aplicada: por
-debajo de \SI{90}{MPa}, el cierre de poros ocurre principalmente mediante
-deformación plástica, mientras que por encima de este umbral predominan
-mecanismos de difusión que conducen a la homogeneización microestructural
-y a la desaparición de la fase~$\beta$ retenida. Este umbral de
-\SI{90}{MPa} marca la saturación de las mejoras en dureza y resistencia
-a compresión, proporcionando una guía cuantitativa para el diseño de
-ciclos HIP en CSAM de CP-Ti.
-
-Desde el punto de vista de la fabricación de geometrías tridimensionales,
-un aspecto crítico es la acumulación de tensiones residuales compresivas
-durante la construcción capa por capa. Luzin et al.~\cite{Luzin2020wall}
-analizaron mediante difracción de neutrones la distribución de tensiones
-residuales en muestras bulk y paredes verticales de CP-Ti Grado~4
-fabricadas por CSAM, estableciendo que las tensiones compresivas
-generadas por el efecto \textit{peening} acumulado pueden inducir
-distorsiones dimensionales en geometrías complejas si no se controlan
-adecuadamente mediante la planificación de trayectorias y la selección
-de parámetros de deposición.
-
-En conjunto, los trabajos revisados evidencian un panorama en el que la
-investigación en CSAM de CP-Ti se ha concentrado predominantemente en la
-caracterización de propiedades mecánicas de los depósitos, el estudio de
-tratamientos post-proceso y el análisis de tensiones residuales en
-geometrías de referencia. Si bien algunos trabajos abordan la fabricación
-de estructuras tridimensionales~\cite{MacDonald2017, Luzin2020wall,
-VargasUscategui2021}, la exploración sistemática de la resolución
-geométrica, la fidelidad dimensional y la obtención de piezas
-near-net-shape de alta precisión mediante CSAM de CP-Ti constituye un
-área escasamente desarrollada en la literatura. Esta brecha motiva el
-enfoque del presente trabajo, orientado a estudiar la viabilidad de
-fabricar geometrías volumétricas de CP-Ti con control dimensional
-explícito, empleando una boquilla miniaturizada como elemento diferenciador
-del sistema.
