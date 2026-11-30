@@ -45,9 +45,9 @@ rugosidad superficial y tensiones residuales de compresión. Por esta razón, de
  
 \subsection{Dinámica del gas}
 
-En la Figura \ref{fig:2} se muestra una representación esquemática de una tobera de Laval. En la región convergente el gas en régimen subsónico es acelerado hasta alcanzar la condición sónica en la garganta. Posteriormente, el flujo transita a régimen supersónico en la sección divergente, donde el incremento de área produce una expansión del gas, aumentando su velocidad.
+En la Figura \ref{fig:2} se muestra una representación esquemática de una tobera de Laval. En la región convergente el gas en régimen subsónico es acelerado hasta alcanzar la condición sónica en la garganta. Posteriormente, el flujo transita a régimen supersónico en la sección divergente, donde el incremento de área produce una expansión del gas, aumentando su velocidad, y disminuyendo su presión estática y temperatura.
 
-El cambio de régimen ocurra una vez que se supera el umbral establecido por la razón de presiones críticas entre el interior y exterior del sistema, generando el fénomeno de \textit{choking} o estrangulamiento, como denota la ecuación \ref{eq:condicion_supersonica}.
+El cambio de régimen ocurre una vez que se supera el umbral establecido por la razón de presiones críticas entre el interior y exterior del sistema, generando el fénomeno de \textit{choking} o estrangulamiento, como denota la ecuación \ref{eq:condicion_supersonica}.
 
 \begin{figure}[h!]
 	\centering
@@ -62,7 +62,7 @@ El cambio de régimen ocurra una vez que se supera el umbral establecido por la 
 \end{equation}
 
 donde \( p_e \) es la presión estática a la salida de la tobera (presión ambiental, por lo general), \( p_0 \) es la 
-presión de estancamiento antes de la garganta (controlable), y \( \gamma \) es el coeficiente de calor específico del gas propulsor.
+presión de estancamiento antes de la garganta, y \( \gamma \) es el coeficiente de calor específico del gas propulsor. Para precisar, las variables estáticas se refieren a una medida del gas en movimiento, mientras que las de estancamiento representan al fluido en una condición en la que se detiene adiabática e isentrópicamente.
 
 Es conveniente entonces caracterizar la velocidad de este flujo en función del número de Mach $M$:
 
@@ -71,7 +71,19 @@ Es conveniente entonces caracterizar la velocidad de este flujo en función del 
 	\label{eq:mach}
 \end{equation}
 
-donde \( v \) es la velocidad local del flujo y \( a \) es la velocidad local del sonido en el gas, la cual se puede describir como:
+donde \( v \) es la velocidad local del flujo y \( a \) es la velocidad local del sonido en el gas. La definición para la velocidad del sonido proviene de la aplicación de las ecuaciones fundamentales (conservación de masa, cantidad de movimiento) considerando una perturbación de presión en el sistema a entropia específica constante. Desarrollando esto, se reconoce una forma típica para la ecuación de onda, donde se sintetiza el término $a$:
+
+\begin{equation}
+	\dfrac{\partial^{2} \rho'}{\partial t^{2}}=a^{2} \dfrac{\partial^{2} p'}{\partial x^{2}}
+\end{equation}
+
+de donde se obtiene:
+
+\begin{equation}
+	a^{2}=\Big( \dfrac{\partial p }{\partial \rho }\Big)_{s}
+\end{equation}
+
+y considerando un gas ideal y que el proceso es isoentrópico (como indica el subíndice $s$), se llega finalmente a:
 
 \begin{equation}
 	a = \sqrt{\gamma \frac{R}{M_{mol}} T}
@@ -79,17 +91,15 @@ donde \( v \) es la velocidad local del flujo y \( a \) es la velocidad local de
 \end{equation}
 
 donde, \( R \) es la constante universal de los gases ideales, 
-\( M_{mol} \) es la masa molar del gas propulsor, y \( T \) es la temperatura estática local del flujo (controlable).
+\( M_{mol} \) es la masa molar del gas propulsor, y \( T \) es la temperatura estática local del flujo. La identificación del número de Mach en el trayecto del fluido permite anticipar el comportamiento de este ante perturbaciones de presión, cambios geométricos o en las condiciones de operación, que llevan a fenómenos como expansión, compresión, o formación de ondas de choque.
 
-En la condición de estrangulamiento, el flujo siempre se encuentra en Mach 1 en la garganta, luego procede a expandirse, y acelerar, en la sección divergente. Asumiendo un flujo isoentrópico, la ecuación trascendental para encontrar el número de Mach a la salida es:
+En la condición de estrangulamiento, el flujo siempre se encuentra en Mach 1 en la garganta, luego procede a expandirse, y acelerar, en la sección divergente. Asumiendo un flujo isoentrópico, la ecuación trascendental para encontrar el número de Mach en una sección posterior a la garganta de área $A$:
 
 \begin{equation}
 	\frac{A}{A^*} = \frac{1}{M} \left[ \frac{2}{\gamma+1} \left( 1 + \frac{\gamma-1}{2} M^2 \right) \right]^{\frac{\gamma+1}{2(\gamma-1)}}
 \end{equation}
 
-donde \( A \) es el área de la sección transversal local de la tobera, \( A^* \) es el área de la garganta en condición sónica (\( M = 1 \)). Esta ecuación cual suele resolverse de manera iterativa y genera dos soluciones, donde la supersónica es la válida. 
-
-Conocido el número de Mach a la salida, es posible encontrar la velocidad en la salida mediante:
+\( A^* \) es el área de la garganta en condición sónica (\( M = 1 \)). Esta ecuación suele resolverse de manera iterativa y genera dos soluciones, donde la supersónica es la válida. De esta manera, es posible determinar el número de Mach a la salida del tramo divergente de la tobera, conocido su diámetro. Con el valor de este número, se calcula la velocidad en la salida mediante:
 
 \begin{equation}
 	v_e = M_{e} \sqrt{\frac{\gamma R T_0}{M_{mol}\left(1 + \frac{\gamma-1}{2}M_{e}^2\right)}}
@@ -127,17 +137,48 @@ salida considerablemente superiores para una misma temperatura de estancamiento\
 una velocidad aproximadamente 2 veces mayor que la obtenida con
 nitrógeno en los casos considerados. De esta manera, el factor $\gamma /M_{mol}$ es fundamental para la selección de un gas propulsor. 
 
-Esta característica aerodinámica debe ser considerada en conjunto con el costo económico del gas a seleccionar, pues por ejemplo, a igual temperatura de estancamiento el helio alcanza una velocidad dos veces mayor a la del nitrógeno, su costo industrial es entre 50 y 150 veces mayor\cite{Champagne2016unique}. Nótese que los gases ejemplificados poseen la característica química de ser intertes, lo cual es fundamental para evitar fenómenos como la corrosión en el depósito.
+Esta característica aerodinámica debe ser considerada en conjunto con el costo económico del gas a seleccionar, pues por ejemplo, a igual temperatura de estancamiento el helio alcanza una velocidad dos veces mayor a la del nitrógeno, pero su costo industrial es entre 50 y 150 veces mayor\cite{Champagne2016unique}. Los gases ejemplificados poseen la característica química de ser intertes, lo cual es fundamental para evitar fenómenos como la corrosión en el depósito.
 
-Nótese que en la ecuación~\ref{eq:velocidad_salida} la velocidad de salida del gas depende de la temperatura de estancamiento \( T_0 \), pero no de la presión de estancamiento \( p_0 \). Por lo tanto, una vez superada la condición de estrangulamiento, incrementar la presión de operación no produce un aumento en la velocidad del gas a la salida de acuerdo a tal modelo. Sin embargo, el aumento de presión sí incrementa la densidad del gas y, en consecuencia, el flujo másico a través de la tobera. Esto se traduce en una mayor tasa de transferencia de momentum lineal hacia las partículas de polvo, favoreciendo su aceleración, aunque aumentando los costos del proceso. Así, la presión y la temperatura de operación actúan como parámetros independientes en el proceso: la temperatura determina la velocidad del gas, mientras que la presión regula la cantidad de momentum disponible para transferir a las partículas.
+Nótese que en la ecuación~\ref{eq:velocidad_salida} la velocidad de salida del gas depende de la temperatura de estancamiento \( T_0 \), pero no de la presión de estancamiento \( p_0 \). Por lo tanto, una vez superada la condición de estrangulamiento, incrementar la presión de operación no produce un aumento en la velocidad del gas a la salida de acuerdo a tal modelo. Sin embargo, el aumento de presión sí incrementa la densidad del gas, lo cual se traduce posteriormente en una mayor tasa de transferencia de momentum lineal hacia las partículas de polvo, favoreciendo su aceleración, no obstante, también suben los costos del proceso al aumentar el flujo másico de gas. Así, la presión y la temperatura de operación actúan como parámetros independientes en CS: la temperatura determina la velocidad del gas, mientras que la presión regula la cantidad de momentum disponible para transferir a las partículas.
 
-El análisis anterior asume flujo isoentrópico a lo largo de toda la tobera. 
-Sin embargo, en la práctica, la fricción viscosa con las paredes introduce 
-pérdidas de presión total que modifican el desarrollo del flujo supersónico 
-en la sección divergente y, de manera más crítica, en una eventual sección 
-de área constante aguas abajo. Este fenómeno se describe mediante 
-el modelo de flujo de Fanno, que considera un flujo compresible adiabático 
-con fricción en un ducto de sección constante~\cite{Anderson2021}.
+
+En los distintos puntos de la tobera, la presión estática puede determinarse a partir de la presión de estancamiento y el número de Mach local $M(x)$, mediante la relación isentrópica:
+
+\begin{equation}
+	p(x) = p_0 \left(1+\frac{\gamma-1}{2}M(x)^2\right)^{-\frac{\gamma}{\gamma-1}}
+\end{equation}
+
+De manera análoga, la temperatura estática local se puede calcular a partir de la temperatura de estancamiento:
+
+\begin{equation}
+	T(x) = \frac{T_0}{1+\frac{\gamma-1}{2}M(x)^2}
+\end{equation}
+
+La presión dinámica, asociada al movimiento del gas y relevante para caracterizar la transferencia de cantidad de movimiento hacia las partículas de polvo, se obtiene puede obtener como:
+
+\begin{equation}
+	p_{d}(x) = \frac{1}{2}\rho(x)V(x)^2
+\end{equation}
+
+A través del número de Mach local y la velocidad del sonido, es posible determinar la velocidad teórica del gas en cada posición de la tobera:
+
+\begin{equation}
+	V(x) = M(x)a(x)
+	= M(x)\sqrt{\gamma\frac{R}{M_{mol}}T(x)}
+\end{equation}
+
+Finalmente, la densidad local del gas se obtiene mediante la ecuación de estado de los gases ideales:
+
+\begin{equation}
+	\rho(x) = \frac{p(x)M_{mol}}{RT(x)}
+\end{equation}
+
+Las variables obtenidas mediante las relaciones anteriores permiten describir la evolución del flujo a lo largo del eje de la tobera. Cabe destacar que, hasta este punto, el análisis se ha desarrollado bajo la hipótesis de flujo isentrópico cuasi-unidimensional, es decir, estacionario, adiabático, sin fricción y con propiedades uniformes en cada sección transversal. Esta aproximación es adecuada para realizar estimaciones preliminares, identificar tendencias y establecer la sensibilidad relativa de cada parámetro de diseño, con el propósito de maximizar la velocidad del gas a la salida de la tobera. Sin embargo, al omitir los efectos viscosos, la capa límite, la rugosidad y la interacción con las partículas, los resultados deben interpretarse como un límite superior del desempeño, que será refinado en las etapas posteriores del modelo.
+
+Si bien el gas alcanza su velocidad máxima al término de la expansión en la sección divergente, esto no implica que las partículas alcancen la misma velocidad. Las partículas poseen una inercia considerable frente al gas, por lo que requieren un tiempo de interacción suficiente para que la transferencia de momentum por arrastre sea efectiva. Este hecho justifica la incorporación de una sección de diámetro constante, de longitud específica, a continuación de la sección divergente, en la cual las partículas continúan acelerándose. Sin embargo, la longitud de esta sección está limitada por diversos fenómenos, entre ellos la fricción viscosa en la pared, que produce el crecimiento de la capa límite y la pérdida de velocidad y presión del gas a lo largo del tramo, entre otros.
+
+La fricción modifica el desarrollo del flujo supersonico en esta nueva seccion, y se puede describir en parte mediante 
+el modelo de flujo de Fanno, que considera un flujo compresible adiabático con fricción en un ducto de sección constante~\cite{Anderson2021}. 
 
 En el flujo de Fanno, la fricción actúa como mecanismo disipativo que 
 impulsa el número de Mach hacia la unidad, independientemente del régimen 
@@ -159,6 +200,58 @@ de área constante, y $\gamma$ es el coeficiente de calores específicos del
 gas. Si la longitud física del ducto supera $L^*$, el flujo supersónico no 
 puede mantenerse y ocurre un choque normal interno que fuerza la transición 
 a régimen subsónico. 
+
+Otro fenómeno relevante es la condición de expansión del flujo a la salida de la tobera, que se clasifica comparando la presión estática de salida $p_e$ con la presión ambiente $p_a$. En una tobera convergente-divergente con flujo estrangulado, la presión estática cae rápidamente aguas abajo de la garganta y puede alcanzar valores inferiores a la ambiental. La relación entre la presión de salida y la ambiental determinará la generación de ondas de choque.
+
+Una onda de choque es una discontinuidad en la que el flujo supersónico se desacelera de forma casi instantánea, con aumento abrupto de presión, temperatura y densidad, y con pérdida de presión de estancamiento (es un proceso irreversible). Sus consecuencias son la disminución de la velocidad del gas, la desaceleración de las partículas que la atraviesan y la generación de un campo de flujo no uniforme a la salida, que perturba la trayectoria de las partículas y el patrón de depósito. Por ello, idealmente se busca que la presión de descarga sea igual a la ambiental ($p_e = p_a$). No obstante, dado que el objetivo es la aceleración de las partículas y no la del gas, una condición levemente sobreexpandida o subexpandida es admisible en la práctica, siempre que no se produzcan choques intensos ni separación del flujo en el interior de la tobera.
+
+A la salida de la tobera desaparece la pared y el chorro queda limitado por una frontera libre, es decir, la superficie que lo separa del aire ambiente, donde no existe un material que sostenga una diferencia de presión. En ella debe cumplirse que la presión del chorro iguale a $p_a$ (si es que no es igual), y el flujo se ajusta a esta condición mediante ondas que parten del borde de salida. Una onda que llega a la frontera libre se refleja con signo opuesto: una compresión se refleja como expansión y viceversa. En cambio, en una pared sólida las ondas se reflejan con el mismo signo. Esta inversión es la que da origen a una estructura periódica del chorro.
+
+Las expansiones se producen mediante abanicos de Prandtl-Meyer. Un flujo supersónico que se desvía alrededor de una esquina convexa, como el borde de salida de la tobera, no lo hace de forma brusca, sino a través de un abanico formado por infinitas ondas de Mach centradas en la esquina (Figura ), cada una inclinada respecto a la dirección local del flujo un ángulo $\mu = \arcsin(1/M)$. Al cruzar cada onda el flujo gira un ángulo infinitesimal, se acelera ($M$ aumenta) y se expande ($p$, $T$ y $\rho$ disminuyen). Como las ondas son débiles, la expansión es isentrópica y $p_0$ y $T_0$ se conservan a través del abanico, a diferencia de lo que ocurre en un choque. El ángulo total que gira el flujo se obtiene de la función de Prandtl-Meyer:
+
+\begin{equation}
+	\nu(M) = \sqrt{\frac{\gamma+1}{\gamma-1}}\,\arctan\sqrt{\frac{\gamma-1}{\gamma+1}\left(M^2-1\right)} - \arctan\sqrt{M^2-1}
+\end{equation}
+
+\begin{equation}
+	\Delta\theta = \nu(M_2) - \nu(M_1)
+\end{equation}
+
+donde $M_1$ y $M_2$ son los números de Mach antes y después del abanico. El estado final queda fijado por la presión que debe alcanzar el gas, ya que, por la isentropía,
+
+\begin{equation}
+	\frac{p_2}{p_1} = \left(\frac{1+\frac{\gamma-1}{2}M_1^2}{1+\frac{\gamma-1}{2}M_2^2}\right)^{\frac{\gamma}{\gamma-1}}
+\end{equation}
+
+Dados $p_1$ y $p_2$ se despeja $M_2$ y luego $\Delta\theta$. Este mecanismo solo permite expandir el flujo; cuando el gas debe comprimirse interviene, en cambio, un choque.
+
+Si $p_e < p_a$, el flujo está sobreexpandido y la presión del gas debe elevarse hasta igualar la ambiental. Según la magnitud de la sobreexpansión, esto ocurre de dos formas.
+
+Cuando la sobreexpansión es moderada, el flujo sale supersónico de la tobera y se comprime fuera de ella mediante ondas de choque oblicuas que se originan en el borde de salida; su intensidad depende del ángulo de deflexión del flujo. Estas ondas elevan la presión hasta $p_a$ en la región adyacente a la frontera libre, atraviesan el chorro y se reflejan en el eje, donde comprimen aún más el gas, que queda con una presión superior a $p_a$. Al llegar nuevamente a la frontera libre, la frontera se desplaza hacia afuera y la onda se refleja como un abanico de expansión de Prandtl-Meyer, que reduce la presión por debajo de $p_a$ y hace que el chorro se contraiga, lo que genera una nueva compresión. La repetición de esta secuencia de compresión y expansión, que se atenúa aguas abajo por la mezcla turbulenta en la capa de cortadura y por la disipación en los choques, produce la estructura periódica de celdas conocida como diamantes de Mach (Figura).
+
+Cuando la sobreexpansión es severa, se forma un choque normal al interior de la tobera, en alguna posición axial de la sección divergente. Para describirlo se definen dos estados: el estado 1, inmediatamente aguas arriba del choque, donde el flujo es supersónico ($M_1 > 1$) y la presión estática es $p_1$, y el estado 2, inmediatamente aguas abajo, donde el flujo es subsónico ($M_2 < 1$) y la presión estática es $p_2$. Los valores $M_1$ y $p_1$ corresponden a los del flujo isentrópico en la sección donde se ubica el choque, calculados con la relación área-Mach. Las relaciones de salto a través del choque normal son
+
+\begin{equation}
+	\frac{p_2}{p_1} = 1 + \frac{2\gamma}{\gamma + 1}\left(M_1^2 - 1\right)
+\end{equation}
+
+\begin{equation}
+	M_2^2 = \frac{1 + \frac{\gamma - 1}{2}M_1^2}{\gamma M_1^2 - \frac{\gamma - 1}{2}}
+\end{equation}
+
+Como $M_1 > 1$, se cumple $p_2 > p_1$ y $M_2 < 1$. Aguas abajo del choque, el flujo subsónico se desacelera en el resto de la sección divergente, por lo que la presión sigue aumentando hasta la salida. La posición del choque queda determinada por la condición de que la presión resultante a la salida iguale la ambiental ($p_e = p_a$): a mayor sobreexpansión, más aguas arriba (hacia la garganta) se ubica el choque. Además, el choque normal disipa presión de estancamiento y deja un flujo subsónico a la salida, de modo que la velocidad del gas cae y el arrastre sobre las partículas se reduce, lo que afecta fuertemente su aceleración. Cabe señalar que este modelo cuasi-unidimensional es una idealización: en toberas reales, una sobreexpansión severa suele producir antes el desprendimiento de la capa límite, con un choque oblicuo de separación en la pared.
+
+Si $p_e > p_a$, el flujo está subexpandido: el gas sale con una presión superior a la ambiental y continúa expandiéndose fuera de la tobera. En este caso $p_1 = p_e$ y $p_2 = p_a$, y el abanico de Prandtl-Meyer que nace en el borde de salida expande el gas hasta la presión ambiental, lo que ensancha el chorro un ángulo $\Delta\theta$ respecto del eje. Al llegar a la frontera libre, estas expansiones se reflejan como ondas de compresión que se aglutinan en un choque oblicuo, el cual se refleja en el eje y vuelve a la frontera como nuevo abanico de expansión. El ciclo se repite de forma análoga al caso sobreexpandido y también produce diamantes de Mach, con la diferencia de que aquí la secuencia comienza con una expansión y no con una compresión.
+
+Finalmente, el desprendimiento del flujo respecto de la pared es otro efecto a considerar en la dinámica del gas, pues se aparta del comportamiento ideal modelado en el análisis unidimensional. Se debe a un gradiente de presión adverso que la capa límite no logra superar, y la sobreexpansión severa es su causa más habitual: la presión del gas en el divergente cae por debajo de la ambiental y la capa límite, que ha perdido cantidad de movimiento cerca de la pared, no puede avanzar contra el aumento de presión hasta $p_a$. También pueden provocarlo un semiángulo de divergencia excesivo, choques que inciden sobre la capa límite, irregularidades de la geometría o del acabado superficial, y una capa límite laminar o de bajo número de Reynolds. Un criterio empírico de uso habitual es el de Summerfield, según el cual el flujo se separa si la presión estática de pared en el punto de separación $p_w$ cae por debajo de aproximadamente $40 \%$ de la presión ambiental:
+
+\begin{equation}
+	\frac{p_w}{p_a} \lesssim 0.4
+\end{equation}
+
+Se trata de una estimación empírica de primera aproximación, que no captura los demás mecanismos mencionados. La separación genera una región de recirculación que reduce el área efectiva de la sección y produce un flujo inestable y asimétrico, con un chorro desalineado y una estructura de choques distinta de la de diseño. En CS, esto se traduce en una menor velocidad del gas y, por tanto, de las partículas, que pueden quedar por debajo de la velocidad crítica de adhesión, además de una mayor dispersión de sus trayectorias, que empeora la precisión y la geometría del depósito. Las partículas que ingresan a la zona separada pueden adherirse a la pared y acumularse, alterando la geometría efectiva de la tobera y agravando la separación.
+ 
+
 \subsection{Proyección de partículas}
 
 El gas acelerado arrastra a las partículas en la tobera, aumentando su 
@@ -166,8 +259,137 @@ energía cinética mediante la transferencia de momentum lineal. Esta
 transferencia está determinada por varios factores relacionados con las 
 condiciones de operación y las características del material particulado.
 
-El punto de inyección de los polvos es uno de estos factores. Si se 
-alimentan antes de la garganta (alimentación \textit{upstream}), la distancia de interacción con el gas 
+En un análisis unidimensional sencillo, se puede estimar la velocidad de la partícula a partir de sus características y de la velocidad del gas, ya calculada en las etapas anteriores, mediante la ecuación de arrastre. Considerando una partícula esférica de diámetro $d_p$ y densidad $\rho_p$, la segunda ley de Newton establece que la variación de su cantidad de movimiento se debe a la fuerza de arrastre ejercida por el gas:
+
+\begin{equation}
+	m_p \frac{dV_p}{dt} = F_D = C_D \, A_p \, q_{rel}, \qquad q_{rel} = \tfrac{1}{2}\rho_g \left(V_g - V_p\right)\left|V_g - V_p\right|
+\end{equation}
+
+donde $m_p = \rho_p \pi d_p^3/6$ es la masa de la partícula, $A_p = \pi d_p^2/4$ su área frontal, $C_D$ el coeficiente de arrastre y $q_{rel}$ la presión dinámica asociada a la velocidad relativa entre el gas y la partícula. La forma con signo garantiza que la fuerza actúe siempre en el sentido de reducir la velocidad relativa. Reemplazando $m_p$ y $A_p$, se obtiene
+
+\begin{equation}
+	\frac{dV_p}{dt} = \frac{3}{4}\,\frac{C_D}{d_p}\,\frac{\rho_g}{\rho_p}\left(V_g - V_p\right)\left|V_g - V_p\right|
+\end{equation}
+
+Esta expresión muestra que la aceleración es mayor para partículas pequeñas y de baja densidad, y para gases densos. Dado que la geometría es estacionaria y se conoce $V_g(x)$, resulta más conveniente expresar la ecuación en función de la coordenada axial, usando $dV_p/dt = V_p \, dV_p/dx$:
+
+\begin{equation}
+	V_p \frac{dV_p}{dx} = \frac{3}{4}\,\frac{C_D}{d_p}\,\frac{\rho_g(x)}{\rho_p}\left(V_g(x) - V_p\right)\left|V_g(x) - V_p\right|
+\end{equation}
+
+con condición inicial $V_p(x_0) = V_{p,0}$ en la posición de inyección. Como $\rho_g(x)$ y $V_g(x)$ provienen del modelo del gas, la ecuación se integra numéricamente a lo largo del eje, de la inyección hasta la salida de la tobera.
+
+El coeficiente de arrastre depende del número de Reynolds de la partícula, basado en la velocidad relativa:
+
+\begin{equation}
+	Re_p = \frac{\rho_g \left|V_g - V_p\right| d_p}{\mu_g}
+\end{equation}
+
+Para $Re_p$ moderado, una correlación de uso habitual es la de Schiller y Naumann:
+
+\begin{equation}
+	C_D = \frac{24}{Re_p}\left(1 + 0.15\,Re_p^{0.687}\right), \qquad Re_p < 1000
+\end{equation}
+
+Para $Re_p \ll 1$, esta expresión tiende al régimen de Stokes, $C_D = 24/Re_p$, en el cual la ecuación anterior se simplifica a
+
+\begin{equation}
+	\frac{dV_p}{dt} = \frac{V_g - V_p}{\tau_p}, \qquad \tau_p = \frac{\rho_p d_p^2}{18\,\mu_g}
+\end{equation}
+
+donde $\tau_p$ es el tiempo de respuesta de la partícula y $\mu_{g}$ la viscosidad dinámica del gas. Representa el tiempo característico que la partícula necesita para ajustar su velocidad a la del gas y permite estimar la longitud de aceleración necesaria: partículas con $\tau_p$ grande requieren una sección más larga para acercarse a $V_g$.
+
+El análisis anterior supuso que las partículas se incorporan al flujo de forma ideal, sin perturbarlo. En la práctica, la posición, la geometría y la forma de alimentación del polvo influyen en el desempeño de la tobera. Una forma habitual de alimentación es mediante un gas portador que transporta a las partículas hasta un orificio de inyección ubicado en la pared. Este orificio introduce una perturbación geométrica en el punto de inclusión, cuyo efecto sobre el campo de presiones y velocidades es difícil de estimar sin modelos CFD. 
+
+Para que el polvo ingrese a la tobera, la presión total del gas portador $p_{0,c}$ debe superar la presión estática local del flujo de proceso en el punto de inyección:
+
+\begin{equation}
+	p_{0,c} > p_g(x_i)
+\end{equation}
+
+donde el subíndice $i$ indica la inyección. El flujo másico de gas portador que atraviesa un orificio de área $A_o$ puede estimarse con la relación isentrópica corregida por un coeficiente de descarga $C_d$. Si $p_g(x_i)/p_{0,c}$ es mayor que la razón crítica $\left(\tfrac{2}{\gamma_c+1}\right)^{\gamma_c/(\gamma_c-1)}$, el orificio opera sin estrangularse:
+
+\begin{equation}
+	\dot m_c = C_d A_o\, p_{0,c}\sqrt{\frac{2\gamma_c}{(\gamma_c-1)R_c T_{0,c}}\left[\left(\frac{p_g(x_i)}{p_{0,c}}\right)^{\frac{2}{\gamma_c}}-\left(\frac{p_g(x_i)}{p_{0,c}}\right)^{\frac{\gamma_c+1}{\gamma_c}}\right]}
+\end{equation}
+
+
+
+Si la razón es menor que la crítica, el orificio está estrangulado y el flujo ya no depende de la presión local:
+
+\begin{equation}
+	\dot m_c = C_d A_o\, \frac{p_{0,c}}{\sqrt{T_{0,c}}}\sqrt{\frac{\gamma_c}{R_c}}\left(\frac{2}{\gamma_c+1}\right)^{\frac{\gamma_c+1}{2(\gamma_c-1)}}
+\end{equation}
+
+Es deseable entonces que se alcance el régimen de estrangulamiento en el orificio, pues el caudal de gas portador queda fijado solo por las condiciones aguas arriba ($p_{0,c}$, $T_{0,c}$ y $A_o$) y no depende de la presión local del flujo de proceso en el punto de inyección, de modo que las fluctuaciones de $p_g(x_i)$ no se transmiten a la alimentación y la carga de polvo se mantiene estable y predecible.
+
+Un diámetro de orificio mayor facilita la inyección, pero aumenta $\dot m_c$. Si el gas portador está más frío que el gas de proceso, el exceso de flujo enfría y desacelera la mezcla, aunque aumenta su densidad. Esto obliga a realizar un balance de los flujos entrantes. El flujo másico total que circula aguas abajo del punto de inyección es
+
+\begin{equation}
+	\dot m_m = \dot m_g + \dot m_c + \dot m_p
+\end{equation}
+
+donde $\dot m_g$ es el gas de proceso, $\dot m_c$ el gas portador y $\dot m_p$ el polvo. La carga de partículas, que cuantifica cuánto polvo transporta el gas, es
+
+\begin{equation}
+	\phi = \frac{\dot m_p}{\dot m_g + \dot m_c}
+\end{equation}
+
+
+En sistemas convencionales de cold spray, el flujo másico de gas es del orden de $10^{-1}$ kg/s y las tasas de alimentación de polvo son de decenas de g/min, por lo que $\phi$ resulta típicamente muy pequeño, del orden de $10^{-3}$ a $10^{-2}$. En ese rango, la influencia de las partículas sobre el gas es despreciable. En toberas miniaturizadas, el flujo másico de gas es de apenas unos g/s, de modo que, para una misma tasa de alimentación, $\phi$ puede ser uno o dos órdenes de magnitud mayor y el efecto de las partículas sobre el gas deja de ser despreciable, lo cual implica resolver sistemas acoplados. De forma análoga, la influencia del gas portador sobre el gas de proceso se cuantifica con la razón de flujos másicos
+
+\begin{equation}
+	\psi = \frac{\dot m_c}{\dot m_g}
+\end{equation}
+
+Valores altos podrían implicar descensos en la temperatura del gas de proceso. Asumiendo que el gas de proceso es el mismo que el de alimentación:
+
+\begin{equation}
+	T_{0,m} = \frac{\dot m_g T_{0,g} + \dot m_c T_{0,c}}{\dot m_g + \dot m_c}
+\end{equation}
+
+Este $T_{0,m}$ y las propiedades $R_m$ y $\gamma_m$ reemplazan a los valores del gas puro en las relaciones isentrópicas aguas abajo del punto de inyección.
+
+El ángulo de ingreso $\theta$ del portador, medido respecto del eje de la tobera, define el vector de velocidad de la mezcla. Un balance de cantidad de movimiento axial, despreciando el término de presión y la fricción en el tramo de mezcla, entrega la velocidad axial de la mezcla gaseosa:
+
+\begin{equation}
+	\left(\dot m_g + \dot m_c\right) V_m = \dot m_g V_g + \dot m_c V_c \cos\theta
+\end{equation}
+
+La componente radial $\dot m_c V_c \sin\theta$ debe ser absorbida por el gas de proceso y la pared. Como habitualmente $V_c < V_g$, la mezcla resulta más lenta que el gas de proceso. Una inyección perpendicular ($\theta = 90^\circ$) no aporta cantidad de movimiento axial y es la más desfavorable en términos de energía, no obstante, la de más fácil implementación. Parte de la energía cinética del gas de proceso se disipa en alinear y acelerar el portador, y esta disipación es una pérdida de presión de estancamiento.
+
+Por último, el polvo absorbe calor del gas durante su trayecto. Para una partícula esférica de calor específico $c_s$, la ecuación de energía es
+
+\begin{equation}
+	m_p\, c_s \frac{dT_p}{dt} = h\,\pi d_p^2 \left(T_g - T_p\right)
+\end{equation}
+
+Usando $dT_p/dt = V_p\, dT_p/dx$ y $m_p = \rho_p\pi d_p^3/6$, se expresa en función de la coordenada axial:
+
+\begin{equation}
+	V_p \frac{dT_p}{dx} = \frac{6\,h}{\rho_p\, c_s\, d_p}\left(T_g - T_p\right), \qquad h = \frac{Nu\,k_g}{d_p}
+\end{equation}
+
+donde $h$ el coeficiente de transferencia de calor por convección entre el gas y la partícula, $k_g$ la conductividad térmica del gas. El número de Nusselt puede estimarse con la correlación de Ranz y Marshall, válida para esferas en flujo relativo:
+
+\begin{equation}
+	Nu = 2 + 0.6\,Re_p^{1/2}\,Pr^{1/3}
+\end{equation}
+
+ donde el número de Prandtl $Pr = \mu_g c_{p,g}/k_g$ el número de Prandtl del gas, donde $c_{p,g}$ es su calor específico a presión constante. Esta formulación supone una partícula térmicamente concentrada (temperatura uniforme en su interior), lo cual se puede justificar analizando el número de Biot, cuya explicación se da más adelante.
+
+El calor que gana la partícula lo pierde el gas (despreciando la transferencia a la tobera misma), de modo que la energía total del sistema bifásico se conserva entre dos secciones cualesquiera 1 y 2:
+
+\begin{equation}
+	\dot m_g\left(c_{p,g}T_g + \tfrac{1}{2}V_g^2\right)_1 + \dot m_p\left(c_s T_p + \tfrac{1}{2}V_p^2\right)_1 = \dot m_g\left(c_{p,g}T_g + \tfrac{1}{2}V_g^2\right)_2 + \dot m_p\left(c_s T_p + \tfrac{1}{2}V_p^2\right)_2
+\end{equation}
+
+Esta relación muestra que el enfriamiento del gas debido a las partículas crece con la carga $\phi$ y con la razón $c_s/c_{p,g}$. Al enfriarse el gas se reduce su velocidad del sonido y, con ello, su velocidad en el divergente, de modo que las partículas aceleran menos. Por esta razón, $\phi$ y $\dot m_c$ deben mantenerse lo bastante bajos para que la aproximación de acoplamiento unidireccional del modelo de arrastre siga siendo razonable.
+
+Finalmente, el gas portador debe garantizar la fluidización y el transporte del polvo hasta la tobera. Esto impone una velocidad mínima en la línea de alimentación y, por tanto, un caudal mínimo de portador, que compite con la restricción de no enfriar ni desacelerar en exceso el gas de proceso.
+
+Los párrafos anteriores implican entonces que la posición de la inyección es altamente relevante para el diseño de una tobera. Si se 
+alimentan las partículas antes de la garganta (alimentación \textit{upstream}), la distancia de interacción con el gas 
 es mayor, lo que favorece que las partículas alcancen velocidades más 
 altas (Figura \ref{fig:2}). Sin embargo, esta configuración conlleva riesgos de obstrucción 
 en la garganta por acumulación de material y de erosión acelerada de la 
@@ -175,7 +397,7 @@ tobera. Alimentar los polvos aguas abajo de la garganta (alimentación \textit{d
 problemas, pero a costa de reducir la longitud de interacción y, por 
 tanto, la velocidad final de las partículas. Cabe destacar que existen otras formas de alimentar los polvos, incluso directamente en el jet de salida, entre otros.
 
-El tamaño de las partículas es otro aspecto determinante. En general, 
+Como se observa de las ecuaciones anteriores, el tamaño de las partículas es otro aspecto determinante. En general, 
 las partículas más pequeñas, al tener menor inercia, responden con mayor 
 fidelidad a los cambios en el flujo de gas. Sin embargo, la relación entre 
 tamaño y velocidad de impacto no es monótona: existe un tamaño óptimo para 
@@ -192,15 +414,15 @@ transferencia de momentum para alcanzar mayores velocidades.
 	\label{fig:3}
 \end{figure}
 
-El efecto de deflexión de partículas de menor tamaño en la región del \textit{bow shock} en el CS suele modelarse mediante el número de Stokes $St$ \cite{Assadi2003}, el cual permite cuantificar el grado de acoplamiento entre la dinámica de las partículas y el campo de flujo gaseoso. En este contexto, el comportamiento aerodinámico de las partículas depende de su inercia relativa respecto a las escalas características del flujo, determinando si estas siguen las líneas de corriente o mantienen trayectorias dominadas por inercia a través de la región de choque. El número de Stokes se define como:
+La deflexión de las partículas finas en la región del \textit{bow shock} suele caracterizarse mediante el número de Stokes $St$ \cite{Assadi2003}, que compara el tiempo de respuesta de la partícula con el tiempo característico del flujo:
 
 \begin{equation}
-	St = \frac{\rho_p d_p^2 U}{18 \mu L}
+	St = \frac{\tau_p}{L/U} = \frac{\rho_p d_p^2 U}{18 \mu_g L}
 \end{equation}
 
-donde $\rho_p$ es la densidad de la partícula, $d_p$ su diámetro, $U$ la velocidad característica del flujo, $\mu$ la viscosidad dinámica del gas y $L$ una escala característica del flujo. Valores bajos del número de Stokes implican una fuerte interacción con el campo de flujo, favoreciendo la deflexión de las partículas alrededor del \textit{bow shock}, mientras que valores elevados corresponden a trayectorias dominadas por inercia, con menor sensibilidad a la desviación del flujo.
+donde $\tau_p$ es el tiempo de respuesta definido anteriormente, $U$ la velocidad característica del flujo y $L$ una longitud característica de la región de choque, usualmente la distancia de separación del choque al sustrato. Para $St \ll 1$, la partícula se adapta rápidamente al campo de flujo y es deflectada junto con las líneas de corriente alrededor del \textit{bow shock}, perdiendo velocidad y desviándose del sustrato. Para $St \gg 1$, la inercia domina y la partícula atraviesa la región de choque casi sin alterar su trayectoria. Dado que $\tau_p$ se obtuvo bajo la hipótesis de Stokes, $St$ debe interpretarse como una estimación de orden de magnitud para los $Re_p$ de interés.
 
-Por tanto, la selección del rango granulométrico implica un compromiso
+Por todo lo anterior, la selección del rango granulométrico implica un compromiso
 entre acelerabilidad y capacidad de penetrar la capa de gas estancado
 frente al sustrato. Comercialmente, los polvos para CS se describen y
 adquieren según su distribución de tamaño de partícula, caracterizada
@@ -225,9 +447,7 @@ mediante el número de Biot de la partícula:
 \text{Bi} = \frac{h \, d_p}{6 \, k_p}
 \end{equation}
 
-\noindent donde $h$ es el coeficiente de transferencia de calor convectivo
-entre el gas y la partícula, $d_p$ su diámetro y $k_p$ su conductividad
-térmica. Para valores de $\text{Bi} \ll 1$, la resistencia térmica interna
+\noindent Para valores de $\text{Bi} \ll 1$, la resistencia térmica interna
 de la partícula es despreciable y su temperatura puede considerarse uniforme,
 de modo que el calentamiento queda gobernado exclusivamente por la convección
 externa. En ese régimen, partículas más pequeñas equilibran su temperatura
@@ -241,8 +461,8 @@ el factor dominante del proceso. No obstante, tampoco es irrelevante: una
 partícula más caliente presenta menor dureza y mayor ductilidad, lo que
 favorece la deformación plástica necesaria para la adhesión. En consecuencia,
 la temperatura del gas de proceso actúa sobre la eficacia del CS por dos vías
-simultáneas: incrementando la velocidad del gas —y con ello la velocidad de
-impacto de las partículas— y elevando la temperatura de las partículas,
+simultáneas: incrementando la velocidad del gas (y con ello la velocidad de
+impacto de las partículas) y elevando la temperatura de las partículas,
 favoreciendo su deformabilidad en el impacto~\cite{Assadi2003, Moridi2014}.
 
 Finalmente, la morfología de las partículas también es relevante. 
