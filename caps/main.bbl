@@ -29,16 +29,6 @@ I.~Gibson, D.~Rosen, and B.~Stucker, {\em Additive Manufacturing Technologies:
 D.~Herzog, V.~Seyda, E.~Wycisk, and C.~Emmelmann, ``Additive manufacturing of
   metals,'' {\em Acta Materialia}, vol.~117, pp.~371--392, 2016.
 
-\bibitem{Leyens2003}
-C.~Leyens and M.~Peters, {\em Titanium and Titanium Alloys: Fundamentals and
-  Applications}.
-\newblock Weinheim, Germany: Wiley-VCH, 2003.
-
-\bibitem{Huang2020}
-W.~Li, Congcong, and Y.~Shuo, ``Solid-state cold spraying of {Ti} and its
-  alloys: A literature review,'' {\em Progress in Materials Science}, vol.~110,
-  p.~100633, 2020.
-
 \bibitem{Yin2022review}
 S.~Yin, P.~Cavaliere, B.~Aldwell, R.~Jenkins, H.~Liao, W.~Li, and R.~Lupoi,
   ``Cold spray additive manufacturing and repair: Fundamentals and
@@ -76,9 +66,27 @@ J.~G. Legoux, E.~Irissou, S.~Desaulniers, J.~Bobyn, B.~Harvey, W.~Wong,
   helium recovery system designed for cold spraying,'' in {\em Thermal Spray:
   Global Solutions for Future Application, ITSC 2010}, pp.~560--565, 2010.
 
+\bibitem{Huang2020}
+W.~Li, Congcong, and Y.~Shuo, ``Solid-state cold spraying of {Ti} and its
+  alloys: A literature review,'' {\em Progress in Materials Science}, vol.~110,
+  p.~100633, 2020.
+
+\bibitem{Span2000}
+R.~Span, E.~W. Lemmon, R.~T. Jacobsen, W.~Wagner, and A.~Yokozeki, ``A
+  reference equation of state for the thermodynamic properties of nitrogen for
+  temperatures from 63.151 to 1000 k and pressures to 2200 mpa,'' {\em Journal
+  of Physical and Chemical Reference Data}, vol.~29, no.~6, pp.~1361--1433,
+  2000.
+
 \bibitem{Anderson2021}
 J.~D. Anderson, {\em Modern Compressible Flow: With Historical Perspective}.
 \newblock McGraw-Hill Education, 4~ed., 2021.
+
+\bibitem{CerdaLobos2024}
+B.~M. Cerda~Lobos, ``Dimensionamiento de microtoberas de cold spray para
+  deposición de partículas de titanio mediante modelamiento
+  fluidodinámico,'' tesis de magíster, Universidad de Chile, Santiago, Chile,
+  2024.
 
 \bibitem{Pattison2008}
 J.~Pattison, S.~Celotto, A.~Khan, and W.~O'Neill, ``Standoff distance and bow
@@ -193,12 +201,6 @@ D.~Helfritch, O.~Stier, and J.~Villafuerte, ``Cold spray economics,'' in {\em
 O.~Stier and A.~Siemens, ``Fundamental cost analysis of cold spray,''
   pp.~221--226, 05 2013.
 
-\bibitem{CerdaLobos2024}
-B.~M. Cerda~Lobos, ``Dimensionamiento de microtoberas de cold spray para
-  deposición de partículas de titanio mediante modelamiento
-  fluidodinámico,'' tesis de magíster, Universidad de Chile, Santiago, Chile,
-  2024.
-
 \bibitem{Meng2020topology}
 L.~Meng, W.~Zhang, D.~Quan, G.~Shi, L.~Tang, Y.~Hou, P.~Breitkopf, J.~Zhu, and
   T.~Gao, ``From topology optimization design to additive manufacturing:
@@ -224,6 +226,11 @@ I.~Malashin, D.~Martysyuk, V.~Tynchenko, V.~Nelyub, A.~Borodulin,
   thermal pipes: {Experimental} analysis and machine learning approach for pore
   recognition on pipes surfaces,'' {\em Sensors}, vol.~24, no.~15, p.~4959,
   2024.
+
+\bibitem{Leyens2003}
+C.~Leyens and M.~Peters, {\em Titanium and Titanium Alloys: Fundamentals and
+  Applications}.
+\newblock Weinheim, Germany: Wiley-VCH, 2003.
 
 \bibitem{Bastola2023residual}
 N.~Bastola, M.~P. Jahan, N.~Rangasamy, and S.~Rakshit, ``A review of the
@@ -328,38 +335,10 @@ R.~Falco, M.~Jalayer, and S.~Bagherifard, ``Enhanced geometrical control in
   cold spray additive manufacturing through deep neural network predictive
   models,'' {\em Virtual and Physical Prototyping}, vol.~20, no.~1, 2025.
 
-\bibitem{Lomo2023CSAM}
-F.~Lomo, A.~Vargas-Uscategui, P.~King, M.~Patel, and I.~Cole, ``Microstructure
-  and mechanical properties of heat-treated cold spray additively manufactured
-  titanium metal matrix composites,'' {\em Journal of Manufacturing Processes},
-  vol.~99, pp.~12--26, 2023.
-
-\bibitem{MacDonald2017}
-D.~MacDonald, R.~Fernández, F.~Delloro, and B.~Jodoin, ``Cold spraying of
-  {Armstrong} process titanium powder for additive manufacturing,'' {\em
-  Journal of Thermal Spray Technology}, vol.~26, no.~4, pp.~598--609, 2017.
-
-\bibitem{Kumar2025}
-R.~Kumar, A.~Pattanaik, N.~A. Hasan, {\em et~al.}, ``The influence of hot
-  isostatic pressing pressure on the microstructural evolution and mechanical
-  properties of cold-sprayed additively manufactured titanium,'' {\em Journal
-  of Materials Engineering and Performance}, vol.~35, no.~16, 2025.
-
-\bibitem{Luzin2020wall}
-V.~Luzin, A.~Sova, P.~Petrovskiy, M.~Doubenskaia, and I.~Smurov, ``Residual
-  stress buildup in {Ti} components produced by cold spray additive
-  manufacturing ({CSAM}),'' {\em Journal of Thermal Spray Technology}, vol.~29,
-  pp.~1498--1507, 2020.
-
 \bibitem{RicouSpalding1961}
 F.~P. Ricou and D.~B. Spalding, ``Measurements of entrainment by axisymmetrical
   turbulent jets,'' {\em Journal of Fluid Mechanics}, vol.~11, no.~1,
   pp.~21--32, 1961.
-
-\bibitem{Metco4010}
-{Oerlikon Metco}, ``Metco 4010 series -- commercially pure titanium powder for
-  thermal spray.'' \url{https://mymetco.oerlikon.com/es-es/product/metco4010c}.
-\newblock Consultado: abril de 2025.
 
 \bibitem{White2016}
 F.~M. White, {\em Fluid Mechanics}.

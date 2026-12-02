@@ -9,61 +9,65 @@
 \contentsline {section}{\numberline {2.1}Fundamentos de CS}{4}{section.2.1}%
 \contentsline {subsection}{\numberline {2.1.1}Descripción general del proceso}{4}{subsection.2.1.1}%
 \contentsline {subsection}{\numberline {2.1.2}Dinámica del gas}{6}{subsection.2.1.2}%
-\contentsline {subsection}{\numberline {2.1.3}Proyección de partículas}{13}{subsection.2.1.3}%
-\contentsline {subsection}{\numberline {2.1.4}Impacto en el sustrato y adhesión}{19}{subsection.2.1.4}%
-\contentsline {subsection}{\numberline {2.1.5}Impacto entre partículas}{24}{subsection.2.1.5}%
-\contentsline {subsection}{\numberline {2.1.6}Velocidad crítica}{26}{subsection.2.1.6}%
-\contentsline {subsection}{\numberline {2.1.7}Eficiencia de deposición}{28}{subsection.2.1.7}%
-\contentsline {subsection}{\numberline {2.1.8}Perfil de deposición}{29}{subsection.2.1.8}%
-\contentsline {section}{\numberline {2.2}Fabricación por CS}{32}{section.2.2}%
-\contentsline {subsection}{\numberline {2.2.1}Parámetros relevantes}{32}{subsection.2.2.1}%
-\contentsline {subsection}{\numberline {2.2.2}Características de productos por CS}{35}{subsection.2.2.2}%
-\contentsline {subsection}{\numberline {2.2.3}Estructura de costos}{37}{subsection.2.2.3}%
-\contentsline {subsection}{\numberline {2.2.4}Aplicaciones típicas}{38}{subsection.2.2.4}%
-\contentsline {section}{\numberline {2.3}Fabricación aditiva}{41}{section.2.3}%
-\contentsline {subsection}{\numberline {2.3.1}Fundamentos de FA}{41}{subsection.2.3.1}%
-\contentsline {subsection}{\numberline {2.3.2}FA de piezas metálicas}{42}{subsection.2.3.2}%
-\contentsline {subsection}{\numberline {2.3.3}FA mediante CS}{46}{subsection.2.3.3}%
-\contentsline {subsubsection}{Cold Spray Additive Manufacturing (CSAM): concepto y fundamentos}{46}{section*.39}%
-\contentsline {subsubsection}{Microtoberas en CSAM}{47}{section*.41}%
-\contentsline {subsubsection}{Estrategias de deposición en CSAM}{50}{section*.44}%
-\contentsline {chapter}{\numberline {3}Metodología}{55}{chapter.3}%
-\contentsline {section}{\numberline {3.1}Flujo de trabajo}{55}{section.3.1}%
-\contentsline {section}{\numberline {3.2}Implementación de un sistema experimental de CSAM}{56}{section.3.2}%
-\contentsline {subsection}{\numberline {3.2.1}Recursos}{56}{subsection.3.2.1}%
-\contentsline {subsubsection}{Arquitectura cinemática}{56}{section*.49}%
-\contentsline {subsubsection}{Calefactor de gases}{57}{section*.52}%
-\contentsline {subsubsection}{Gases de proceso}{58}{section*.54}%
-\contentsline {subsubsection}{Alimentador de polvos}{58}{section*.55}%
-\contentsline {subsubsection}{Toberas}{59}{section*.57}%
-\contentsline {subsection}{\numberline {3.2.2}Adaptaciones mecánicas}{60}{subsection.3.2.2}%
-\contentsline {subsection}{\numberline {3.2.3}Sistema de extracción}{62}{subsection.3.2.3}%
-\contentsline {subsection}{\numberline {3.2.4}Material pulverizado y sustrato}{63}{subsection.3.2.4}%
-\contentsline {subsection}{\numberline {3.2.5}Sistema final}{65}{subsection.3.2.5}%
-\contentsline {subsection}{\numberline {3.2.6}Caracterización del espacio de trabajo}{66}{subsection.3.2.6}%
-\contentsline {subsection}{\numberline {3.2.7}Resumen de parámetros operativos}{67}{subsection.3.2.7}%
-\contentsline {section}{\numberline {3.3}Planificación de experimentos de una capa}{67}{section.3.3}%
-\contentsline {subsection}{\numberline {3.3.1}Características de las toberas}{67}{subsection.3.3.1}%
-\contentsline {subsection}{\numberline {3.3.2}Caracterización del PD}{71}{subsection.3.3.2}%
-\contentsline {subsection}{\numberline {3.3.3}Estrategia de deposición planar}{74}{subsection.3.3.3}%
-\contentsline {section}{\numberline {3.4}Planificación de experimentos multicapa}{77}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Estrategias multicapa}{77}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Geometrías 3D}{79}{subsection.3.4.2}%
-\contentsline {section}{\numberline {3.5}Medición de resultados}{81}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Caracterización mecánica de probetas}{81}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Caracterización de piezas tridimensionales}{82}{subsection.3.5.2}%
-\contentsline {subsection}{\numberline {3.5.3}Análisis de desempeño del proceso}{86}{subsection.3.5.3}%
-\contentsline {section}{\numberline {3.6}Sumario}{87}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Resumen de experimentos de CSAM}{87}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Resumen de indicadores de evaluación de CSAM}{87}{subsection.3.6.2}%
-\contentsline {chapter}{\numberline {4}Resultados y discusión}{90}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Caracterización del perfil}{90}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Estrategias de compensación}{90}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Ensayos mecánicos}{90}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Fidelidad geométrica}{90}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Estructura de costos}{90}{section.4.5}%
-\contentsline {chapter}{\numberline {5}Conclusiones y trabajo futuro}{91}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusiones}{91}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Trabajo futuro}{91}{section.5.2}%
-\contentsline {chapter}{\numberline {}Bibliograf\'ia}{97}{chapter*.90}%
-\contentsline {chapter}{Ap\'{e}ndice \numberline {A}Anexo}{98}{Appendix.1.Alph1}%
+\contentsline {subsection}{\numberline {2.1.3}Proyección de partículas}{14}{subsection.2.1.3}%
+\contentsline {subsection}{\numberline {2.1.4}Impacto en el sustrato y adhesión}{20}{subsection.2.1.4}%
+\contentsline {subsection}{\numberline {2.1.5}Impacto entre partículas}{25}{subsection.2.1.5}%
+\contentsline {subsection}{\numberline {2.1.6}Velocidad crítica}{27}{subsection.2.1.6}%
+\contentsline {subsection}{\numberline {2.1.7}Eficiencia de deposición}{29}{subsection.2.1.7}%
+\contentsline {subsection}{\numberline {2.1.8}Perfil de deposición}{30}{subsection.2.1.8}%
+\contentsline {section}{\numberline {2.2}Fabricación por CS}{33}{section.2.2}%
+\contentsline {subsection}{\numberline {2.2.1}Parámetros relevantes}{33}{subsection.2.2.1}%
+\contentsline {subsection}{\numberline {2.2.2}Características de productos por CS}{36}{subsection.2.2.2}%
+\contentsline {subsection}{\numberline {2.2.3}Estructura de costos}{38}{subsection.2.2.3}%
+\contentsline {subsection}{\numberline {2.2.4}Aplicaciones típicas}{39}{subsection.2.2.4}%
+\contentsline {section}{\numberline {2.3}Fabricación aditiva}{42}{section.2.3}%
+\contentsline {subsection}{\numberline {2.3.1}Fundamentos de FA}{42}{subsection.2.3.1}%
+\contentsline {subsection}{\numberline {2.3.2}FA de piezas metálicas}{43}{subsection.2.3.2}%
+\contentsline {subsection}{\numberline {2.3.3}FA mediante CS}{47}{subsection.2.3.3}%
+\contentsline {subsubsection}{Cold Spray Additive Manufacturing (CSAM): concepto y fundamentos}{47}{section*.41}%
+\contentsline {subsubsection}{Microtoberas en CSAM}{48}{section*.43}%
+\contentsline {subsubsection}{Estrategias de deposición en CSAM}{51}{section*.46}%
+\contentsline {chapter}{\numberline {3}Metodología}{56}{chapter.3}%
+\contentsline {section}{\numberline {3.1}Flujo de trabajo}{56}{section.3.1}%
+\contentsline {section}{\numberline {3.2}Implementación de un sistema experimental de CSAM}{57}{section.3.2}%
+\contentsline {subsection}{\numberline {3.2.1}Recursos}{57}{subsection.3.2.1}%
+\contentsline {subsubsection}{Arquitectura cinemática}{57}{section*.51}%
+\contentsline {subsubsection}{Calefactor de gases}{58}{section*.54}%
+\contentsline {subsubsection}{Gases de proceso}{59}{section*.56}%
+\contentsline {subsubsection}{Alimentador de polvos}{59}{section*.57}%
+\contentsline {subsubsection}{Toberas}{60}{section*.59}%
+\contentsline {subsection}{\numberline {3.2.2}Adaptaciones mecánicas}{61}{subsection.3.2.2}%
+\contentsline {subsection}{\numberline {3.2.3}Sistema de extracción}{63}{subsection.3.2.3}%
+\contentsline {subsection}{\numberline {3.2.4}Material pulverizado y sustrato}{64}{subsection.3.2.4}%
+\contentsline {subsection}{\numberline {3.2.5}Sistema final}{66}{subsection.3.2.5}%
+\contentsline {subsection}{\numberline {3.2.6}Caracterización del espacio de trabajo}{67}{subsection.3.2.6}%
+\contentsline {subsection}{\numberline {3.2.7}Resumen de parámetros operativos}{68}{subsection.3.2.7}%
+\contentsline {section}{\numberline {3.3}Análisis de toberas}{68}{section.3.3}%
+\contentsline {subsection}{\numberline {3.3.1}Simulaciones por Cerda et. al.}{68}{subsection.3.3.1}%
+\contentsline {subsection}{\numberline {3.3.2}Estimaciones unidimensionales}{70}{subsection.3.3.2}%
+\contentsline {subsubsection}{Dinámica del gas}{70}{section*.74}%
+\contentsline {subsubsection}{Dinámica de las partículas}{70}{section*.75}%
+\contentsline {section}{\numberline {3.4}Planificación de experimentos de una capa}{70}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Caracterización del PD}{70}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Estrategia de deposición planar}{73}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}Planificación de experimentos multicapa}{77}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Estrategias multicapa}{77}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Geometrías 3D}{78}{subsection.3.5.2}%
+\contentsline {section}{\numberline {3.6}Medición de resultados}{79}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Caracterización mecánica de probetas}{79}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Caracterización de piezas tridimensionales}{81}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Análisis de desempeño del proceso}{85}{subsection.3.6.3}%
+\contentsline {section}{\numberline {3.7}Sumario}{85}{section.3.7}%
+\contentsline {subsection}{\numberline {3.7.1}Resumen de experimentos de CSAM}{85}{subsection.3.7.1}%
+\contentsline {subsection}{\numberline {3.7.2}Resumen de indicadores de evaluación de CSAM}{85}{subsection.3.7.2}%
+\contentsline {chapter}{\numberline {4}Resultados y discusión}{89}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Caracterización del perfil}{89}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Estrategias de compensación}{89}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Ensayos mecánicos}{89}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Fidelidad geométrica}{89}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Estructura de costos}{89}{section.4.5}%
+\contentsline {chapter}{\numberline {5}Conclusiones y trabajo futuro}{90}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones}{90}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Trabajo futuro}{90}{section.5.2}%
+\contentsline {chapter}{\numberline {}Bibliograf\'ia}{96}{chapter*.91}%
+\contentsline {chapter}{Ap\'{e}ndice \numberline {A}Anexo}{97}{Appendix.1.Alph1}%

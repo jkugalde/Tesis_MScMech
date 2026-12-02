@@ -1,4 +1,4 @@
-This is BibTeX, Version 0.99d
+This is BibTeX, Version 0.99e
 Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
 The top-level auxiliary file: main.aux
 Reallocating 'name_of_file' (item size: 1) to 7 items.
@@ -8,45 +8,45 @@ Database file #1: bibliografia.bib
 Name 2 in "Li, Wenya and Congcong, and Shuo, Yin" has a comma at the end for entry Huang2020
 while executing---line 969 of file ieeetr.bst
 Warning--empty booktitle in Stier2014
-You've used 68 entries,
+You've used 64 entries,
             1876 wiz_defined-function locations,
-            935 strings with 18794 characters,
-and the built_in function-call counts, 22019 in all, are:
-= -- 2164
-> -- 1070
+            915 strings with 18017 characters,
+and the built_in function-call counts, 21022 in all, are:
+= -- 2068
+> -- 1021
 < -- 0
-+ -- 381
-- -- 313
-* -- 1637
-:= -- 3117
-add.period$ -- 77
-call.type$ -- 68
-change.case$ -- 67
++ -- 363
+- -- 299
+* -- 1564
+:= -- 2969
+add.period$ -- 72
+call.type$ -- 64
+change.case$ -- 63
 chr.to.int$ -- 0
-cite$ -- 69
-duplicate$ -- 1105
-empty$ -- 1832
-format.name$ -- 313
-if$ -- 5348
+cite$ -- 65
+duplicate$ -- 1060
+empty$ -- 1740
+format.name$ -- 299
+if$ -- 5109
 int.to.chr$ -- 0
-int.to.str$ -- 68
-missing$ -- 72
-newline$ -- 216
-num.names$ -- 70
-pop$ -- 170
+int.to.str$ -- 64
+missing$ -- 69
+newline$ -- 203
+num.names$ -- 66
+pop$ -- 157
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 855
+skip$ -- 826
 stack$ -- 0
-substring$ -- 1475
-swap$ -- 554
+substring$ -- 1419
+swap$ -- 537
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 1
-while$ -- 202
-width$ -- 70
-write$ -- 704
+while$ -- 192
+width$ -- 66
+write$ -- 665
 (There was 1 error message)

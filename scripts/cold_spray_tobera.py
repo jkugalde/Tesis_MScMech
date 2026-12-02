@@ -61,7 +61,7 @@ class Config:
     L_conv: float = 5e-3        # largo convergente
     L_div: float = 20e-3        # largo divergente
     d_exit: float = 3e-3        # diametro de salida de la divergente (= barril)
-    L_barrel: float = 50e-3     # largo del barril seleccionado
+    L_barrel: float = 70e-3     # largo del barril seleccionado
     L_sweep: float = 150e-3     # largo maximo explorado en el barrido de barril
     roughness: float = 3e-6     # rugosidad absoluta [m] (EDM, ~Ra 1-3 um)
 

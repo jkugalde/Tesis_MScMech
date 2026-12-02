@@ -51,7 +51,7 @@ El cambio de régimen ocurre una vez que se supera el umbral establecido por la 
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.7\linewidth]{imgs/tobera.pdf}
+	\includegraphics[width=0.6\linewidth]{imgs/tobera.pdf}
 	\caption[Diagrama de una tobera de Laval convergente-divergente]{Diagrama de una tobera de Laval convergente-divergente, con inyección de polvos antes o después de la garganta.}
 	\label{fig:2}
 \end{figure}
@@ -173,6 +173,18 @@ Finalmente, la densidad local del gas se obtiene mediante la ecuación de estado
 	\rho(x) = \frac{p(x)M_{mol}}{RT(x)}
 \end{equation}
 
+El supuesto de comportamiento de gas ideal debe ser debidamente sustentado para garantizar la validez de los resultados obtenidos. Para ello, Span et al. \cite{Span2000} desarrollan una ecuación de estado de referencia para el N2, que permite describir sus propiedades termodinámicas reales y cuantificar las desviaciones respecto al comportamiento ideal mediante el factor de compresibilidad Z, definido como:
+
+\begin{equation} Z = \frac{p V_m}{R T} \end{equation}
+
+donde $p$ corresponde a la presión absoluta, $V_{M}$ al volumen molar ($M_{mol}/\rho$), $R$ a la constante universal de los gases y $T$ a la temperatura absoluta. Para un gas ideal, $Z=1$, mientras que cualquier desviación respecto de este valor evidencia un comportamiento no ideal asociado a las interacciones intermoleculares.
+
+A partir del factor de compresibilidad, la desviación relativa respecto al modelo ideal puede expresarse como:
+
+\begin{equation} \varepsilon_Z = |Z-1|\times 100 \end{equation}
+
+Se fija un criterio de desviación del 5$\%$ como umbral práctico para evaluar la validez de la aproximación de gas ideal. Por lo tanto, cuando $\varepsilon_Z$ es superior a tal umbral, se requiere evaluar la incorporación de correcciones por comportamiento real mediante una ecuación de estado apropiada.
+
 Las variables obtenidas mediante las relaciones anteriores permiten describir la evolución del flujo a lo largo del eje de la tobera. Cabe destacar que, hasta este punto, el análisis se ha desarrollado bajo la hipótesis de flujo isentrópico cuasi-unidimensional, es decir, estacionario, adiabático, sin fricción y con propiedades uniformes en cada sección transversal. Esta aproximación es adecuada para realizar estimaciones preliminares, identificar tendencias y establecer la sensibilidad relativa de cada parámetro de diseño, con el propósito de maximizar la velocidad del gas a la salida de la tobera. Sin embargo, al omitir los efectos viscosos, la capa límite, la rugosidad y la interacción con las partículas, los resultados deben interpretarse como un límite superior del desempeño, que será refinado en las etapas posteriores del modelo.
 
 Si bien el gas alcanza su velocidad máxima al término de la expansión en la sección divergente, esto no implica que las partículas alcancen la misma velocidad. Las partículas poseen una inercia considerable frente al gas, por lo que requieren un tiempo de interacción suficiente para que la transferencia de momentum por arrastre sea efectiva. Este hecho justifica la incorporación de una sección de diámetro constante, de longitud específica, a continuación de la sección divergente, en la cual las partículas continúan acelerándose. Sin embargo, la longitud de esta sección está limitada por diversos fenómenos, entre ellos la fricción viscosa en la pared, que produce el crecimiento de la capa límite y la pérdida de velocidad y presión del gas a lo largo del tramo, entre otros.
@@ -188,7 +200,7 @@ máxima de ducto a partir de la cual el flujo alcanza este límite se denomina
 longitud crítica de Fanno $L^*$, y se expresa como~\cite{Anderson2021}:
 
 \begin{equation}
-	\frac{4fL^*}{D} = \frac{1-M^2}{\gamma M^2} + 
+	\frac{fL^*}{D} = \frac{1-M^2}{\gamma M^2} + 
 	\frac{\gamma+1}{2\gamma}\ln\left(\frac{(\gamma+1)M^2}
 	{2\left(1+\dfrac{\gamma-1}{2}M^2\right)}\right)
 	\label{eq:fanno}
@@ -205,9 +217,9 @@ Otro fenómeno relevante es la condición de expansión del flujo a la salida de
 
 Una onda de choque es una discontinuidad en la que el flujo supersónico se desacelera de forma casi instantánea, con aumento abrupto de presión, temperatura y densidad, y con pérdida de presión de estancamiento (es un proceso irreversible). Sus consecuencias son la disminución de la velocidad del gas, la desaceleración de las partículas que la atraviesan y la generación de un campo de flujo no uniforme a la salida, que perturba la trayectoria de las partículas y el patrón de depósito. Por ello, idealmente se busca que la presión de descarga sea igual a la ambiental ($p_e = p_a$). No obstante, dado que el objetivo es la aceleración de las partículas y no la del gas, una condición levemente sobreexpandida o subexpandida es admisible en la práctica, siempre que no se produzcan choques intensos ni separación del flujo en el interior de la tobera.
 
-A la salida de la tobera desaparece la pared y el chorro queda limitado por una frontera libre, es decir, la superficie que lo separa del aire ambiente, donde no existe un material que sostenga una diferencia de presión. En ella debe cumplirse que la presión del chorro iguale a $p_a$ (si es que no es igual), y el flujo se ajusta a esta condición mediante ondas que parten del borde de salida. Una onda que llega a la frontera libre se refleja con signo opuesto: una compresión se refleja como expansión y viceversa. En cambio, en una pared sólida las ondas se reflejan con el mismo signo. Esta inversión es la que da origen a una estructura periódica del chorro.
+A la salida de la tobera desaparece la pared y el chorro queda limitado por una frontera libre, es decir, la superficie que lo separa del aire ambiente (asumiendo que se descarga en elambiente), donde no existe un material que sostenga una diferencia de presión. En ella debe cumplirse que la presión del chorro iguale a $p_a$ (si es que no es igual), y el flujo se ajusta a esta condición mediante ondas que parten del borde de salida. Una onda que llega a la frontera libre se refleja con signo opuesto: una compresión se refleja como expansión y viceversa. En cambio, en una pared sólida las ondas se reflejan manteniendo su forma de incidencia, esto es, expansión o compresión. Esta inversión es la que da origen a una estructura periódica del chorro.
 
-Las expansiones se producen mediante abanicos de Prandtl-Meyer. Un flujo supersónico que se desvía alrededor de una esquina convexa, como el borde de salida de la tobera, no lo hace de forma brusca, sino a través de un abanico formado por infinitas ondas de Mach centradas en la esquina (Figura ), cada una inclinada respecto a la dirección local del flujo un ángulo $\mu = \arcsin(1/M)$. Al cruzar cada onda el flujo gira un ángulo infinitesimal, se acelera ($M$ aumenta) y se expande ($p$, $T$ y $\rho$ disminuyen). Como las ondas son débiles, la expansión es isentrópica y $p_0$ y $T_0$ se conservan a través del abanico, a diferencia de lo que ocurre en un choque. El ángulo total que gira el flujo se obtiene de la función de Prandtl-Meyer:
+Las expansiones se producen mediante abanicos de Prandtl-Meyer (Figura \ref{fig:pr}). Un flujo supersónico que se desvía alrededor de una esquina convexa, como el borde de salida de la tobera, no lo hace de forma brusca, sino a través de un abanico formado por infinitas ondas de Mach centradas en la esquina (Figura ), cada una inclinada respecto a la dirección local del flujo un ángulo $\mu = \arcsin(1/M)$. Al cruzar cada onda el flujo gira un ángulo infinitesimal, se acelera ($M$ aumenta) y se expande ($p$, $T$ y $\rho$ disminuyen). Como las ondas son débiles, la expansión es isentrópica (reversible) y $p_0$ y $T_0$ se conservan a través del abanico, a diferencia de lo que ocurre en un choque. El ángulo total que gira el flujo se obtiene de la función de Prandtl-Meyer $\nu(M)$\cite{Anderson2021}:
 
 \begin{equation}
 	\nu(M) = \sqrt{\frac{\gamma+1}{\gamma-1}}\,\arctan\sqrt{\frac{\gamma-1}{\gamma+1}\left(M^2-1\right)} - \arctan\sqrt{M^2-1}
@@ -225,9 +237,18 @@ donde $M_1$ y $M_2$ son los números de Mach antes y después del abanico. El es
 
 Dados $p_1$ y $p_2$ se despeja $M_2$ y luego $\Delta\theta$. Este mecanismo solo permite expandir el flujo; cuando el gas debe comprimirse interviene, en cambio, un choque.
 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.5\linewidth]{imgs/prandtl.pdf}
+	\caption[Diagrama para abanico de expansión Prandtl-Meyer]{Diagrama para abanico de expansión Prandtl-Meyer.}
+	\label{fig:pr}
+\end{figure}
+
+
 Si $p_e < p_a$, el flujo está sobreexpandido y la presión del gas debe elevarse hasta igualar la ambiental. Según la magnitud de la sobreexpansión, esto ocurre de dos formas.
 
-Cuando la sobreexpansión es moderada, el flujo sale supersónico de la tobera y se comprime fuera de ella mediante ondas de choque oblicuas que se originan en el borde de salida; su intensidad depende del ángulo de deflexión del flujo. Estas ondas elevan la presión hasta $p_a$ en la región adyacente a la frontera libre, atraviesan el chorro y se reflejan en el eje, donde comprimen aún más el gas, que queda con una presión superior a $p_a$. Al llegar nuevamente a la frontera libre, la frontera se desplaza hacia afuera y la onda se refleja como un abanico de expansión de Prandtl-Meyer, que reduce la presión por debajo de $p_a$ y hace que el chorro se contraiga, lo que genera una nueva compresión. La repetición de esta secuencia de compresión y expansión, que se atenúa aguas abajo por la mezcla turbulenta en la capa de cortadura y por la disipación en los choques, produce la estructura periódica de celdas conocida como diamantes de Mach (Figura).
+Cuando la sobreexpansión es moderada, el flujo sale supersónico de la tobera y se comprime fuera de ella mediante ondas de choque oblicuas que se originan en el borde de salida; su intensidad depende del ángulo de deflexión del flujo. Estas ondas elevan la presión hasta $p_a$ en la región adyacente a la frontera libre, atraviesan el chorro y se reflejan en el eje, donde comprimen aún más el gas, que queda con una presión superior a $p_a$. Al llegar nuevamente a la frontera libre, la frontera se desplaza hacia afuera y la onda se refleja como un abanico de expansión de Prandtl-Meyer, que reduce la presión por debajo de $p_a$ y hace que el chorro se contraiga, lo que genera una nueva compresión. La repetición de esta secuencia de compresión y expansión, que se atenúa aguas abajo por la mezcla turbulenta en la capa de cortadura y por la disipación en los choques, produce la estructura periódica de celdas conocida como diamantes de Mach (Figura \ref{fig:diamon}).
 
 Cuando la sobreexpansión es severa, se forma un choque normal al interior de la tobera, en alguna posición axial de la sección divergente. Para describirlo se definen dos estados: el estado 1, inmediatamente aguas arriba del choque, donde el flujo es supersónico ($M_1 > 1$) y la presión estática es $p_1$, y el estado 2, inmediatamente aguas abajo, donde el flujo es subsónico ($M_2 < 1$) y la presión estática es $p_2$. Los valores $M_1$ y $p_1$ corresponden a los del flujo isentrópico en la sección donde se ubica el choque, calculados con la relación área-Mach. Las relaciones de salto a través del choque normal son
 
@@ -239,11 +260,19 @@ Cuando la sobreexpansión es severa, se forma un choque normal al interior de la
 	M_2^2 = \frac{1 + \frac{\gamma - 1}{2}M_1^2}{\gamma M_1^2 - \frac{\gamma - 1}{2}}
 \end{equation}
 
-Como $M_1 > 1$, se cumple $p_2 > p_1$ y $M_2 < 1$. Aguas abajo del choque, el flujo subsónico se desacelera en el resto de la sección divergente, por lo que la presión sigue aumentando hasta la salida. La posición del choque queda determinada por la condición de que la presión resultante a la salida iguale la ambiental ($p_e = p_a$): a mayor sobreexpansión, más aguas arriba (hacia la garganta) se ubica el choque. Además, el choque normal disipa presión de estancamiento y deja un flujo subsónico a la salida, de modo que la velocidad del gas cae y el arrastre sobre las partículas se reduce, lo que afecta fuertemente su aceleración. Cabe señalar que este modelo cuasi-unidimensional es una idealización: en toberas reales, una sobreexpansión severa suele producir antes el desprendimiento de la capa límite, con un choque oblicuo de separación en la pared.
+Como $M_1 > 1$, se cumple $p_2 > p_1$ y $M_2 < 1$. Aguas abajo del choque, el flujo subsónico se desacelera en el resto de la sección divergente, por lo que la presión sigue aumentando hasta la salida. La posición del choque queda determinada por la condición de que la presión resultante a la salida iguale la ambiental ($p_e = p_a$): a mayor sobreexpansión, más aguas arriba (hacia la garganta) se ubica el choque. Además, el choque normal disipa presión de estancamiento y deja un flujo subsónico a la salida, de modo que la velocidad del gas cae y el arrastre sobre las partículas se reduce, lo que afecta fuertemente su aceleración. Cabe señalar que este modelo cuasi-unidimensional es una idealización: en toberas reales, una sobreexpansión severa suele producir antes el desprendimiento de la capa límite, con un choque oblicuo de separación en la pared, como se observa en la Figura \ref{fig:diamon}, donde el desprendimiento ocurre cerca de la mitad de la sección divergente.
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/diamonblank.png}
+	\caption[Contorno de presiones en simulación de microtobera por CFD]{Contorno de presiones en simulación de tobera por CFD \cite{CerdaLobos2024}.}
+	\label{fig:diamon}
+\end{figure}
+
 
 Si $p_e > p_a$, el flujo está subexpandido: el gas sale con una presión superior a la ambiental y continúa expandiéndose fuera de la tobera. En este caso $p_1 = p_e$ y $p_2 = p_a$, y el abanico de Prandtl-Meyer que nace en el borde de salida expande el gas hasta la presión ambiental, lo que ensancha el chorro un ángulo $\Delta\theta$ respecto del eje. Al llegar a la frontera libre, estas expansiones se reflejan como ondas de compresión que se aglutinan en un choque oblicuo, el cual se refleja en el eje y vuelve a la frontera como nuevo abanico de expansión. El ciclo se repite de forma análoga al caso sobreexpandido y también produce diamantes de Mach, con la diferencia de que aquí la secuencia comienza con una expansión y no con una compresión.
 
-Finalmente, el desprendimiento del flujo respecto de la pared es otro efecto a considerar en la dinámica del gas, pues se aparta del comportamiento ideal modelado en el análisis unidimensional. Se debe a un gradiente de presión adverso que la capa límite no logra superar, y la sobreexpansión severa es su causa más habitual: la presión del gas en el divergente cae por debajo de la ambiental y la capa límite, que ha perdido cantidad de movimiento cerca de la pared, no puede avanzar contra el aumento de presión hasta $p_a$. También pueden provocarlo un semiángulo de divergencia excesivo, choques que inciden sobre la capa límite, irregularidades de la geometría o del acabado superficial, y una capa límite laminar o de bajo número de Reynolds. Un criterio empírico de uso habitual es el de Summerfield, según el cual el flujo se separa si la presión estática de pared en el punto de separación $p_w$ cae por debajo de aproximadamente $40 \%$ de la presión ambiental:
+Finalmente, el desprendimiento del flujo respecto de la pared es otro efecto a considerar en la dinámica del gas, pues se aparta del comportamiento ideal modelado en el análisis unidimensional. Se debe a un gradiente de presión adverso que la capa límite no logra superar, y la sobreexpansión severa es su causa más habitual: la presión del gas en el divergente cae por debajo de la ambiental y la capa límite, que ha perdido cantidad de movimiento cerca de la pared, no puede avanzar contra el aumento de presión hasta $p_a$, como se observa en la Figura \ref{fig:diamon}. También pueden provocarlo un semiángulo de divergencia excesivo, choques que inciden sobre la capa límite, irregularidades de la geometría o del acabado superficial, y una capa límite laminar o de bajo número de Reynolds. Un criterio empírico de uso habitual es el de Summerfield, según el cual el flujo se separa si la presión estática de pared en el punto de separación $p_w$ cae por debajo de aproximadamente $40 \%$ de la presión ambiental:
 
 \begin{equation}
 	\frac{p_w}{p_a} \lesssim 0.4

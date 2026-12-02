@@ -91,7 +91,7 @@ El alimentador de polvos utilizado es un modelo PF-SB-2855 de marca \textit{Meta
 
 \subsubsection{Toberas}
 
-A partir del trabajo de Cerda et al., se fabricaron dos toberas convergente-divergentes de acero inoxidable mediante EDM, cuyos modelos 3D se exhibe en la Figura~\ref{fig:toberas} y cuyas dimensiones principales se presentan en el Cuadro~\ref{tab:geometria_toberas}. Ambas toberas comparten un diámetro de garganta de 1~mm y un diámetro de salida de 3~mm. Se descartó el uso de gargantas de 0{,}5~mm debido al mayor riesgo de obstrucción por partículas, deterioro prematuro por erosión, y sobre-expansión del gas. Las toberas cuentan con una rosca macho NPT 1/4 en uno de sus extremos para la conexión con el calefactor
+Finalizado el trabajo de Cerda et al., el grupo de invesitgación fabricó dos toberas convergente-divergentes de acero inoxidable mediante EDM, cuyos modelos 3D se exhibe en la Figura~\ref{fig:toberas} y cuyas dimensiones principales se presentan en el Cuadro~\ref{tab:geometria_toberas}. Ambas toberas comparten geometrías, excepto por la sección de barril en $T_{2}$. Se descartó el uso de gargantas de 0{,}5~mm debido al mayor riesgo de obstrucción por partículas, deterioro prematuro por erosión, y sobre-expansión del gas. Las toberas cuentan con una rosca macho NPT 1/4 en uno de sus extremos para la conexión con el calefactor
 
 \begin{figure}[h!]
 	\centering
@@ -102,27 +102,29 @@ A partir del trabajo de Cerda et al., se fabricaron dos toberas convergente-dive
 
 Las toberas disponen de una entrada tipo downstream para la inyección de polvo; en caso de que esta configuración no resulte efectiva, se contempla la alternativa de emplear la entrada upstream. La entrada que no se utiliza queda sellada mediante un prisionero y cinta de teflón. Adicionalmente, y en caso de que se use la entrada upstream, se plantea conectar una termocupla en la entrada downstream con el fin de obtener una estimación más precisa de la temperatura de estancamiento $T_{0}$.
 
-La diferencia principal entre las dos toberas radica en la presencia de una sección de barril en la tobera T2: esta extensión downstream de la sección divergente aumenta el tiempo de residencia de las partículas en el jet, favoreciendo la transferencia de momentum y de calor desde el gas hacia las partículas, y permitiendo un mejor desarrollo y estabilización del flujo. En consecuencia, se espera que la tobera con barril produzca mayores velocidades de impacto y temperaturas de partícula. Por otro lado, la sección de barril puede incrementar las pérdidas energéticas por fricción y presentar mayor desgaste por erosión en operación prolongada. La tobera T1, al carecer de barril, presenta una longitud total menor, lo que podría reducir la dispersión radial del jet y disminuir el diámetro efectivo del punto de deposición (\textit{spot}). 
+La diferencia principal entre las dos toberas radica en la presencia de una sección de barril en la tobera T2. Esta extensión aumenta el tiempo de residencia de las partículas en el jet, favoreciendo la transferencia de momentum y de calor desde el gas hacia las partículas, y permitiendo un mejor desarrollo y estabilización del flujo. En consecuencia, se espera que la tobera con barril produzca mayores velocidades de impacto y temperaturas de partícula. Por otro lado, la sección de barril puede incrementar las pérdidas energéticas por fricción y presentar mayor desgaste por erosión en operación prolongada. La tobera T1, al carecer de barril, presenta una longitud total menor, lo que podría reducir la dispersión radial del jet y disminuir el diámetro efectivo del punto de deposición (\textit{spot}). 
 
 \begin{table}[h]
 	\centering
-	\caption[Parámetros geométricos de las toberas T1 y T2]{Parámetros geométricos de las toberas T1 y T2.}
+	\caption[Parámetros geométricos de las toberas T1 y T2]{Parámetros geométricos de las toberas T1 y T2. Dimensiones en mm. El superíndice asterisco indica una característica propia de $T_{2}$. Posición de alimentación medida desde la garganta.}
 	\label{tab:geometria_toberas}
-	\begin{tabular}{lcc}
+	\begin{tabular}{lc}
 	\hline
-		\textbf{Parámetro} & \textbf{T1} & \textbf{T2} \\
+		\textbf{Parámetro} & \textbf{Medida} \\
 	\hline
-		Diámetro de entrada, $D_{in}$ (mm)         & 6 & 6 \\
-		Diámetro de garganta, $D^*$ (mm)           & 1 & 1 \\
-		Diámetro de salida, $D_{out}$ (mm)         & 3 & 3 \\
-		Largo sección convergente, $L_{conv}$ (mm) & 20 & 20 \\
-		Largo sección divergente, $L_{div}$ (mm)   & 20 & 20 \\
-		Largo sección de barril, $L_{bar}$ (mm)    & 0 & 50 \\
+		Diámetro de entrada $D_{in}$          & 6 \\
+		Diámetro de garganta $D^*$            & 1 \\
+		Diámetro de salida $D_{out}$          & 3  \\
+		Largo sección convergente $L_{conv}$  & 20 0 \\
+		Largo sección divergente, $L_{div}$    & 20  \\
+		Largo sección de barril $L_{bar}^{*}$     &  50 \\
+		Diámetro de alimentación $D_{m}$  & 1 \\
+	    Posición de alimentación $L_{m}$  & 8 mm \\
 	\hline
 	\end{tabular}
 \end{table}
 
-Esta componente es fundamental para definir los parámetros operativos y proyectar las estrategias y resultados obtenibles en el proceso, por lo que se describen en detalle en la sección 3.2.1
+Esta componente es fundamental para definir los parámetros operativos y proyectar las estrategias y resultados obtenibles en el proceso, por lo que se describen y analizan en detalle en la sección 3.2.1.
 
 \subsection{Adaptaciones mecánicas}
 
@@ -224,7 +226,7 @@ Tabla~\ref{tab:polvo_cpti}. Las características de un depósito estándar se ob
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.7\linewidth]{imgs/bloki.png}
+	\includegraphics[width=0.7\linewidth]{imgs/sphere.png}
 	\caption[Imagen obtenida por microscopía (SEM) del polvo 54NS-1]{Imagen obtenida por microscopía (SEM) del polvo 54NS-1. }
 	\label{polvi}
 \end{figure}
@@ -373,7 +375,9 @@ La velocidad máxima de cada eje se verifica con el sistema completamente ensamb
 
 \subsection{Resumen de parámetros operativos}
 
-En el Cuadro~\ref{tab:parametros} se presentan los acrónimos y rangos operativos de los parámetros que gobiernan el proceso en el sistema implementado.
+En el Cuadro~\ref{tab:parametros} se presentan los acrónimos y rangos operativos de los parámetros que gobiernan el proceso en el sistema implementado. 
+
+El rango de presiones y temperaturas se obtuvieron mediante pruebas sin polvo. El límite superior de presión de estancamiento se fija al observar que el calefactor tarda una cantidad de tiempo extensa en aumentar la temperatura del gas de proceso levemente sobre los 300°, a presiones cercanas a los 30 bar.  
 
 \begin{table}[h]
 	\centering
@@ -395,14 +399,13 @@ En el Cuadro~\ref{tab:parametros} se presentan los acrónimos y rangos operativo
 
 La temperatura de estancamiento está limitada por la corriente de fuga en el calefactor, la cual activa el diferencial del circuito a temperaturas mayores a 330° C aproximadamente. La presión de estancamiento está restringida por el dispensador de polvos, el cual no puede sobrepasar los 10 bares de $p_{p}$ por limitaciones constructivas del dispositivo.
 
-\section{Planificación de experimentos de una capa}
+Adicionalmente, se comprueba que el vacío generado por el sistema de extracción de gases es suficiente para sostener al sustrato.
 
-\subsection{Características de las toberas}
+\section{Análisis de toberas}
 
-Los PD a obtener experimentalmente están directamente condicionados por las características geométricas y fluidodinámicas de las toberas empleadas. Por ello, antes de planificar los experimentos de pista única, corresponde describir estas toberas y contrastar su desempeño nominal de diseño con el comportamiento real a medir, a modo de establecer el marco de referencia dentro del cual se interpretan los resultados posteriores.
+\subsection{Simulaciones por Cerda et. al.}
 
-Las toberas fabricadas fueron simuladas numéricamente por Cerda et al., las
-condiciones iniciales se muestran en el Cuadro~\ref{tab:condiciones_cerda}. Los resultados
+Las condiciones iniciales para las toberas descritas en 3.2.1 se muestran en el Cuadro~\ref{tab:condiciones_cerda}. Los resultados
 principales de estas simulaciones se resumen en el Cuadro~\ref{tab:resultados_toberas},
 e incluyen la velocidad y temperatura de impacto de la partícula con mayor velocidad para cada
 diseño de tobera seleccionado.
@@ -446,138 +449,33 @@ diseño de tobera seleccionado.
 	\end{tabular}
 \end{table}
 
-Nótese que en $T_{1}$, a pesar de que el gas alcanza una mayor velocidad de salida
+Es importante destacar que los resultados obtenidos para este par de toberas no son directamente extrapolables a los objetivos de esta investigación, en particular en lo referente al perfil y a la eficiencia de deposición. Esto se debe a dos diferencias entre las condiciones evaluadas y las de interés. Primero, el equipo implementado no alcanza la temperatura de estancamiento nominal empleada en las simulaciones ($\approx 475\,^{\circ}\mathrm{C}$), sino una considerablemente menor, lo que reduce la velocidad del gas y, con ello, la velocidad de impacto de las partículas. Segundo, el material utilizado corresponde a titanio puro de menor tamaño de partícula que el aluminio empleado en esta investigación, de modo que la respuesta de las partículas al flujo (aceleración, calentamiento y velocidad de impacto) difiere de la esperada.
+
+De esta manera, es necesario generar estimaciones para las velocidades de partícula alcanmzables a partir de las capacidades del sistema instalado. 
+
+Nótese quee en $T_{1}$, a pesar de que el gas alcanza una mayor velocidad de salida
 respecto a $T_{2}$, las partículas no logran alcanzar la velocidad crítica teórica
 calculada mediante la ecuación~\ref{vcrit}. Este resultado puede atribuirse a la
 insuficiente longitud de la sección divergente y, por tanto, al reducido tiempo de
 residencia disponible para que las partículas aceleren y sigan la trayectoria del gas
 de manera efectiva. Así, la sección de barril en $T_{2}$ otorga más tiempo de residencia y estabiliza el 
-flujo, logrando generar deposición, aunque escasa. En la Figura \ref{fig:perfiltobs} se observan los PD simulados durante 1 segundo en posición estática en Cerda et al. para distintas toberas, el perfil para la tobera $T_{2}$ se observa en azul.
+flujo, logrando generar deposición, aunque escasa. Esto podría indicar que $T_{1}$ debe descartarse pues presentará un rendimiento inferior a $T_{2}$, lo cual se comprobará experimentalmente.
 
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=0.8\linewidth]{imgs/perfiltob.png}
-	\caption[Perfil de deposición para las toberas efectivas en Cerda et al.]{Perfil de deposición para las toberas efectivas en Cerda et al. \cite{CerdaLobos2024}.}
-	\label{fig:perfiltobs}
-\end{figure}
+\subsection{Estimaciones unidimensionales}
 
-Una diferencia relevante entre las simulaciones de Cerda et al. y las 
-condiciones experimentales de la presente investigación radica en la 
-morfología y material del polvo: las simulaciones utilizan polvo de titanio con un rango de diámetros menor que el aluminio a utilizar. Esto
-afecta principalmente al arrastre al cambiar el área proyectada de la partícula. Por tanto, las velocidades de impacto reportadas por Cerda et al. constituyen una estimación conservadora para el polvo HDH a emplear.
- 
-Los perfiles de temperatura de partícula permanecen cualitativamente 
-válidos dado que el número de Biot se mantiene pequeño en ambos casos (poner cual es).
+\subsubsection{Dinámica del gas}
 
-Un factor crítico que no fue abordado directamente en el estudio de Cerda et al. es el análisis 
-de la longitud crítica de Fanno, descrita en la sección 2.1.2. Este parámetro 
-representa la longitud máxima de ducto de sección constante a partir de la cual un flujo 
-supersónico con fricción alcanzaría condiciones sónicas, y su evaluación permite 
-cuantificar el efecto de la fricción viscosa sobre el flujo en la sección de barril de 
-la tobera.
+Se utilizan las ecuaciones de la sección 2.1.2 para la estimación unidimensional del comportamiento del gas, sin la inclusión del gas portador y las partículas. 
 
-Para la tobera $T_{2}$, cuya sección de barril posee diámetro $D = \SI{6}{mm}$ y longitud 
-$L = \SI{50}{mm}$, se emplearon las condiciones del gas a la entrada de dicha sección, 
-estimadas a partir de los resultados de simulación (Figuras \ref{fig:velocipi} y \ref{fig:temp_gas}): velocidad $v_1 \approx \SI{1100}{m/s}$ 
-y temperatura $T_1 \approx \SI{200}{K}$. El número de Mach de entrada se calcula como:
 
-\begin{equation}
-	M_1 = \frac{v_1}{\sqrt{\gamma R T_1}} = \frac{1100}{\sqrt{1.4 \times 296.8 \times 200}} 
-	\approx 3.82
-	\label{eq:mach_barril_T2}
-\end{equation}
 
-Para el factor de fricción, se consideró la rugosidad superficial característica del 
-acero inoxidable mecanizado por EDM, $\varepsilon \approx \SI{1.6}{\micro m}$, lo que 
-para $D = \SI{6}{mm}$ entrega una rugosidad relativa $\varepsilon/D \approx 2.67\times10^{-4}$. 
-En el régimen de flujo completamente rugoso, la correlación de Colebrook-White simplificada 
-entrega \cite{White2016}:
+\subsubsection{Dinámica de las partículas}
 
-\begin{equation}
-	\frac{1}{\sqrt{f}} = -2\log\left(\frac{\varepsilon/D}{3.7}\right) 
-	= -2\log(7.21\times10^{-5}) \approx 8.28 
-	\implies f \approx 0.0146
-	\label{eq:factor_friccion}
-\end{equation}
 
-Evaluando la ecuación de Fanno~\eqref{eq:fanno} en $M_1 = 3.82$:
 
-\begin{equation}
-	\left.\frac{4fL^{*}}{D}\right|_{M_1} = \frac{1-M_1^2}{\gamma M_1^2} + 
-	\frac{\gamma+1}{2\gamma}\ln\left(\frac{(\gamma+1)M_1^2}{2\left(1+
-		\dfrac{\gamma-1}{2}M_1^2\right)}\right) \approx 0.618
-	\label{eq:fanno_eval}
-\end{equation}
 
-de donde se obtiene la longitud crítica:
 
-\begin{equation}
-	L^{*}_{T_{2}} = \frac{0.618 \times D}{4f} = 
-	\frac{0.618 \times \SI{6}{mm}}{4 \times 0.0146} \approx \SI{63.5}{mm}
-	\label{eq:fanno_T2}
-\end{equation}
-
-Dado que la sección de barril mide $L = \SI{50}{mm} < L^{*}_{T_{2}}$, la fricción 
-viscosa por sí sola no es suficiente para llevar el flujo a condiciones sónicas dentro 
-de la tobera, lo cual es consistente con la observación de flujo supersónico a la salida.
-
-No obstante, los resultados de simulación de Cerda et al. muestran la presencia de 
-celdas de choque en la sección de barril , evidenciadas por los característicos diamantes 
-de Mach visibles en la Figura \ref{fig:temp_gas}. Estas estructuras, producto del desajuste 
-entre el Mach de diseño de la sección divergente y las condiciones de contrapresión, 
-generan un patrón periódico de ondas de choque oblicuas y ondas de expansión de 
-Prandtl-Meyer \cite{Anderson2021}. A diferencia de la fricción viscosa, cada onda de choque oblicua 
-introduce pérdidas irreversibles de presión de estancamiento, reduciendo el Mach 
-promedio a lo largo del barril de manera adicional a lo predicho por Fanno. En 
-consecuencia, la longitud crítica calculada en la ecuación~\eqref{eq:fanno_T2} debe 
-interpretarse como una \textbf{cota superior}: la desaceleración real del flujo es más 
-pronunciada debido a la combinación de fricción viscosa y pérdidas por ondas de choque, 
-lo que explica la discrepancia entre el Mach isentrópico ideal y el Mach efectivo 
-observado a la salida de $T_{2}$.
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=1.0\linewidth]{imgs/velocipi.png}
-	\caption[Resultados de la simulación del perfil de velocidad del gas en la tobera $T_{2}$]{Resultados de la simulación del perfil de velocidad del gas en la tobera $T_{2}$ \cite{CerdaLobos2024}.}
-	\label{fig:velocipi}
-\end{figure}
-
-Entre las conclusiones principales del estudio de Cerda et al. destacan 
-las siguientes. La tobera de diámetro de garganta de 0{,}5~mm no resulta 
-conveniente, pues el flujo de gas se sobreexpande y se desprende de las 
-paredes de la sección divergente, impidiendo el desarrollo completo del 
-flujo supersónico y reduciendo la energía cinética transferida a las 
-partículas por debajo del umbral de deposición. En cuanto a la longitud 
-de la sección divergente, se verificó que a mayor longitud, mayor es la 
-velocidad alcanzada por las partículas y, en consecuencia, mayor la 
-eficiencia de deposición. 
-
-\begin{figure}[h!]
-	\centering
-	\includegraphics[width=1.0\linewidth]{imgs/tobtemps.png}
-	\caption[Simulación para la temperatura del gas en toberas $T_{1}$ y $T_{2}$]{Simulación para la temperatura del gas en toberas $T_{1}$ y $T_{2}$ \cite{CerdaLobos2024}.}
-	\label{fig:temp_gas}
-\end{figure}
-
-Finalmente, el análisis de mezclas N$_2$-He mostró aumentos significativos 
-en la velocidad del gas y en la eficiencia de deposición, aunque los 
-autores concluyen que, considerando únicamente los costos de gas y 
-material, la configuración más conveniente es la tobera 
-convergente-divergente-barril de garganta de 1{,}5~mm y longitud total 
-de 70~mm (20~mm de sección divergente y 50~mm de sección barril) 
-operando exclusivamente con nitrógeno.
-
-En la Figura~\ref{fig:temp_gas} se presentan los perfiles de temperatura del
-gas a lo largo del eje de la tobera obtenidos de la simulación. Se observa que la temperatura en regiones cercanas a la salida de las toberas difícilmente alcanza los 570 K (296° C). Estos
-resultados confirman que el proceso es
-compatible con la protección de silicona a implementar en la máquina, validando el diseño del sistema descrito en la sección 3.1.3.
-
-Ambas toberas serán evaluadas experimentalmente mediante una trayectoria
-rectilínea de referencia, y la selección de la tobera de trabajo se realizará
-de manera cualitativa en función de la facilidad de deposición: se preferirá
-aquella que logre mayor adherencia apreciable en igualdad de parámetros.
-En caso de que la diferencia no sea facilmente distinguible, la selección se realizará
-mediante análisis comparativo del PD obtenido.
+\section{Planificación de experimentos de una capa}
 
 \subsection{Caracterización del PD}
 
