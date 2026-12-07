@@ -1,0 +1,41 @@
+\begin{table}[htbp]
+\centering
+\caption{Parámetros de entrada del modelo cuasi-unidimensional.}
+\label{tab:parametros_modelo}
+\begin{tabular}{llcc}
+\toprule
+Parámetro & Símbolo & Valor & Ref. \\
+\midrule
+\multicolumn{4}{l}{\textit{Gas (N$_2$)}} \\
+Presión de estancamiento (abs.) & $p_0$ & \SI{35.9466}{bar} & -- \\
+Temperatura de estancamiento & $T_0$ & \SI{340}{\celsius} & -- \\
+Presión ambiente & $p_a$ & \SI{94.6623}{kPa} & -- \\
+Razón de calores específicos & $\gamma$ & \num{1.4} & -- \\
+Constante específica del gas & $R$ & \SI{296.803}{J.kg^{-1}.K^{-1}} & -- \\
+Número de Prandtl & $Pr$ & \num{0.71} & -- \\
+Viscosidad dinámica (ley de Sutherland) & $\mu_g(T)$ & -- & -- \\
+\midrule
+\multicolumn{4}{l}{\textit{Geometría}} \\
+Diámetro de garganta & $D_t$ & \SI{1}{mm} & -- \\
+Diámetro de salida del divergente & $D_e$ & \SI{3}{mm} & -- \\
+Longitud del divergente & $L_{div}$ & \SI{20}{mm} & -- \\
+Longitud del barril & $L_b$ & \SI{70}{mm} & -- \\
+Rugosidad del barril & $\varepsilon$ & \SI{3}{\micro\metre} & -- \\
+Distancia tobera--sustrato & $s$ & \SI{10}{mm} & -- \\
+\midrule
+\multicolumn{4}{l}{\textit{Gas portador e inyección}} \\
+Temperatura del portador & $T_{0c}$ & \SI{25}{\celsius} & -- \\
+Diámetro del orificio de inyección & $D_o$ & \SI{1}{mm} & -- \\
+Coeficiente de descarga del orificio & $C_{d,o}$ & \num{0.8} & -- \\
+Ángulo de inyección respecto del eje & $\theta$ & \SI{90}{\degree} & -- \\
+Presión máxima del alimentador (manométrica) & $p_{0c,\max}$ & \SI{10}{bar} & -- \\
+\midrule
+\multicolumn{4}{l}{\textit{Polvo (Al, esférico)}} \\
+Diámetros analizados & $d_p$ & \SIlist{45;57.5;70}{\micro\metre} & -- \\
+Densidad & $\rho_p$ & \SI{2700}{kg.m^{-3}} & -- \\
+Calor específico & $c_s$ & \SI{900}{J.kg^{-1}.K^{-1}} & -- \\
+Conductividad térmica & $k_p$ & \SI{237}{W.m^{-1}.K^{-1}} & -- \\
+Flujo másico de polvo & $\dot m_p$ & \SI{1}{g.min^{-1}} & -- \\
+\bottomrule
+\end{tabular}
+\end{table}

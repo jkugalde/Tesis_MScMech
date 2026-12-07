@@ -43,8 +43,8 @@ class Config:
     S_mu: float = 107.0                # K
 
     # --- Condiciones de operación ---
-    p0_man: float = 25e5               # Pa, presión de estancamiento MANOMÉTRICA
-    T0_C: float = 320.0                # °C, temperatura de estancamiento
+    p0_man: float = 35e5               # Pa, presión de estancamiento MANOMÉTRICA
+    T0_C: float = 340.0                # °C, temperatura de estancamiento
     altitud: float = 570.0             # m (Santiago); p_atm por atmósfera estándar
     p_atm_override: float | None = None  # Pa; si se define, reemplaza a la ISA
 
@@ -52,7 +52,7 @@ class Config:
     D_t: float = 1.0e-3                # m, diámetro de garganta
     D_e: float = 3.0e-3                # m, diámetro de salida del divergente (= barril)
     L_div: float = 20e-3               # m, largo del divergente cónico
-    L_barril: float = 50e-3            # m, largo del barril (0 = sin barril)
+    L_barril: float = 70e-3            # m, largo del barril (0 = sin barril)
     Cd: float = 1.0                    # coef. de descarga de la garganta (solo afecta al flujo másico)
 
     # --- Fricción en el barril ---
@@ -263,7 +263,7 @@ def chequeo_Z(r):
     print("  (Z = 1 en el modelo ideal; err rho_id = rho_ideal/rho_SW - 1)")
 
 
-def graficar(r, archivo="perfiles_gas.png"):
+def graficar(r, archivo="perfiles_gas.pdf"):
     c = r["cfg"]
     x = r["x"] * 1e3
     paneles = [
@@ -274,7 +274,9 @@ def graficar(r, archivo="perfiles_gas.png"):
         ("Densidad [kg/m³]", r["rho"]),
         ("Número de Mach", r["M"]),
     ]
-    fig, axs = plt.subplots(2, 3, figsize=(14, 7), sharex=True)
+
+    # Disposición 3 filas x 2 columnas
+    fig, axs = plt.subplots(3, 2, figsize=(10, 12), sharex=True)
     for ax, (tit, y) in zip(axs.ravel(), paneles):
         ax.plot(x, y, lw=2)
         ax.axvline(0, color="gray", ls=":", lw=1)
@@ -283,16 +285,20 @@ def graficar(r, archivo="perfiles_gas.png"):
             ax.axvline((c.L_div + r["barril"]["L_usado"]) * 1e3, color="gray", ls=":", lw=1)
         ax.set_title(tit, fontsize=10)
         ax.grid(alpha=0.3)
+
     axs[0, 0].axhline(c.p_atm / 1e5, color="r", ls="--", lw=1, label="$p_a$")
     axs[0, 0].legend()
-    for ax in axs[1]:
+
+    # Etiqueta x solo en la última fila
+    for ax in axs[2]:
         ax.set_xlabel("x desde la garganta [mm]")
-    fig.suptitle(f"N2, $p_0$={c.p0/1e5:.1f} bar abs, $T_0$={c.T0_C:.0f} °C | "
+
+    fig.suptitle(f"N2, $p_0$={c.p0/1e5:.1f} bar abs, $T_0$={c.T0_C:.0f} °C\n"
                  f"$D_t$={c.D_t*1e3:.1f} mm, $D_e$={c.D_e*1e3:.1f} mm, "
                  f"$L_{{div}}$={c.L_div*1e3:.0f} mm, $L_b$={c.L_barril*1e3:.0f} mm "
                  "(línea punteada: salida del divergente)", fontsize=10)
-    fig.tight_layout()
-    fig.savefig(archivo, dpi=150)
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    fig.savefig(archivo)
     plt.close(fig)
 
 
@@ -303,7 +309,7 @@ def exportar_csv(r, archivo="perfiles_gas.csv"):
                header="x_mm,Mach,p_bar_abs,T_C,V_m_s,p_dinamica_bar,rho_kg_m3,p0_local_bar")
 
 
-def barrido_rugosidad(c: Config, archivo="barrido_rugosidad.png"):
+def barrido_rugosidad(c: Config, archivo="barrido_rugosidad.pdf"):
     if c.L_barril <= 0:
         return
     print(f"{'eps [µm]':>9} {'f':>8} {'L* [mm]':>9} {'M_fin':>7} {'V_fin [m/s]':>12} {'p_fin [bar]':>12}")
@@ -319,7 +325,7 @@ def barrido_rugosidad(c: Config, archivo="barrido_rugosidad.png"):
     for ax in axs:
         ax.set_xlabel("x desde la entrada del barril [mm]"); ax.grid(alpha=0.3); ax.legend()
     fig.tight_layout()
-    fig.savefig(archivo, dpi=150)
+    fig.savefig(archivo)
     plt.close(fig)
 
 
@@ -333,4 +339,4 @@ if __name__ == "__main__":
     exportar_csv(r)
     print("\nSensibilidad a la rugosidad (barril):")
     barrido_rugosidad(cfg)
-    print("\nArchivos: perfiles_gas.png, perfiles_gas.csv, barrido_rugosidad.png")
+    print("\nArchivos: perfiles_gas.pdf, perfiles_gas.csv, barrido_rugosidad.pdf")

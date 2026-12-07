@@ -5,48 +5,49 @@ Reallocating 'name_of_file' (item size: 1) to 7 items.
 The style file: ieeetr.bst
 Reallocating 'name_of_file' (item size: 1) to 13 items.
 Database file #1: bibliografia.bib
+Warning--I didn't find a database entry for "Anderson2003"
 Name 2 in "Li, Wenya and Congcong, and Shuo, Yin" has a comma at the end for entry Huang2020
 while executing---line 969 of file ieeetr.bst
 Warning--empty booktitle in Stier2014
-You've used 64 entries,
+You've used 68 entries,
             1876 wiz_defined-function locations,
-            915 strings with 18017 characters,
-and the built_in function-call counts, 21022 in all, are:
-= -- 2068
-> -- 1021
+            946 strings with 18788 characters,
+and the built_in function-call counts, 22298 in all, are:
+= -- 2207
+> -- 1058
 < -- 0
-+ -- 363
-- -- 299
-* -- 1564
-:= -- 2969
-add.period$ -- 72
-call.type$ -- 64
-change.case$ -- 63
++ -- 377
+- -- 309
+* -- 1647
+:= -- 3135
+add.period$ -- 76
+call.type$ -- 68
+change.case$ -- 66
 chr.to.int$ -- 0
-cite$ -- 65
-duplicate$ -- 1060
-empty$ -- 1740
-format.name$ -- 299
-if$ -- 5109
+cite$ -- 69
+duplicate$ -- 1131
+empty$ -- 1852
+format.name$ -- 309
+if$ -- 5432
 int.to.chr$ -- 0
-int.to.str$ -- 64
-missing$ -- 69
-newline$ -- 203
-num.names$ -- 66
-pop$ -- 157
+int.to.str$ -- 68
+missing$ -- 73
+newline$ -- 215
+num.names$ -- 70
+pop$ -- 165
 preamble$ -- 1
 purify$ -- 0
 quote$ -- 0
-skip$ -- 826
+skip$ -- 889
 stack$ -- 0
-substring$ -- 1419
-swap$ -- 537
+substring$ -- 1523
+swap$ -- 577
 text.length$ -- 0
 text.prefix$ -- 0
 top$ -- 0
 type$ -- 0
 warning$ -- 1
-while$ -- 192
-width$ -- 66
-write$ -- 665
+while$ -- 205
+width$ -- 70
+write$ -- 705
 (There was 1 error message)

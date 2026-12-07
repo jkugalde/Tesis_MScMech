@@ -4,13 +4,13 @@
 
 El objetivo de este trabajo es la evaluación experimental de la FA de piezas casi finales mediante CSAM. Para tales efectos, el flujo de trabajo general requiere de un sistema de movimiento robotizado o CNC, estrategias de deposición definidas, y metodologías de evaluación apropiadas.
 
-Dado que la infraestructura de la Universidad de Chile no cuenta con sistemas de CS con más de tres ejes de libertad, y considerando que el estado del arte fundamenta la variación del ángulo de deposición como un parámetro relevante para la exploración aditiva, se plantea implementar un sistema de CSAM a partir de la adaptación de una máquina CNC y su integración con los componentes de CS disponibles. La caracterización de este sistema integrado, junto con la de los materiales de trabajo, constituye la primera etapa del flujo propuesto. Esta etapa concluye con la determinación de los rangos para los PO y para los PH, condicionado a la verificación de deposición viable sobre sustrato plano.
+Dado que la infraestructura de la Universidad de Chile no cuenta con sistemas de CS con más de tres ejes de libertad, y considerando que el estado del arte fundamenta la variación del ángulo de deposición como un parámetro relevante para la exploración aditiva, se plantea implementar un sistema de CSAM a partir de la adaptación de una máquina CNC y su integración con los componentes de CS disponibles. La caracterización de este sistema integrado, junto con la de los materiales de trabajo, constituye la primera etapa del flujo propuesto. Esta etapa concluye con la determinación de los rangos para los PO y para los PH, condicionado a la verificación de deposición estable sobre un sustrato plano en función de la tobera seleccionada.
 
-A partir de ello, la etapa 2 inicia la exploración experimental mediante la caracterización de trazos monocapa. En esta etapa se abordan aspectos como el PD, la compensación angular, el solapamiento entre trazos adyacentes y las trayectorias curvilíneas, con el objetivo de optimizar la construcción de paredes homogéneas y definir la resolución espacial del proceso.
+A partir de ello, la etapa 2 inicia la exploración experimental mediante la caracterización de trazos y superficies monocapa. En esta etapa se caracteriza el PD de pistas rectas respecto a sus variables más importantes. El conocimiento del PD óptimo permite ajustar las estrategias para la generación de paredes homogéneas mediante: Compensación angular, solapamiento entre trazos adyacentes, y compensación en trayectorias curvilíneas. La etapa concluye con la selección del set de parámetros que reduce el error dimensional respecto a una pared o volumen plano unicapa.
 
 En la etapa 3 se estudia la construcción por capas sucesivas sobre depósitos previos, buscando estrategias que permitan mantener una estructura de pared homogénea y dimensionalmente estable a medida que se avanza en la dirección $Z$. De este modo, se establecen los parámetros que habilitan la fabricación de geometrías tridimensionales elementales, así como sus limitaciones inherentes. Estas geometrías primitivas se fabrican y se iteran, tanto en diseño como en parámetros de proceso, hasta obtener resultados morfológicamente aceptables y un proceso repetible.
 
-Finalmente, la etapa 4 corresponde al análisis integral del proceso, abarcando su caracterización mecánica, la fidelidad geométrica respecto al diseño, la eficiencia de deposición y los costos operativos, contrastándolo con otros métodos de fabricación aditiva metálica. A partir de este análisis se concluye respecto al potencial del sistema establecido como alternativa de manufactura aditiva metálica, contrastando los resultados obtenidos con las hipótesis planteadas y los alcances definidos para el trabajo.
+Finalmente, la etapa 4 corresponde al análisis integral del proceso, abarcando sus métricas más relevantes (tasa volumétrica, flujo de gases, etc), caracterización mecánica, la fidelidad geométrica respecto al diseño y costos operativos, contrastándolo con otros métodos de fabricación aditiva metálica. A partir de este análisis se concluye respecto al potencial del sistema establecido como alternativa de manufactura aditiva metálica, contrastando los resultados obtenidos con las hipótesis planteadas y los alcances definidos para el trabajo.
 
 De lo anterior se desprende un flujo de trabajo estructurado en cuatro etapas principales, según se ilustra en la Figura~\ref{fig:etapas}. Estas etapas son secuenciales, en tanto cada una constituye insumo necesario para la ejecución de la siguiente.
 
@@ -56,7 +56,7 @@ La arquitectura cinemática utilizada corresponde a una fresadora de escritorio 
 	\end{tabular}
 \end{table}
 
-La conversión de esta máquina para uso en CS requiere dos adaptaciones principales: el reemplazo del husillo de mecanizado por un calefactor de gas, y la protección de los elementos de transmisión frente al flujo de gas caliente y al material particulado que no se adhiere al sustrato.
+La conversión de esta máquina para uso en CS requiere dos adaptaciones principales: el reemplazo del husillo de mecanizado por un calefactor de gas, y la protección de los elementos de transmisión frente al flujo de gas caliente y al material particulado que no se adhiere al sustrato. Bajo esta misma razón, el sistema completo debe ser encapsulado en una cámara por seguridad del usuario.
 
 \subsubsection{Calefactor de gases}
 
@@ -69,13 +69,15 @@ El calefactor de gases es de fabricación propia. Consiste en una estructura tub
 	\label{fig:kalefa}
 \end{figure}
 
-El control de temperatura se implementa mediante un controlador PID digital comercial, que opera a través de un relé de estado sólido. La temperatura de proceso se mide con una termocupla tipo K, dispuesta radialmente en la salida del calefactor, aguas arriba de la tobera. De este modo, la variable controlada es la temperatura del gas en la entrada de la tobera, lo cual constituye la temperatura de estancamiento $T_0$ del proceso.
+El control de temperatura se implementa mediante un controlador PID digital comercial, que opera a través de un relé de estado sólido. La temperatura de proceso se mide con una termocupla tipo K, dispuesta radialmente en la salida del calefactor, aguas arriba de la tobera. De este modo, la variable controlada es la temperatura del gas a 5 centímetros desde la convergencia en la tobera, lo cual constituye la temperatura de estancamiento $T_0$ del proceso. Por tal motivo, es probable que la temperatura real antes de la garganta sea levemente menor a la leída, siendo de todas formas más importante la correcta disposición del sensor: inmerso en el gas y sin tocar la pared interna del ducto del calefactor.
+
+De la misma manera, la temperatura del calefactor será mayor a la leída, al ubicarse aguas arriba del punto de medición. Si la temperatura del calefactor sobrepasa [agregar indicacion del vendedor] puede ocasionar la activación del diferencial del circuito eléctrico al incurrir en fuga a tierra por falla de la aislación interna del calefactor.
 
 \subsubsection{Gases de proceso}
 
-El gas portador utilizado es nitrógeno (N\textsubscript{2}) con una pureza del 99.9$\%$ por ciento (comercialmente puro). El suministro se realiza desde dos cilindros de 9 $m^{3}$, implicando una presión máxima de CALETA DE bar, cada uno equipado con manómetro y regulador de presión independiente. Los dos cilindros operan en líneas separadas: uno suministra el gas portador principal al calefactor, y el otro alimenta el gas de arrastre del alimentador de polvos. Esta separación permite controlar de forma independiente la presión de proceso y la tasa de inyección de partículas.
+El gas portador utilizado es nitrógeno (N\textsubscript{2}) con una pureza del 99.9$\%$ por ciento (comercialmente puro). El suministro se realiza desde dos cilindros de 9 $m^{3}$, cada uno equipado con manómetro y regulador de presión independiente. Los dos cilindros operan en líneas separadas: uno suministra el gas portador principal al calefactor, y el otro alimenta el gas de arrastre del alimentador de polvos. Esta separación permite controlar de forma independiente la presión de proceso y la tasa de inyección de partículas. La presión que registran los manómetros en los cilindros llenos es de 200 bares.
 
-El calefactor requiere un pre-calentamiento antes de iniciar la operación de CS, para lo cual se hace circular aire a presión desde un compresor, para ahorrar costos. El cambio hacia el gas de proceso se hace manualmente a través de una válvula de 3 posiciones.
+El calefactor requiere un pre-calentamiento antes de iniciar la operación de CS, para lo cual se hace circular aire a presión desde un compresor, para ahorrar costos. El cambio hacia el gas de proceso se hace manualmente a través de una válvula de 3 posiciones, igualando primero la presión del compresor (8 bares) antes de la activación de la válvula. Durante el apagado del sistema el proceso es análogo.
 
 \subsubsection{Alimentador de polvos}
 
@@ -88,19 +90,21 @@ El alimentador de polvos utilizado es un modelo PF-SB-2855 de marca \textit{Meta
 	\label{fig:alim}
 \end{figure}
 
+La alimentación por disco rotatorio no permite conocer directamente el flujo másico de polvo transportado hacia el sistema, pues se controlan las RPM del disco y no una medida de volumen ni masa. El flujo debe ser medido experimentalmente en varios puntos para generar una curva de referencia.
 
-\subsubsection{Toberas}
 
-Finalizado el trabajo de Cerda et al., el grupo de invesitgación fabricó dos toberas convergente-divergentes de acero inoxidable mediante EDM, cuyos modelos 3D se exhibe en la Figura~\ref{fig:toberas} y cuyas dimensiones principales se presentan en el Cuadro~\ref{tab:geometria_toberas}. Ambas toberas comparten geometrías, excepto por la sección de barril en $T_{2}$. Se descartó el uso de gargantas de 0{,}5~mm debido al mayor riesgo de obstrucción por partículas, deterioro prematuro por erosión, y sobre-expansión del gas. Las toberas cuentan con una rosca macho NPT 1/4 en uno de sus extremos para la conexión con el calefactor
+\subsubsection{Microtoberas}
+
+Finalizado el trabajo de Cerda et al., el grupo de invesitgación fabricó dos toberas convergente-divergentes de acero inoxidable mediante EDM, cuyos modelos 3D se exhiben en la Figura~\ref{fig:toberas} y cuyas dimensiones principales se presentan en el Cuadro~\ref{tab:geometria_toberas}. Ambas toberas comparten geometrías, excepto por la sección de barril en $T_{2}$. Se descartó el uso de gargantas de 0{,}5~mm debido al mayor riesgo de obstrucción por partículas, deterioro prematuro por erosión, y sobre-expansión del gas. Las toberas cuentan con una rosca macho NPT 1/4 en uno de sus extremos para la conexión con el calefactor
 
 \begin{figure}[h!]
 	\centering
 	\includegraphics[width=0.7\linewidth]{imgs/toberasblanki.png}
-	\caption[Modelos 3D de toberas fabricadas en base a Cerda et al.]{Modelos 3D de toberas fabricadas en base a Cerda et al.}
+	\caption[Modelos 3D de toberas fabricadas en base a Cerda et al.]{Modelos 3D de toberas fabricadas en base a Cerda et al., con modificación para entrada upstream.}
 	\label{fig:toberas}
 \end{figure}
 
-Las toberas disponen de una entrada tipo downstream para la inyección de polvo; en caso de que esta configuración no resulte efectiva, se contempla la alternativa de emplear la entrada upstream. La entrada que no se utiliza queda sellada mediante un prisionero y cinta de teflón. Adicionalmente, y en caso de que se use la entrada upstream, se plantea conectar una termocupla en la entrada downstream con el fin de obtener una estimación más precisa de la temperatura de estancamiento $T_{0}$.
+Las toberas originalmente disponían de una entrada tipo downstream para la inyección de polvo, no obstante, considerando que la presión máxima del alimentador es de 10 bares, se maquina una entrada upstream nominalmente a 8 mm de la garganta de cada tobera. La entrada que no se utiliza queda sellada mediante un prisionero y cinta de teflón. Adicionalmente, y en caso de que se use la entrada upstream, se plantea conectar una termocupla en la entrada downstream con el fin de obtener una estimación más precisa de la temperatura de estancamiento $T_{0}$.
 
 La diferencia principal entre las dos toberas radica en la presencia de una sección de barril en la tobera T2. Esta extensión aumenta el tiempo de residencia de las partículas en el jet, favoreciendo la transferencia de momentum y de calor desde el gas hacia las partículas, y permitiendo un mejor desarrollo y estabilización del flujo. En consecuencia, se espera que la tobera con barril produzca mayores velocidades de impacto y temperaturas de partícula. Por otro lado, la sección de barril puede incrementar las pérdidas energéticas por fricción y presentar mayor desgaste por erosión en operación prolongada. La tobera T1, al carecer de barril, presenta una longitud total menor, lo que podría reducir la dispersión radial del jet y disminuir el diámetro efectivo del punto de deposición (\textit{spot}). 
 
@@ -233,7 +237,7 @@ Tabla~\ref{tab:polvo_cpti}. Las características de un depósito estándar se ob
 
 \begin{table}[h]
 	\centering
-	\caption[Características del polvo de aluminio 54NS-1]{Características del polvo de aluminio 54NS-1.}
+	\caption[Características del polvo de aluminio 54NS-1]{Características del polvo de aluminio 54NS-1. Fuente: Metco}
 	\label{tab:polvo_cpti}
 	\begin{tabular}{ll}
 		\hline
@@ -251,7 +255,7 @@ Tabla~\ref{tab:polvo_cpti}. Las características de un depósito estándar se ob
 
 \begin{table}[h]
 	\centering
-	\caption[Características de un depósito de aluminio 54NS-1]{Características de un depósito de aluminio 54NS-1.}
+	\caption[Características de un depósito de aluminio 54NS-1]{Características de un depósito de aluminio 54NS-1. Fuente: Metco}
 	\label{tab:polvo_cptii}
 	\begin{tabular}{ll}
 		\hline
@@ -291,7 +295,7 @@ química) no constituye una limitación crítica.
 
 Asimismo, dado que la escala de tiempo del impacto es varios órdenes de
 magnitud inferior a la escala de difusión térmica, la elevada conductividad
-del aluminio 1100 no interviene en la dinámica interfacial adiabática; su
+del aluminio 1100 no interviene en la dinámica interfacial adiabática. De esta manera, su
 efecto se limita a favorecer una distribución homogénea del calor durante
 el precalentamiento previo al proceso, contribuyendo a la estabilidad
 de las condiciones superficiales.
@@ -377,31 +381,31 @@ La velocidad máxima de cada eje se verifica con el sistema completamente ensamb
 
 En el Cuadro~\ref{tab:parametros} se presentan los acrónimos y rangos operativos de los parámetros que gobiernan el proceso en el sistema implementado. 
 
-El rango de presiones y temperaturas se obtuvieron mediante pruebas sin polvo. El límite superior de presión de estancamiento se fija al observar que el calefactor tarda una cantidad de tiempo extensa en aumentar la temperatura del gas de proceso levemente sobre los 300°, a presiones cercanas a los 30 bar.  
+El rango de presiones y temperaturas se obtuvieron mediante pruebas sin polvo. El límite superior de presión de estancamiento se fija al observar que el calefactor tarda una cantidad de tiempo extensa en aumentar la temperatura del gas de proceso levemente sobre los 300°, a presiones cercanas a los 35 bar.  
 
 \begin{table}[h]
 	\centering
-	\caption[Parámetros operativos del sistema de CS implementado y sus rangos de operación]{Parámetros operativos del sistema de CS implementado y sus rangos de operación.}
+	\caption[Parámetros operativos del sistema de CS implementado y sus rangos de operación]{Parámetros operativos del sistema de CS implementado y sus rangos de operación. La distancia máxima de standoff real dependerá de la altura de ensamble de la cama, la cual es ajustable.}
 	\label{tab:parametros}
 	\begin{tabular}{clcc}
 		\hline
 		Símbolo & Parámetro & Mínimo & Máximo \\
 		\hline
-		$T_0$       & Temperatura de estancamiento [°C]   & 25 & 320 \\
-		$p_0$       & Presión de estancamiento [bar]      & 0   & 30   \\
+		$T_0$       & Temperatura de estancamiento [°C]   & 25 & 340 \\
+		$p_0$       & Presión de estancamiento [bar]      & 0   & 35   \\
 		$p_{p}$     & Presión de alimentación [bar] & 0 & 10\\
 		$\theta$    & Ángulo de deposición [°]            & -  & 90  \\
 		$v_f$       & Velocidad de avance [mm/min]          & 0 & 1524 \\
-		$d_s$       & Distancia de standoff [mm]          & 0 & 70 \\
+		$d_s^{*}$       & Distancia de standoff [mm]          & 0 & 50 \\
 		\hline
 	\end{tabular}
 \end{table}
 
-La temperatura de estancamiento está limitada por la corriente de fuga en el calefactor, la cual activa el diferencial del circuito a temperaturas mayores a 330° C aproximadamente. La presión de estancamiento está restringida por el dispensador de polvos, el cual no puede sobrepasar los 10 bares de $p_{p}$ por limitaciones constructivas del dispositivo.
+La temperatura de estancamiento está limitada por la corriente de fuga en el calefactor, la cual activa el diferencial del circuito a temperaturas mayores a 340° C aproximadamente. Debe tomarse en cuenta que tal temperatura no corresponde a la temperatura del elemento calefactor ni del estancamiento, pues es medida en el ducto de salida del calefactor de gases a unos 4 centímetros del inicio de la tobera. La presión de estancamiento está restringida por el dispensador de polvos, el cual no puede sobrepasar los 10 bares de $p_{p}$ por limitaciones constructivas del dispositivo.
 
 Adicionalmente, se comprueba que el vacío generado por el sistema de extracción de gases es suficiente para sostener al sustrato.
 
-\section{Análisis de toberas}
+\section{Análisis de microtoberas}
 
 \subsection{Simulaciones por Cerda et. al.}
 
@@ -451,7 +455,7 @@ diseño de tobera seleccionado.
 
 Es importante destacar que los resultados obtenidos para este par de toberas no son directamente extrapolables a los objetivos de esta investigación, en particular en lo referente al perfil y a la eficiencia de deposición. Esto se debe a dos diferencias entre las condiciones evaluadas y las de interés. Primero, el equipo implementado no alcanza la temperatura de estancamiento nominal empleada en las simulaciones ($\approx 475\,^{\circ}\mathrm{C}$), sino una considerablemente menor, lo que reduce la velocidad del gas y, con ello, la velocidad de impacto de las partículas. Segundo, el material utilizado corresponde a titanio puro de menor tamaño de partícula que el aluminio empleado en esta investigación, de modo que la respuesta de las partículas al flujo (aceleración, calentamiento y velocidad de impacto) difiere de la esperada.
 
-De esta manera, es necesario generar estimaciones para las velocidades de partícula alcanmzables a partir de las capacidades del sistema instalado. 
+De esta manera, es necesario generar estimaciones para las velocidades de partícula alcanmzables a partir de las capacidades del sistema instalado. Tales estimaciones en conjunto con ensayos experimentales podrían conllevar a un rediseño de microtobera.
 
 Nótese quee en $T_{1}$, a pesar de que el gas alcanza una mayor velocidad de salida
 respecto a $T_{2}$, las partículas no logran alcanzar la velocidad crítica teórica
@@ -465,22 +469,153 @@ flujo, logrando generar deposición, aunque escasa. Esto podría indicar que $T_
 
 \subsubsection{Dinámica del gas}
 
-Se utilizan las ecuaciones de la sección 2.1.2 para la estimación unidimensional del comportamiento del gas, sin la inclusión del gas portador y las partículas. 
+Se utilizan las ecuaciones de la sección 2.1.2 para la estimación unidimensional del comportamiento del gas, sin la inclusión del gas portador y las partículas. Se asumen las condiciones máximas de operación y se extiende la sección de barril a 70 mm (90 mm de largo desde la garganta) para la exploración de configuraciones de mayor longitud. Se asume una rugosidad en la tobera de 3 $\mu$m, valor característico de un proceso de EDM estándar, obteniendo el set de gráficos de la Figura \ref{fig:pg}. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/pg.pdf}
+	\caption[Análisis unidimensional del comportamiento del gas en la tobera]{Análisis unidimensional del comportamiento del gas en la tobera.}
+	\label{fig:pg}
+\end{figure}
+
+A través del factor de compresibilidad $Z$ se confirma que el gas se comporta de manera ideal en 3 sectores clave: la garganta, el fin de la divergencia, y el fin del barril. Los valores se muestran en el Cuadro \ref{tab:compres}
+
+
+\begin{table}[h]
+	\centering
+	\caption[Factor de compresibilidad en puntos clave]{Factor de compresibilidad en puntos clave, con $x$ la distancia desde la garganta.}
+	\label{tab:compres}
+	\begin{tabular}{lc}
+		\hline
+		\textbf{$x$} & \textbf{$Z$} \\
+		\hline
+	    0       & 1.0078       \\
+		20   & 0.9985          \\
+		90             & 1.002     \\
+	\end{tabular}
+\end{table}
+
+Se observa que en torno a la divergencia se genera una caída de presión bajo la ambiental, lo cual podría facilitar la inyección de partículas si se realiza en tal zona, privilegiando la cercanía con la garganta pero cuidando que el área de perforación para la alimentación se mantenga controlada para no afectar el rendimiendo de la sección divergente, cuya sección transversal disminuye al acercarse a la garganta. Este efecto es difícil de estimar de manera sencilla y requiere simulaciones CFD.
+
+La velocidad del gas se encuentra dentro del rango típico de velocidades críticas (500-700 m/s) para el aluminio en toda la longitud del barril, no obstante, resta confirmar el largo óptimo para la aceleración de partículas.
+
+Adicionalmente, se realiza un barrido para diferentes rugosidades expuesto en la Figura \ref{rugo}. Se observa que es determinante respecto a la velocidad de salida del gas, respecto a los supuestos ideales de este análisis unidimensional. Esto indica un parámetro de diseño clave a considerar para el diseño de toberas, limitando procesos de manufactura disponibles o agregando postprocesos a estos. Por otro lado, el tiempo de uso de la tobera podría modificar el parámetro de rugosidad, por la erosión producida por las partículas, o bien, su adhesión. Consíderese que su diámetro es varias veces a los valores de rugosidad ideales (cercanos a la unidad).
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/barrido_rugosidad.pdf}
+	\caption[Influencia de la rugosidad interior en la tobera sobre la velocidad del gas]{Influencia de la rugosidad interior en la tobera sobre la velocidad del gas.}
+	\label{rugo}
+\end{figure}
 
 
 
 \subsubsection{Dinámica de las partículas}
 
+Se utilizan las ecuaciones de la sección 2.1.3 para la estimación unidimensional del comportamiento de la mezcla de gases y partículas, obteniendo el set de gráficos de la Figura \ref{fig:dpgp}. Se observa un punto de discontinuidad en cada gráfico producto de la inyección del gas portador. La Tabla \ref{tab:parametros_modelo} contiene los parámetros de entrada más relevantes y/o que no han sido especificados hasta ahora utilizados en los cálculos. Se toma un valor para el flujo másico de polvos de 1.5 gramos por minutos de manera arbitraria [MEDIR EL DISCO].
+
+\begin{table}[htbp]
+	\centering
+	\caption{Parámetros de entrada del modelo cuasi-unidimensional.}
+	\label{tab:parametros_modelo}
+	\begin{tabular}{llc}
+		\toprule
+		Parámetro & Símbolo & Valor \\
+		\midrule 
+		Presión ambiente & $p_a$ & \SI{0.95}{bar} \\
+		Distancia de standoff & $s$ & \SI{10}{mm}  \\
+		Temperatura del portador & $T_{0c}$ & \SI{25}{\celsius} \\
+		Diámetro del orificio de inyección & $D_o$ & \SI{1}{mm} \\
+		Densidad bulk & $\rho_p$ & \SI{2700}{kg.m^{-3}}  \\
+		Calor específico & $c_s$ & \SI{900}{J.kg^{-1}.K^{-1}} \\
+		Conductividad térmica & $k_p$ & \SI{237}{W.m^{-1}.K^{-1}}  \\
+		Flujo másico de polvo & $\dot m_p$ & \SI{1.5}{g.min^{-1}} \\
+	    Flujo másico de portador & $\dot m_c$ & \SI{0.2}{g.s^{-1}}\\
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+
+Se utiliza el modelo de Henderson para el cálculo de arrastre, se usan 3 diámetros de partículas característicos para el polvo a ensayar: 45, 57.5 y 70 $\mu$m. La inyección se ubica en la posición upstream que se maquinó en las toberas originales, no obstante, se complementan los resultados con un barrido de posiciones de inyección (Figura \ref{fig:inyec}). El flujo de gas portador se fija en 10 L/min estándar (es regulable hasta 45 L/min en el alimentador), a través de una perforación de alimentación de 1 mm. Las zonas amarillas en los gráficos indican que no se alcanza la relación crítica de presiones en el agujero para que se dé la condición de estrangulamiento, considerando que la presión máxima del alimentador es 10 bares. 
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/pgp.pdf}
+	\caption[Análisis unidimensional del comportamiento de la mezcla de gases y partículas en la tobera]{Análisis unidimensional del comportamiento de la mezcla de gases y partículas en la tobera.}
+	\label{fig:dpgp}
+\end{figure}
+
+Debe notarse que, para estas condiciones ideales, las partículas no alcanzarían nominalmente las velocidades críticas más citadas para el aluminio según se observa en la Figura \ref{fig:dpgp}. Debe tomarse en cuenta que el polvo utilizado se encuentra en el rango grueso para el estándar del CS convencional de acuerdo a la Tabla \ref{tab:tamanos_cs}, por lo que resulta más difícil arrastrar las partículas. No obstante, estas requieren una menor velocidad crítica para adherirse, ya que su mayor inercia les permite atravesar el \textit{bow shock} con menor desaceleración, además, su menor relación superficie-volumen reduce la fracción de óxido superficial que debe ser fracturada durante el impacto. 
+
+A esto se suma que las partículas de mayor tamaño conservan mejor la energía térmica adquirida en el flujo, y que en el impacto se favorece la localización del calentamiento por deformación y la inestabilidad de corte adiabática en la interfaz, lo que facilita la unión metalúrgica a velocidades menores. Por ello, los valores de la literatura, obtenidos en general para polvos más finos, deben interpretarse como referenciales y no como un umbral estricto para este caso. Por otro lado, se observa que la temperatura de las partículas no varía de manera apreciable, en parte por su tamaño, y además, por el breve tiempo de residencia.
+
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/barrido_inyeccion.pdf}
+	\caption[Influencia del punto de inyección en la tobera sobre la velocidad de salida de las partículas]{Influencia del punto de inyección en la tobera sobre la velocidad de salida de las partículas.}
+	\label{fig:inyec}
+\end{figure}
+
+En la Tabla \ref{tab:valores_modelo} se resumen las variables más influyentes calculadas con el modelo cuasi-unidimensional, que permiten verificar las hipótesis adoptadas.
+
+
+\begin{table}[htbp]
+	\centering
+	\caption{Valores calculados mediante el modelo cuasi-unidimensional.}
+	\label{tab:valores_modelo}
+	\begin{tabular}{llc}
+		\toprule
+		Parámetro & Símbolo & Valor \\
+		\midrule 
+		Flujo másico de gas de proceso & $\dot m_g$ & \SI{4.5}{g.s^{-1}} \\
+		Biot máximo & $Bi$ & 0.0009 \\
+		Número mínimo Stokes a la salida & $St$ & 789  \\
+		Número máximo Stokes a la salida & $St$ & 1820  \\
+		Camino libre medio & $\lambda$ &  \SI{35}{\nano\metre}  \\
+		Número máximo de Knusses & Kn & 0.002 \\
+		Tiempo de residencia promedio & $t$ &  \SI{200}{\micro\metre}  \\
+		Carga de partículas &	$\phi$ & 0.0053 \\
+		Razón de flujos másicos & $\psi$ & 0.05 \\ 
+		\bottomrule
+	\end{tabular}
+\end{table}
+
+El número de Biot máximo es del orden de $10^{-3}$, muy inferior al criterio habitual de $Bi < 0.1$. Por lo tanto, los gradientes de temperatura al interior de las partículas son despreciables y es válido modelarlas como isotérmicas.
+
+El número de Knudsen máximo, ubicado al final de la divergencia, es de 0.002, cinco veces menor que el umbral de 0.01 definido anteriormente. Así, el gas puede tratarse como un medio continuo en torno a las partículas y las correcciones por rarefacción resultan despreciables. En el punto de estancamiento frente al sustrato, tras el choque, el Knudsen máximo (correspondiente a las partículas más pequeñas) es de aproximadamente 0.00078, también dentro del régimen continuo.
+
+El número de Stokes a la salida, calculado con la velocidad del gas en ese punto y tomando como longitud característica la distancia de separación completa de \SI{10}{mm}, está entre 789 y 1820 según el tamaño de partícula (de menor a mayor diámetro), es decir, casi tres órdenes de magnitud sobre la referencia unitaria. Esto indica que la inercia de las partículas domina y que su trayectoria no se ve afectada de forma significativa por el \textit{bow shock}. Los valores de la tabla corresponden a un barril de \SI{70}{mm}, más largo que el de \SI{50}{mm} de la tobera construida. Como en una tobera más corta la velocidad del gas a la salida es mayor, el número de Stokes aumenta, de modo que los valores tabulados constituyen el extremo inferior para la tobera real. Además, al emplear el $\tau_p$ de Stokes el método sobreestima la inercia de las partículas, ya que el arrastre real es mayor para $Re_p > 1$. Sin embargo, para alcanzar el rango $St \sim 1$ se requeriría una reducción de aproximadamente tres órdenes de magnitud, de modo que la conclusión se mantiene con holgura.
+
+La razón de carga de partículas, $\phi \approx 0.005$, es muy inferior a la unidad. En consecuencia, el efecto de las partículas sobre el gas (transferencia de momentum y de energía) es despreciable, y es válida la hipótesis de acoplamiento unidireccional: el gas afecta a las partículas, pero no al revés.
+
+La razón entre los flujos másicos de gas portador y de proceso es $\psi = 0.05$, es decir, el portador aporta alrededor de un 5\% del flujo másico total. Aun siendo pequeña, su contribución se incluyó en el balance de masa, momentum y energía en el plano de inyección, dado que ingresa a menor temperatura que el gas de proceso. Para el caudal fijado nominalmente en el alimentador, su influencia sobre el estado del gas es acotada, como se observa en los gráficos.
 
 
 
+
+
+
+\subsubsection{Pruebas parciales de deposición}
+
+Se experimenta primero con la tobera corta, la cual no posee sección de barril. Se observan impactos en la superficie del sustrato que modifican su rugosidad, semejante a un arenado, pero no se logra una adhesión perceptible, por lo que se descarta esta tobera.
+
+La segunda tobera (con barril de 50 mm) se ensaya en condiciones análogas, logrando deposición desde temperaturas cercanas a los 320° C y en presión manométrica cercana a 25 bares, como se observa en la (Figura con el spot). Se presume que la altura máxima alcanzada en el depósito es consecuencia del cambio en el ángulo de impacto, el cual se vuelve desfavorable y requiere mayor velocidad para asegurar la adhesión.
+
+Además, la deposición no es estable, pues solamente se observa durante fracciones de segundo y no se logra generar trazos, pues el canal de alimentación tiende a taparse rapidamente. \textbf{fenómeno en estudio}
+
+\subsubsection{Rediseño de toberas}
+
+El problema crítico para lograr la deposición estable está relacionado con el punto de inyección. Se plantea alejarlo de la garganta, en condiciones de presión estática más favorables (bajo la presión ambiental, y orificio en estrangulamiento) y con menor efecto en la divergente, o aumentar su diámetro, o utilizar partículas más pequeñas. Se toma la primera alternativa como parámetro de diseño, y la segunda como alternativa luego de las pruebas. La reducción de tamaño de las partículas es la solución más sencilla, pues no solo reduciría el riesgo de colapso del orificio de alimentación, sino que las velocidades de salida aumentarían considerablemente para tamaños en torno a los 30 $\mu$m (alcanzando 500 m/s en promedio), no obstante (no se en verdad, suena bien si es que es factible hacer la compra rapidamente).
+
+Se estima que una buena posición es a 16 mm de la garganta, donde la presión baja de la ambiental y el área de la divergencia aumenta (poner cifras). La inyección en este punto implica velocidades menores a la salida, como se observa en la Figura que aun no pongo. Las curvas de velocidad a lo largo de la sección de barril se vuelven asitóticas cercanas a los 400 m/s en promedio para los tamaños de partícula, lo cual se vuelve estable para un barril de 40 mm de largo. Se plantea una modificación en la tobera para acoplar por roscado barriles intercambiables, de tal manera poder experimentar con este parámetro y contrastar la tendencia de los cálculos con los experimentos reales.
 
 \section{Planificación de experimentos de una capa}
 
 \subsection{Caracterización del PD}
 
-Una vez establecidas las condiciones operativas del sistema y fijando en sus valores máximos a la temperatura de  estancamiento $T_0$ y presión de estancamiento $p_0$, se realizan experimentos de variación
-paramétrica para estudiar la influencia de lps PT sobre el PD. Los parámetros estudiados son la velocidad de avance
+Una vez establecidas las condiciones operativas del sistema, y conocidos los valores de deposición estable para $T_0$ y $p_0$, se realizan experimentos de variación
+paramétrica para estudiar la influencia de los PO sobre el PD. Los parámetros estudiados son la velocidad de avance
 $v_f$, el ángulo de deposición $\theta$ y la distancia de standoff $d_s$,
 variados de manera individual manteniendo los restantes en sus valores de
 referencia.
@@ -489,7 +624,7 @@ Cada condición experimental corresponde a una pasada rectilínea simple sobre e
 de aluminio. El perfil transversal del cordón resultante se captura mediante perfilometría
 óptica confocal (Keyence VK-5000), obteniéndose un mapa de alturas $z(x,y)$ sobre la
 región de depósito. A partir de este mapa, se extrae un perfil transversal promedio
-$\bar{z}(x)$ mediante promediación a lo largo de la dirección de avance $y$. De este
+$\bar{z}(x)$ mediante promedios a lo largo de la dirección de avance $y$. De este
 perfil se derivan las métricas características del cordón: altura máxima $h$, ancho $w$
 y la desviación estándar de la altura $\sigma_z$, como indicador de la uniformidad
 superficial del depósito. Se muestra un ejemplo en la Figura~\ref{perf}, utilizando un perfil gaussiano con ruido simulado.
@@ -515,7 +650,7 @@ respecto al eje de deposición y $\sigma$ es la desviación estándar del perfil
 relacionada con el ancho del cordón mediante $w = 2\sqrt{2\ln 2}\,\sigma
 \approx 2{,}355\,\sigma$. Sin embargo, la distribución Gaussiana constituye
 una aproximación que no siempre describe adecuadamente el perfil real: en
-depósitos de aleaciones de titanio obtenidos por CS, se ha reportado que el
+depósitos de aleaciones de titanio obtenidos por CS, por ejemplo, se ha reportado que el
 perfil puede presentar hombros pronunciados o una forma más plana en la zona
 central, alejándose del decaimiento Gaussiano puro~\cite{Vanerio2021}. Por
 esta razón, la calidad del ajuste Gaussiano se evaluará mediante el coeficiente
@@ -535,7 +670,7 @@ Complementariamente, se realizan cortes transversales de los cordones
 depositados, seguidos de embutido metalográfico y pulido, para su observación
 en microscopio óptico y/o electrónico de barrido. Esta preparación permite
 evaluar la porosidad interna del depósito, la calidad de la interfaz
-titanio/aluminio, la porosidad, la morfología de deformación de las partículas
+aluminio/aluminio, la porosidad, la morfología de deformación de las partículas
 individuales y la distribución de óxidos interpartícula, características
 que no son accesibles mediante perfilometría superficial y que son
 determinantes para la integridad del depósito~\cite{Huang2020, Yin2022review}.
@@ -798,12 +933,6 @@ la capacidad del sistema para fabricar geometrías con \textit{overhang} progres
 inclinación de cada capa respecto a la anterior introduce exigencias adicionales sobre 
 la adhesión intercapa y sobre la planificación de trayectorias en el espacio de cinco ejes.
 
-El tercer nivel corresponde a una pieza de referencia de geometría simple pero 
-funcionalmente representativa de aplicaciones típicas del titanio, como un fitting 
-tubular o una pieza de revolución con variación de diámetro. La elección de una pieza 
-con referente en la industria permite contextualizar los resultados en términos de 
-resolución geométrica y desviación dimensional alcanzables con el sistema establecido.
-
 Finalmente, cabe mencionar nuevamente una restricción transversal a todas las geometrías: el sistema 
 no dispone de un mecanismo para interrumpir el flujo de polvo durante el reposicionamiento 
 de la herramienta entre segmentos de trayectoria. Por ello, el diseño del G-code debe 
@@ -816,34 +945,38 @@ estrategia de generación paramétrica de trayectorias implementada en Python.
 
 \subsection{Caracterización mecánica de probetas}
 
-Dada la complejidad de mecanizar probetas de tracción a partir de depósitos de
-titanio obtenidos con el sistema implementado, la caracterización mecánica se
-concentra en mediciones de \textbf{microdureza Vickers (HV)}. Esta decisión es coherente
-con el enfoque principal de la investigación, que prioriza la demostración de
-viabilidad del proceso CSAM con aleación de titanio a alta resolución geométrica
-relativa, por sobre la caracterización exhaustiva de propiedades mecánicas bulk
-del depósito. Las mediciones de microdureza se realizan siguiendo la norma ASTM E384 \textit{Standard Test Method for Microindentation Hardness of Materials}.
+Dada la complejidad de mecanizar probetas de tracción a partir de los
+depósitos de aluminio obtenidos con el sistema implementado, cuyas
+dimensiones son reducidas, la caracterización mecánica se concentra en
+mediciones de \textbf{microdureza Vickers (HV)}. Esta decisión es coherente
+con el enfoque principal de la investigación, que prioriza la demostración
+de viabilidad del proceso CSAM con aluminio puro a alta resolución
+geométrica relativa, por sobre la caracterización exhaustiva de
+propiedades mecánicas bulk del depósito. Las mediciones de microdureza se
+realizan siguiendo la norma ASTM E384 \textit{Standard Test Method for
+	Microindentation Hardness of Materials}.
 
-El Ti CP Grado~4 presenta, en estado bulk recocido, valores de dureza 
-típicos en torno a \SI{200}{HV}, siendo el más resistente de los grados 
-de titanio comercialmente puro debido a su mayor contenido de elementos 
-intersticiales, particularmente oxígeno \cite{Leyens2003}. A diferencia 
-de las aleaciones $\alpha$+$\beta$ como el Ti-6Al-4V, el Ti CP no 
-responde al envejecimiento, por lo que el endurecimiento por tratamiento 
-térmico quedaría limitado al recocido de alivio de tensiones. En depósitos 
-obtenidos por proyección fría, es habitual que la microdureza 
-\textit{as-deposited} supere la del material bulk recocido, como 
-consecuencia de la deformación plástica severa acumulada durante el 
-impacto de las partículas, efecto análogo al trabajo en frío 
-\cite{Huang2020, Yin2022review}. 
+El aluminio puro presenta, en estado bulk recocido, valores de dureza
+muy bajos, del orden de \SIrange{20}{30}{HV} según su pureza y
+grado, por lo que es un material blando y de alta
+ductilidad. A diferencia de las aleaciones de aluminio endurecibles por
+precipitación, como las series 2xxx, 6xxx y 7xxx, el aluminio puro no
+responde al envejecimiento, por lo que su endurecimiento solo es posible
+por deformación plástica (trabajo en frío), y un tratamiento térmico de
+recocido tiende a ablandarlo por recuperación y recristalización. En
+depósitos obtenidos por CS, es habitual que la microdureza
+en verde supere la del material bulk recocido, como
+consecuencia de la deformación plástica severa acumulada durante el
+impacto de las partículas, efecto análogo al trabajo en frío
+\cite{Huang2020, Yin2022review}.
 
-En las probetas se evaluará el grado de endurecimiento por deformación inducido durante el proceso de CS, así como la homogeneidad mecánica del depósito. Los valores obtenidos permitirán inferir indirectamente el nivel de deformación plástica sufrido por las partículas de titanio durante el impacto, la calidad de consolidación interparticular y la posible presencia de gradientes microestructurales asociados a variaciones en las condiciones de deposición. Adicionalmente, el análisis de dureza contribuirá a identificar posibles efectos de oxidación, porosidad local o zonas con deficiente cohesión, parámetros que influirían directamente en el desempeño mecánico del recubrimiento.
+En las probetas se evaluará el grado de endurecimiento por deformación inducido durante el proceso de CS, así como la homogeneidad mecánica del depósito. Los valores obtenidos permitirán inferir indirectamente el nivel de deformación plástica sufrido por las partículas de aluminio durante el impacto, la calidad de consolidación interparticular y la posible presencia de gradientes microestructurales asociados a variaciones en las condiciones de deposición. Adicionalmente, el análisis de dureza contribuirá a identificar posibles efectos de oxidación, porosidad local o zonas con deficiente cohesión, parámetros que influirían directamente en el desempeño mecánico del recubrimiento.
 
-Las probetas para este experimento consisten en secciones cuadradas con número de capas variable, con una longitud de arista de 20 mm, compuestas por todos los tipos de pista mencionados. Los datos se tomarán en los en ambas direcciones de construcción de la probeta, generando una matriz de datos. En las filas se ubicará cada pista según su disposición en la probeta, mientras que en la columna estarán los datos de una misma pista en su longitud. Se fabricarán muestras con varios números de capa para estudiar el cambio de dureza entre capas.
+Las probetas para este experimento consisten en secciones cuadradas con número de capas variable, con una longitud de arista de 20 mm, compuestas por todos los tipos de pista mencionados. Los datos se tomarán en ambas direcciones de construcción de la probeta, generando una matriz. En las filas se ubicará cada pista según su disposición en la probeta, mientras que en la columna estarán los datos de una misma pista en su longitud. Se fabricarán muestras con varios números de capa para estudiar el cambio de dureza entre capas.
 
 La norma ASTM E384 establece criterios geométricos para la realización de ensayos de microdureza Vickers, definiendo distancias mínimas entre indentaciones, entre estas y el borde de la muestra, así como requisitos relacionados con el espesor mínimo del material, los cuales dependen del tamaño de la huella de indentación caracterizada por la diagonal $d$.
 
-Se utilizá una carga HV0.1 (100 gf), dado que corresponde a la condición más ampliamente reportada en la literatura para recubrimientos de titanio obtenidos por CS, permitiendo una adecuada resolución de las variaciones microestructurales del depósito. Para esta condición, la diagonal de indentación en titanio se encuentra típicamente en el rango de 30--40 $\mu$m, adoptándose de forma conservadora un valor representativo de $d = 40 \, \mu$m.
+Se utilizá una carga [por determinar], dado que corresponde a la condición más ampliamente reportada en la literatura para recubrimientos de aluminio obtenidos por CS, permitiendo una adecuada resolución de las variaciones microestructurales del depósito. Para esta condición, la diagonal de indentación en aluminio se encuentra típicamente en el rango de [por determinar] $\mu$m, adoptándose de forma conservadora un valor representativo de $d = 40 \, \mu$m [no justificado aún].
 
 La norma indica que el espesor mínimo del material debe ser suficiente para evitar la influencia del sustrato sobre la huella de indentación, lo cual se expresa mediante el criterio:
 
@@ -872,6 +1005,8 @@ De forma adicional, la norma ASTM E384 establece que la distancia mínima entre 
 Estos criterios aseguran que no exista interacción entre los campos de deformación plástica generados por indentaciones adyacentes ni influencia de superficies libres sobre la respuesta mecánica medida. Debe notarse que el criterio de borde de la norma podría invalidar la toma de datos en las pistas de compensación oblicua, si es que estas tienen un ancho efectivo menor al designado.
 
 \subsection{Caracterización de piezas tridimensionales}
+
+\textbf{[Esta sección podría no corresponder debido a la escala de las piezas y las limitaciones tecnológicas para el escaneo.]}
 
 La verificación dimensional de las piezas fabricadas mediante CSAM se realizará mediante
 comparación geométrica cuantitativa entre el modelo CAD nominal y la geometría real
@@ -1002,6 +1137,12 @@ la distribución espacial de la nube de puntos antes del análisis.
 
 \subsection{Análisis de desempeño del proceso}
 
+\textbf{Esta subsección podría ser poco relevante.}
+
+\begin{comment}
+
+
+
 El desempeño global del proceso se evalúa mediante los siguientes indicadores operativos, calculados para cada condición experimental y para la fabricación de piezas:
 
 \textbf{Eficiencia de deposición} $DE$: cuantifica la fracción de polvo suministrado que efectivamente se incorpora a la pieza.
@@ -1010,9 +1151,13 @@ El desempeño global del proceso se evalúa mediante los siguientes indicadores 
 
 \textbf{Consumo específico de gas} $C_g$ [L/mm$^3$]: volumen de N$_2$ consumido por unidad de volumen depositado, calculado a partir del caudal másico de gas y la tasa volumétrica de deposición. Este indicador es relevante para proyectar la escalabilidad y costo operativo del proceso.
 
+
+
 \section{Sumario}
 
 \subsection{Resumen de experimentos de CSAM}
+
+
 
 En el Cuadro \ref{tab:simbologia_experimental} se presentan las variables a estudiar en los experimentos y su simbología. En los Cuadros \ref{tab:resumen_etapa2}, \ref{tab:resumen_etapa3} y \ref{tab:resumen_etapa4} se presenta el compilado de experimentos de CSAM a desarrollar, separados por etapa del flujo de trabajo
 
@@ -1139,3 +1284,8 @@ En el Cuadro~\ref{tab:indicadores} se resumen los indicadores utilizados para ev
 		\hline
 	\end{tabular}
 \end{table}
+
+\end{comment}
+
+\section{Resumen de experimentos}
+

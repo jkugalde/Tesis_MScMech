@@ -1,64 +1,68 @@
 \babel@toc {spanish}{}\relax 
 \addvspace {10\p@ }
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {2.1}{\ignorespaces Diagrama para un sistema convencional de coldspray}}{4}{figure.caption.6}%
-\contentsline {figure}{\numberline {2.2}{\ignorespaces Diagrama de una tobera de Laval convergente-divergente}}{6}{figure.caption.7}%
-\contentsline {figure}{\numberline {2.3}{\ignorespaces Diagrama para abanico de expansión Prandtl-Meyer}}{12}{figure.caption.9}%
-\contentsline {figure}{\numberline {2.4}{\ignorespaces Contorno de presiones en simulación de microtobera por CFD}}{13}{figure.caption.10}%
-\contentsline {figure}{\numberline {2.5}{\ignorespaces Diagrama del fenómeno de \textit {bow shock} en CS}}{18}{figure.caption.11}%
-\contentsline {figure}{\numberline {2.6}{\ignorespaces Simulación de esfuerzos respecto a la fluencia en el impacto de una partícula de cobre en distintos momentos}}{21}{figure.caption.12}%
-\contentsline {figure}{\numberline {2.7}{\ignorespaces Simulación de la deformación plástica y el campo de temperatura en el impacto de una partícula de cobre en distintos momentos}}{22}{figure.caption.13}%
-\contentsline {figure}{\numberline {2.8}{\ignorespaces Representación esquemática del fenómeno de \textit {jetting} en CS}}{23}{figure.caption.14}%
-\contentsline {figure}{\numberline {2.9}{\ignorespaces Representación esquemática del ángulo de incidencia sobre el sustrato}}{24}{figure.caption.15}%
-\contentsline {figure}{\numberline {2.10}{\ignorespaces Representación esquemática del cambio de ángulo de incidencia por deposición previa de partículas}}{26}{figure.caption.16}%
-\contentsline {figure}{\numberline {2.11}{\ignorespaces Imagen de sección transversal de depósitos de Ti6Al4V sobre sustratos de Ti6Al4V fabricados a diferentes velocidades de desplazamiento de la boquilla}}{26}{figure.caption.17}%
-\contentsline {figure}{\numberline {2.12}{\ignorespaces Imagen de sección transversal de depósitos de Ti6Al4V sobre sustratos de Ti6Al4V fabricados a diferentes ángulos de spray}}{26}{figure.caption.18}%
-\contentsline {figure}{\numberline {2.13}{\ignorespaces Relación entre la velocidad de impacto de partículas de Ti, la porosidad y la microdureza}}{27}{figure.caption.19}%
-\contentsline {figure}{\numberline {2.14}{\ignorespaces Correlación esquemática entre la velocidad de partícula, la eficiencia de deposición y los efectos del impacto a temperatura de impacto constante}}{28}{figure.caption.20}%
-\contentsline {figure}{\numberline {2.15}{\ignorespaces Ventana de deposición respecto a velocidad y temperatura}}{28}{figure.caption.21}%
-\contentsline {figure}{\numberline {2.16}{\ignorespaces Efecto de la velocidad y forma de partícula sobre la eficiencia de deposición en CS de titanio puro}}{30}{figure.caption.23}%
-\contentsline {figure}{\numberline {2.17}{\ignorespaces Perfil de deposición en pista única para acero inoxidable a distintas velocidades transversales de herramienta}}{31}{figure.caption.24}%
-\contentsline {figure}{\numberline {2.18}{\ignorespaces Efecto de la velocidad transversal de la herramienta en el PD para Al2024}}{32}{figure.caption.25}%
-\contentsline {figure}{\numberline {2.19}{\ignorespaces Efecto de la velocidad y flujo de polvo sobre el PD}}{32}{figure.caption.26}%
-\contentsline {figure}{\numberline {2.20}{\ignorespaces Esquema del cambio en la eficiencia de deposición con cada capa consecutiva}}{33}{figure.caption.27}%
-\contentsline {figure}{\numberline {2.21}{\ignorespaces Ejemplos de estrategias de hatching}}{34}{figure.caption.28}%
-\contentsline {figure}{\numberline {2.22}{\ignorespaces Comparación de microestructuras en depositos de cobre en verde y recocido}}{36}{figure.caption.30}%
-\contentsline {figure}{\numberline {2.23}{\ignorespaces Comparación de curvas esfuerzo-deformación para titanio depositado en verde vs HIP}}{37}{figure.caption.31}%
-\contentsline {figure}{\numberline {2.24}{\ignorespaces Componentes reparados mediante CS}}{40}{figure.caption.34}%
-\contentsline {figure}{\numberline {2.25}{\ignorespaces Componente modificado mediante CS}}{41}{figure.caption.35}%
-\contentsline {figure}{\numberline {2.26}{\ignorespaces Optimización topológica de componente para manufactura aditiva}}{43}{figure.caption.36}%
-\contentsline {figure}{\numberline {2.27}{\ignorespaces Diagramas de impresión planar y no planar}}{44}{figure.caption.37}%
-\contentsline {figure}{\numberline {2.28}{\ignorespaces Diagramas para impresión SLM}}{44}{figure.caption.38}%
-\contentsline {figure}{\numberline {2.29}{\ignorespaces Dependencia de la porosidad en fabricación SLM de AlSi10Mg con la velocidad de escaneo}}{45}{figure.caption.39}%
-\contentsline {figure}{\numberline {2.30}{\ignorespaces Defectos en impresión SLM por esfuerzos residuales}}{47}{figure.caption.40}%
-\contentsline {figure}{\numberline {2.31}{\ignorespaces Pieza fabricada mediante CSAM}}{49}{figure.caption.42}%
-\contentsline {figure}{\numberline {2.32}{\ignorespaces Microtoberas desarrolladas por el grupo de investigación de Sova et al.}}{49}{figure.caption.44}%
-\contentsline {figure}{\numberline {2.33}{\ignorespaces Trazos realizados con microtobera vs tobera convencional}}{50}{figure.caption.45}%
-\contentsline {figure}{\numberline {2.34}{\ignorespaces Estrategia de teselación triangular}}{52}{figure.caption.47}%
-\contentsline {figure}{\numberline {2.35}{\ignorespaces Estrategia de teselación triangular con solapamiento}}{53}{figure.caption.48}%
-\contentsline {figure}{\numberline {2.36}{\ignorespaces Influencia de la velocidad transversal en el radio de esquinas de un marco cuadrado de titanio fabricado por CSAM}}{54}{figure.caption.49}%
+\contentsline {figure}{\numberline {2.1}{\ignorespaces Diagrama para un sistema convencional de coldspray}}{5}{figure.caption.6}%
+\contentsline {figure}{\numberline {2.2}{\ignorespaces Diagrama de una tobera de Laval convergente-divergente}}{7}{figure.caption.7}%
+\contentsline {figure}{\numberline {2.3}{\ignorespaces Diagrama para abanico de expansión Prandtl-Meyer}}{13}{figure.caption.9}%
+\contentsline {figure}{\numberline {2.4}{\ignorespaces Contorno de presiones en simulación de microtobera por CFD}}{14}{figure.caption.10}%
+\contentsline {figure}{\numberline {2.5}{\ignorespaces Diagrama del fenómeno de \textit {bow shock} en CS}}{20}{figure.caption.11}%
+\contentsline {figure}{\numberline {2.6}{\ignorespaces Simulación de esfuerzos respecto a la fluencia en el impacto de una partícula de cobre en distintos momentos}}{25}{figure.caption.13}%
+\contentsline {figure}{\numberline {2.7}{\ignorespaces Simulación de la deformación plástica y el campo de temperatura en el impacto de una partícula de cobre en distintos momentos}}{25}{figure.caption.14}%
+\contentsline {figure}{\numberline {2.8}{\ignorespaces Representación esquemática del fenómeno de \textit {jetting} en CS}}{26}{figure.caption.15}%
+\contentsline {figure}{\numberline {2.9}{\ignorespaces Representación esquemática del ángulo de incidencia sobre el sustrato}}{27}{figure.caption.16}%
+\contentsline {figure}{\numberline {2.10}{\ignorespaces Representación esquemática del cambio de ángulo de incidencia por deposición previa de partículas}}{29}{figure.caption.17}%
+\contentsline {figure}{\numberline {2.11}{\ignorespaces Imagen de sección transversal de depósitos de Ti6Al4V sobre sustratos de Ti6Al4V fabricados a diferentes velocidades de desplazamiento de la boquilla}}{30}{figure.caption.18}%
+\contentsline {figure}{\numberline {2.12}{\ignorespaces Imagen de sección transversal de depósitos de Ti6Al4V sobre sustratos de Ti6Al4V fabricados a diferentes ángulos de spray}}{30}{figure.caption.19}%
+\contentsline {figure}{\numberline {2.13}{\ignorespaces Relación entre la velocidad de impacto de partículas de Ti, la porosidad y la microdureza}}{30}{figure.caption.20}%
+\contentsline {figure}{\numberline {2.14}{\ignorespaces Correlación esquemática entre la velocidad de partícula, la eficiencia de deposición y los efectos del impacto a temperatura de impacto constante}}{31}{figure.caption.21}%
+\contentsline {figure}{\numberline {2.15}{\ignorespaces Ventana de deposición respecto a velocidad y temperatura}}{32}{figure.caption.22}%
+\contentsline {figure}{\numberline {2.16}{\ignorespaces Efecto de la velocidad y forma de partícula sobre la eficiencia de deposición en CS de titanio puro}}{34}{figure.caption.24}%
+\contentsline {figure}{\numberline {2.17}{\ignorespaces Perfil de deposición en pista única para acero inoxidable a distintas velocidades transversales de herramienta}}{35}{figure.caption.25}%
+\contentsline {figure}{\numberline {2.18}{\ignorespaces Efecto de la velocidad transversal de la herramienta en el PD para Al2024}}{35}{figure.caption.26}%
+\contentsline {figure}{\numberline {2.19}{\ignorespaces Efecto de la velocidad y flujo de polvo sobre el PD}}{36}{figure.caption.27}%
+\contentsline {figure}{\numberline {2.20}{\ignorespaces Esquema del cambio en la eficiencia de deposición con cada capa consecutiva}}{37}{figure.caption.28}%
+\contentsline {figure}{\numberline {2.21}{\ignorespaces Ejemplos de estrategias de hatching}}{38}{figure.caption.29}%
+\contentsline {figure}{\numberline {2.22}{\ignorespaces Comparación de microestructuras en depositos de cobre en verde y recocido}}{40}{figure.caption.31}%
+\contentsline {figure}{\numberline {2.23}{\ignorespaces Comparación de curvas esfuerzo-deformación para titanio depositado en verde vs HIP}}{41}{figure.caption.32}%
+\contentsline {figure}{\numberline {2.24}{\ignorespaces Componentes reparados mediante CS}}{44}{figure.caption.35}%
+\contentsline {figure}{\numberline {2.25}{\ignorespaces Componente modificado mediante CS}}{44}{figure.caption.36}%
+\contentsline {figure}{\numberline {2.26}{\ignorespaces Optimización topológica de componente para manufactura aditiva}}{46}{figure.caption.37}%
+\contentsline {figure}{\numberline {2.27}{\ignorespaces Diagramas de impresión planar y no planar}}{47}{figure.caption.38}%
+\contentsline {figure}{\numberline {2.28}{\ignorespaces Diagramas para impresión SLM}}{48}{figure.caption.39}%
+\contentsline {figure}{\numberline {2.29}{\ignorespaces Dependencia de la porosidad en fabricación SLM de AlSi10Mg con la velocidad de escaneo}}{49}{figure.caption.40}%
+\contentsline {figure}{\numberline {2.30}{\ignorespaces Defectos en impresión SLM por esfuerzos residuales}}{50}{figure.caption.41}%
+\contentsline {figure}{\numberline {2.31}{\ignorespaces Pieza fabricada mediante CSAM}}{52}{figure.caption.43}%
+\contentsline {figure}{\numberline {2.32}{\ignorespaces Microtoberas desarrolladas por el grupo de investigación de Sova et al.}}{53}{figure.caption.45}%
+\contentsline {figure}{\numberline {2.33}{\ignorespaces Trazos realizados con microtobera vs tobera convencional}}{54}{figure.caption.46}%
+\contentsline {figure}{\numberline {2.34}{\ignorespaces Estrategia de teselación triangular}}{56}{figure.caption.48}%
+\contentsline {figure}{\numberline {2.35}{\ignorespaces Estrategia de teselación triangular con solapamiento}}{56}{figure.caption.49}%
+\contentsline {figure}{\numberline {2.36}{\ignorespaces Influencia de la velocidad transversal en el radio de esquinas de un marco cuadrado de titanio fabricado por CSAM}}{58}{figure.caption.50}%
 \addvspace {10\p@ }
-\contentsline {figure}{\numberline {3.1}{\ignorespaces Flujo de trabajo para el desarrollo de la investigación}}{57}{figure.caption.50}%
-\contentsline {figure}{\numberline {3.2}{\ignorespaces Fresadora de escritorio Pocket NC V2-10}}{58}{figure.caption.52}%
-\contentsline {figure}{\numberline {3.3}{\ignorespaces Modelo 3D para calefactor de 2kW }}{59}{figure.caption.55}%
-\contentsline {figure}{\numberline {3.4}{\ignorespaces Alimentador de polvo PF-SB-2855}}{60}{figure.caption.58}%
-\contentsline {figure}{\numberline {3.5}{\ignorespaces Modelos 3D de toberas fabricadas en base a Cerda et al.}}{60}{figure.caption.60}%
-\contentsline {figure}{\numberline {3.6}{\ignorespaces Modelo 3D de las adaptaciones para la máquina CNC }}{62}{figure.caption.62}%
-\contentsline {figure}{\numberline {3.7}{\ignorespaces Adaptaciones a la máquina CNC, ejes X y Z}}{62}{figure.caption.63}%
-\contentsline {figure}{\numberline {3.8}{\ignorespaces Vista en corte de las adaptaciones en el espacio de trabajo}}{63}{figure.caption.64}%
-\contentsline {figure}{\numberline {3.9}{\ignorespaces Imagen obtenida por microscopía (SEM) del polvo 54NS-1}}{65}{figure.caption.65}%
-\contentsline {figure}{\numberline {3.10}{\ignorespaces Diagrama del sistema de CS implementado}}{66}{figure.caption.68}%
-\contentsline {figure}{\numberline {3.11}{\ignorespaces Diagrama para la limitación del ángulo de deposición}}{67}{figure.caption.70}%
-\contentsline {figure}{\numberline {3.12}{\ignorespaces Ejemplo de la reconstrucción del perfil de deposición promedio mediante datos simulados}}{71}{figure.caption.76}%
-\contentsline {figure}{\numberline {3.13}{\ignorespaces Ejemplo de zona a tratar en el perfil de deposición}}{73}{figure.caption.77}%
-\contentsline {figure}{\numberline {3.14}{\ignorespaces Diagrama de teselación triangular en geometría rectangular y nomenclatura en la sección transversal}}{74}{figure.caption.78}%
-\contentsline {figure}{\numberline {3.15}{\ignorespaces Diagrama para métricas de interés en experimentos planares}}{75}{figure.caption.79}%
-\contentsline {figure}{\numberline {3.16}{\ignorespaces Efecto sombra en compensación oblicua entre pistas cercanas}}{76}{figure.caption.80}%
-\contentsline {figure}{\numberline {3.17}{\ignorespaces Diagrama de casos de pared alta multicapa}}{77}{figure.caption.81}%
-\contentsline {figure}{\numberline {3.18}{\ignorespaces Ejemplos de geometrías básicas para pruebas 3D}}{79}{figure.caption.82}%
-\contentsline {figure}{\numberline {3.19}{\ignorespaces Flujo del proceso para la comparación geométrica del diseño vs la fabricación de cuerpos 3D}}{82}{figure.caption.83}%
-\contentsline {figure}{\numberline {3.20}{\ignorespaces Comparación de mallas tridimensionales en CloudCompare}}{82}{figure.caption.84}%
-\contentsline {figure}{\numberline {3.21}{\ignorespaces Estadísticas del proceso de comparación de mallas 3D}}{84}{figure.caption.85}%
+\contentsline {figure}{\numberline {3.1}{\ignorespaces Flujo de trabajo para el desarrollo de la investigación}}{60}{figure.caption.51}%
+\contentsline {figure}{\numberline {3.2}{\ignorespaces Fresadora de escritorio Pocket NC V2-10}}{61}{figure.caption.53}%
+\contentsline {figure}{\numberline {3.3}{\ignorespaces Modelo 3D para calefactor de 2kW }}{62}{figure.caption.56}%
+\contentsline {figure}{\numberline {3.4}{\ignorespaces Alimentador de polvo PF-SB-2855}}{63}{figure.caption.59}%
+\contentsline {figure}{\numberline {3.5}{\ignorespaces Modelos 3D de toberas fabricadas en base a Cerda et al.}}{64}{figure.caption.61}%
+\contentsline {figure}{\numberline {3.6}{\ignorespaces Modelo 3D de las adaptaciones para la máquina CNC }}{65}{figure.caption.63}%
+\contentsline {figure}{\numberline {3.7}{\ignorespaces Adaptaciones a la máquina CNC, ejes X y Z}}{66}{figure.caption.64}%
+\contentsline {figure}{\numberline {3.8}{\ignorespaces Vista en corte de las adaptaciones en el espacio de trabajo}}{66}{figure.caption.65}%
+\contentsline {figure}{\numberline {3.9}{\ignorespaces Imagen obtenida por microscopía (SEM) del polvo 54NS-1}}{68}{figure.caption.66}%
+\contentsline {figure}{\numberline {3.10}{\ignorespaces Diagrama del sistema de CS implementado}}{70}{figure.caption.69}%
+\contentsline {figure}{\numberline {3.11}{\ignorespaces Diagrama para la limitación del ángulo de deposición}}{71}{figure.caption.71}%
+\contentsline {figure}{\numberline {3.12}{\ignorespaces Análisis unidimensional del comportamiento del gas en la tobera}}{74}{figure.caption.76}%
+\contentsline {figure}{\numberline {3.13}{\ignorespaces Influencia de la rugosidad interior en la tobera sobre la velocidad del gas}}{75}{figure.caption.78}%
+\contentsline {figure}{\numberline {3.14}{\ignorespaces Análisis unidimensional del comportamiento de la mezcla de gases y partículas en la tobera}}{77}{figure.caption.81}%
+\contentsline {figure}{\numberline {3.15}{\ignorespaces Influencia del punto de inyección en la tobera sobre la velocidad de salida de las partículas}}{78}{figure.caption.82}%
+\contentsline {figure}{\numberline {3.16}{\ignorespaces Ejemplo de la reconstrucción del perfil de deposición promedio mediante datos simulados}}{81}{figure.caption.86}%
+\contentsline {figure}{\numberline {3.17}{\ignorespaces Ejemplo de zona a tratar en el perfil de deposición}}{83}{figure.caption.87}%
+\contentsline {figure}{\numberline {3.18}{\ignorespaces Diagrama de teselación triangular en geometría rectangular y nomenclatura en la sección transversal}}{84}{figure.caption.88}%
+\contentsline {figure}{\numberline {3.19}{\ignorespaces Diagrama para métricas de interés en experimentos planares}}{85}{figure.caption.89}%
+\contentsline {figure}{\numberline {3.20}{\ignorespaces Efecto sombra en compensación oblicua entre pistas cercanas}}{86}{figure.caption.90}%
+\contentsline {figure}{\numberline {3.21}{\ignorespaces Diagrama de casos de pared alta multicapa}}{87}{figure.caption.91}%
+\contentsline {figure}{\numberline {3.22}{\ignorespaces Ejemplos de geometrías básicas para pruebas 3D}}{88}{figure.caption.92}%
+\contentsline {figure}{\numberline {3.23}{\ignorespaces Flujo del proceso para la comparación geométrica del diseño vs la fabricación de cuerpos 3D}}{91}{figure.caption.93}%
+\contentsline {figure}{\numberline {3.24}{\ignorespaces Comparación de mallas tridimensionales en CloudCompare}}{92}{figure.caption.94}%
+\contentsline {figure}{\numberline {3.25}{\ignorespaces Estadísticas del proceso de comparación de mallas 3D}}{94}{figure.caption.95}%
 \addvspace {10\p@ }
 \addvspace {10\p@ }
 \addvspace {10\p@ }

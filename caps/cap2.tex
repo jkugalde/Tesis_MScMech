@@ -278,7 +278,7 @@ Finalmente, el desprendimiento del flujo respecto de la pared es otro efecto a c
 	\frac{p_w}{p_a} \lesssim 0.4
 \end{equation}
 
-Se trata de una estimación empírica de primera aproximación, que no captura los demás mecanismos mencionados. La separación genera una región de recirculación que reduce el área efectiva de la sección y produce un flujo inestable y asimétrico, con un chorro desalineado y una estructura de choques distinta de la de diseño. En CS, esto se traduce en una menor velocidad del gas y, por tanto, de las partículas, que pueden quedar por debajo de la velocidad crítica de adhesión, además de una mayor dispersión de sus trayectorias, que empeora la precisión y la geometría del depósito. Las partículas que ingresan a la zona separada pueden adherirse a la pared y acumularse, alterando la geometría efectiva de la tobera y agravando la separación.
+Se trata de una estimación empírica de primera aproximación, que no captura los demás mecanismos mencionados. La separación genera una región de recirculación que reduce el área efectiva de la sección y produce un flujo inestable y asimétrico, con un chorro desalineado y una estructura de choques distinta de la de diseño. En CS, esto se traduce en una menor velocidad del gas y, por tanto, de las partículas, que pueden quedar por debajo del límite de adhesión, además de una mayor dispersión de sus trayectorias, que empeora la precisión y la geometría del depósito. Las partículas que ingresan a la zona separada pueden adherirse a la pared y acumularse, alterando la geometría efectiva de la tobera y agravando la separación.
  
 
 \subsection{Proyección de partículas}
@@ -308,27 +308,66 @@ Esta expresión muestra que la aceleración es mayor para partículas pequeñas 
 
 con condición inicial $V_p(x_0) = V_{p,0}$ en la posición de inyección. Como $\rho_g(x)$ y $V_g(x)$ provienen del modelo del gas, la ecuación se integra numéricamente a lo largo del eje, de la inyección hasta la salida de la tobera.
 
-El coeficiente de arrastre depende del número de Reynolds de la partícula, basado en la velocidad relativa:
+El coeficiente de arrastre depende del número de Reynolds de la partícula,
+basado en la velocidad relativa:
 
 \begin{equation}
 	Re_p = \frac{\rho_g \left|V_g - V_p\right| d_p}{\mu_g}
 \end{equation}
 
-Para $Re_p$ moderado, una correlación de uso habitual es la de Schiller y Naumann:
+Para $Re_p$ moderado y flujo incompresible, una correlación de uso habitual
+es la de Schiller y Naumann~\cite{schiller1935}:
 
 \begin{equation}
 	C_D = \frac{24}{Re_p}\left(1 + 0.15\,Re_p^{0.687}\right), \qquad Re_p < 1000
 \end{equation}
 
-Para $Re_p \ll 1$, esta expresión tiende al régimen de Stokes, $C_D = 24/Re_p$, en el cual la ecuación anterior se simplifica a
+Sin embargo, en una tobera convergente-divergente la velocidad relativa
+entre el gas y la partícula puede alcanzar números de Mach relativos
+$M_r = \left|V_g - V_p\right|/a_g$ del orden de la unidad o superiores,
+y la compresibilidad modifica de forma apreciable el arrastre. Para este
+régimen se emplea la correlación de Henderson~\cite{henderson1976}, que
+cubre los regímenes subsónico, transónico y supersónico, e incorpora los
+efectos de compresibilidad y de la razón de temperaturas entre partícula
+y gas, $T_p/T_g$. Definiendo la razón de velocidades
+$S = M_r\sqrt{\gamma/2}$, para $M_r < 1$:
+
+\begin{equation}
+	\begin{aligned}
+		C_D ={}& \frac{24}{Re_p + S\left\{4.33 + \dfrac{3.65 - 1.53\,T_p/T_g}{1 + 0.353\,T_p/T_g}\exp\!\left(-0.247\,\dfrac{Re_p}{S}\right)\right\}} \\
+		&+ \exp\!\left(-\frac{0.5\,M_r}{\sqrt{Re_p}}\right)\left[\frac{4.5 + 0.38\left(0.03\,Re_p + 0.48\sqrt{Re_p}\right)}{1 + 0.03\,Re_p + 0.48\sqrt{Re_p}} + 0.1\,M_r^2 + 0.2\,M_r^8\right] \\
+		&+ 0.6\,S\left[1 - \exp\!\left(-\frac{M_r}{Re_p}\right)\right]
+	\end{aligned}
+\end{equation}
+
+y para $M_r \geq 1.75$:
+
+\begin{equation}
+	C_D = \frac{0.9 + \dfrac{0.34}{M_r^2} + 1.86\sqrt{\dfrac{M_r}{Re_p}}\left[2 + \dfrac{2}{S^2} + \dfrac{1.058}{S}\sqrt{\dfrac{T_p}{T_g}} - \dfrac{1}{S^4}\right]}{1 + 1.86\sqrt{\dfrac{M_r}{Re_p}}}
+\end{equation}
+
+En el rango intermedio $1 < M_r < 1.75$, Henderson propone interpolar
+linealmente entre ambos límites:
+
+\begin{equation}
+	C_D(M_r, Re_p) = C_D(1.0, Re_p) + \frac{4}{3}\left(M_r - 1\right)\left[C_D(1.75, Re_p) - C_D(1.0, Re_p)\right]
+\end{equation}
+
+Para $Re_p \ll 1$, las correlaciones anteriores tienden al régimen de
+Stokes, $C_D = 24/Re_p$, en el cual la ecuación de movimiento de la
+partícula se simplifica a
 
 \begin{equation}
 	\frac{dV_p}{dt} = \frac{V_g - V_p}{\tau_p}, \qquad \tau_p = \frac{\rho_p d_p^2}{18\,\mu_g}
 \end{equation}
 
-donde $\tau_p$ es el tiempo de respuesta de la partícula y $\mu_{g}$ la viscosidad dinámica del gas. Representa el tiempo característico que la partícula necesita para ajustar su velocidad a la del gas y permite estimar la longitud de aceleración necesaria: partículas con $\tau_p$ grande requieren una sección más larga para acercarse a $V_g$.
+donde $\tau_p$ es el tiempo de respuesta de la partícula y $\mu_{g}$ la
+viscosidad dinámica del gas. Representa el tiempo característico que la
+partícula necesita para ajustar su velocidad a la del gas y permite
+estimar la longitud de aceleración necesaria: partículas con $\tau_p$
+grande requieren una sección más larga para acercarse a $V_g$.
 
-El análisis anterior supuso que las partículas se incorporan al flujo de forma ideal, sin perturbarlo. En la práctica, la posición, la geometría y la forma de alimentación del polvo influyen en el desempeño de la tobera. Una forma habitual de alimentación es mediante un gas portador que transporta a las partículas hasta un orificio de inyección ubicado en la pared. Este orificio introduce una perturbación geométrica en el punto de inclusión, cuyo efecto sobre el campo de presiones y velocidades es difícil de estimar sin modelos CFD. 
+El análisis anterior supone que las partículas se incorporan al flujo de forma ideal, sin perturbarlo. En la práctica, la posición, la geometría y la forma de alimentación del polvo influyen en el desempeño de la tobera. Una forma habitual de alimentación es mediante un gas portador que transporta a las partículas hasta un orificio de inyección ubicado en la pared. Este orificio introduce una perturbación geométrica en el punto de inclusión, cuyo efecto sobre el campo de presiones y velocidades es difícil de estimar sin modelos CFD. 
 
 Para que el polvo ingrese a la tobera, la presión total del gas portador $p_{0,c}$ debe superar la presión estática local del flujo de proceso en el punto de inyección:
 
@@ -371,7 +410,7 @@ En sistemas convencionales de cold spray, el flujo másico de gas es del orden d
 	\psi = \frac{\dot m_c}{\dot m_g}
 \end{equation}
 
-Valores altos podrían implicar descensos en la temperatura del gas de proceso. Asumiendo que el gas de proceso es el mismo que el de alimentación:
+Valores altos podrían implicar cambios súbitos en la temperatura del gas de proceso. Asumiendo que el gas de proceso es el mismo que el de alimentación, se tiene que:
 
 \begin{equation}
 	T_{0,m} = \frac{\dot m_g T_{0,g} + \dot m_c T_{0,c}}{\dot m_g + \dot m_c}
@@ -449,18 +488,40 @@ La deflexión de las partículas finas en la región del \textit{bow shock} suel
 	St = \frac{\tau_p}{L/U} = \frac{\rho_p d_p^2 U}{18 \mu_g L}
 \end{equation}
 
-donde $\tau_p$ es el tiempo de respuesta definido anteriormente, $U$ la velocidad característica del flujo y $L$ una longitud característica de la región de choque, usualmente la distancia de separación del choque al sustrato. Para $St \ll 1$, la partícula se adapta rápidamente al campo de flujo y es deflectada junto con las líneas de corriente alrededor del \textit{bow shock}, perdiendo velocidad y desviándose del sustrato. Para $St \gg 1$, la inercia domina y la partícula atraviesa la región de choque casi sin alterar su trayectoria. Dado que $\tau_p$ se obtuvo bajo la hipótesis de Stokes, $St$ debe interpretarse como una estimación de orden de magnitud para los $Re_p$ de interés.
+donde $\tau_p$ es el tiempo de respuesta definido anteriormente, $U$ la velocidad del gas aguas arriba del choque, $\mu_g$ la viscosidad del gas evaluada a la temperatura que este presenta en esa región (bastante menor que la de entrada a la tobera, debido a la expansión) y $L$ una longitud característica de la región de choque, usualmente la distancia de separación del choque (distancia de \textit{standoff}) al sustrato. Para $St \ll 1$, la partícula se adapta rápidamente al campo de flujo y es deflectada junto con las líneas de corriente alrededor del \textit{bow shock}, perdiendo velocidad y desviándose del sustrato. Para $St \gg 1$, la inercia domina y la partícula atraviesa la región de choque casi sin alterar su trayectoria.
 
-Por todo lo anterior, la selección del rango granulométrico implica un compromiso
-entre acelerabilidad y capacidad de penetrar la capa de gas estancado
-frente al sustrato. Comercialmente, los polvos para CS se describen y
-adquieren según su distribución de tamaño de partícula, caracterizada
-mediante percentiles del diámetro equivalente: $D_{10}$, $D_{50}$ y
-$D_{90}$, que corresponden a los diámetros bajo los cuales se encuentra
-el 10\%, 50\% y 90\% del volumen de polvo, respectivamente. En CS interesa principalmente el rango
-$D_{10}$--$D_{90}$, pues define la fracción de partículas con mayor
-probabilidad de encontrarse dentro de la ventana operativa de velocidades
-útiles, como se explica en la sección 2.1.6.
+Dado que $\tau_p$ se obtuvo bajo la hipótesis de Stokes, se desprecian los efectos del número de Reynolds de la partícula, del número de Mach relativo y de la rarefacción sobre el coeficiente de arrastre \cite{henderson1976}. 
+
+La rarefacción corresponde a la pérdida de validez de la hipótesis de medio continuo para el gas que rodea a la partícula. Ocurre cuando el camino libre medio de las moléculas, $\lambda$ (la distancia promedio que recorren entre colisiones sucesivas), deja de ser despreciable frente al tamaño de la partícula, de modo que esta interactúa con moléculas individuales y no con un fluido continuo. El grado de rarefacción se cuantifica mediante el número de Knudsen:
+
+\begin{equation}
+	Kn = \frac{\lambda}{d_p}
+\end{equation}
+
+Para $Kn \lesssim 0{,}01$ el gas se comporta como un medio continuo en torno a la partícula y la ley de Stokes es aplicable. Para valores mayores, el gas en contacto con la superficie ya no se adhiere a ella (desliza) y las moléculas impactan menos de lo que predice el modelo continuo, de modo que el arrastre real es menor que el de Stokes. En la expansión dentro de la tobera, la densidad del gas disminuye y $\lambda$ aumenta, por lo que este efecto se acentúa en las partículas más finas.
+
+La rarefacción debe evaluarse con el estado del gas que realmente rodea a la partícula, el cual cambia al aproximarse al sustrato y entrar en la zona de \textit{bow shock}. Por lo tanto, además de calcular $Kn$ a lo largo de la trayectoria con el gas local de la tobera, conviene estimarlo en el punto de estancamiento sobre el sustrato, que corresponde a la condición de mayor densidad que la partícula debe atravesar.
+
+Para estimar este estado se modela el \textit{bow shock} sobre el eje como un choque normal, y se desprecian el espesor y la estructura del choque. Con el número de Mach $M_e$ y la presión estática $p_e$ del gas a la salida de la tobera, la presión de estancamiento tras el choque se obtiene de la relación de Rayleigh-Pitot \cite{Anderson2021}:
+
+\begin{equation}
+	\frac{p_{02}}{p_e} = \left[\frac{\gamma+1}{2}M_e^2\right]^{\frac{\gamma}{\gamma-1}}
+	\left[\frac{\gamma+1}{2\gamma M_e^2-(\gamma-1)}\right]^{\frac{1}{\gamma-1}}
+\end{equation}
+
+\noindent válida para $M_e>1$; si el flujo a la salida fuese subsónico no hay choque y se usa la relación isentrópica. Como el choque es adiabático, la temperatura de estancamiento tras él se toma igual a la temperatura de estancamiento del gas, $T_0$. El camino libre medio en ese estado se calcula a partir de la teoría cinética de esferas rígidas \cite{Bird1994}:
+
+\begin{equation}
+	\lambda = \frac{\mu_g}{p}\sqrt{\frac{\pi R T}{2}}
+\end{equation}
+
+\noindent evaluada con $p = p_{02}$, $T = T_0$ y $\mu_g(T_0)$, y de allí $Kn = \lambda/d_p$. Aunque la presión de estancamiento es mucho mayor que la estática del chorro, la temperatura también aumenta, de modo que el cambio de $\lambda$ resulta moderado y la estimación debe leerse como un orden de magnitud.
+
+Esta aproximación tiene limitaciones que conviene tener presentes. Solo representa la línea de corriente central, no resuelve la estructura del choque ni la capa límite sobre el sustrato, y supone un chorro uniforme a la salida, sin las ondas de choque internas (diamantes de Mach) que aparecen cuando la presión de salida difiere de la ambiente. Estos efectos solo pueden capturarse con una simulación CFD, ya que los cálculos isentrópicos dejan de ser confiables en presencia de choques frente al sustrato \cite{Schmidt2009}.
+
+Para $Re_p > 1$ y Mach relativo cercano a la unidad, el arrastre real es mayor que el de Stokes, lo que acorta $\tau_p$ y hace que $St$ sobreestime la capacidad de la partícula de penetrar el choque. En partículas de pocas micras o menos, la rarefacción reduce el arrastre y actúa en sentido contrario. Por ello, $St$ debe interpretarse como un criterio de escala para identificar qué fracción del polvo es susceptible a la deflexión, y no como una predicción cuantitativa. Un estudio más preciso requeriría de simulación CFD.
+
+Por todo lo anterior, la selección del rango granulométrico implica un compromiso entre acelerabilidad y capacidad de penetrar la capa de gas estancado frente al sustrato. Como $\tau_p \propto d_p^2$, la cola fina de la distribución es la más afectada por el \textit{bow shock}, mientras que la cola gruesa es la que menos se acelera en la tobera. Comercialmente, los polvos para CS se describen y adquieren según su distribución de tamaño de partícula, caracterizada mediante percentiles del diámetro equivalente: $D_{10}$, $D_{50}$ y $D_{90}$, que corresponden a los diámetros bajo los cuales se encuentra el 10\%, 50\% y 90\% del volumen de polvo, respectivamente. En CS interesa principalmente el rango $D_{10}$--$D_{90}$, pues define la fracción de partículas con mayor probabilidad de encontrarse dentro de la ventana operativa de velocidades útiles, como se explica en la sección 2.1.6.
 
 Una notación
 alternativa y complementaria, igualmente extendida en fichas técnicas y literatura
@@ -501,6 +562,29 @@ fluidez en el alimentador, siendo la morfología preferida en CS
 convencional. Existe interés en partículas de forma irregular en 
 contextos específicos, aunque los efectos sobre la calidad del depósito 
 son dependientes del material y las condiciones de operación \cite{Wong2013}
+
+En la práctica, los polvos empleados en CS convencional se ubican en el rango de 5 a 50~\si{\micro\metre}. Los límites de tal intervalo reflejan precisamente el compromiso descrito anteriormente, ya que las partículas menores a $\sim$5~\si{\micro\metre} son deflectadas por el \textit{bow shock} y las mayores a $\sim$50~\si{\micro\metre} no alcanzan la velocidad suficiente para adherirse impulsadas por los gases y presiones usuales \cite{Li2019, Fardan2021}. Otros autores reportan rangos algo más amplios, de 1 a 50~\si{\micro\metre} \cite{Papyrin2007} o de 10 a 100~\si{\micro\metre} \cite{Sova2013micronozzle}, según el material y el equipo. 
+
+En el caso de toberas miniaturizadas, la literatura es considerablemente más escasa. Sova et al. \cite{Sova2013micronozzle} emplearon microtoberas de 0{,}5~mm de garganta y 1~mm de salida con helio, y mostraron mediante simulación y experimentos que partículas de aluminio y cobre de 25~\si{\micro\metre} y menores podían acelerarse hasta velocidades suficientemente altas para la adhesión. Posteriormente, el mismo grupo depositó aluminio con este tipo de tobera \cite{2017micronozzle}. 
+ 
+ En la Tabla \ref{tab:tamanos_cs} se resume el rango de tamaños citados.
+ 
+\begin{table}[htbp]
+	\centering
+	\caption{Tamaños de partícula reportados en CS convencional y con microtobera.}
+	\label{tab:tamanos_cs}
+	\begin{tabular}{llll}
+		\toprule
+		Configuración & Tamaño reportado & Material & Referencia \\
+		\midrule
+		Convencional & 1--50~\si{\micro\metre} & Metales (general) & \cite{Papyrin2007} \\
+		Convencional & 5--50~\si{\micro\metre} & Metales (general) & \cite{Li2019} \\
+		Convencional & 5--100~\si{\micro\metre} & Metales (general) & \cite{Fardan2021} \\
+		Convencional & 10--100~\si{\micro\metre} & Metales y aleaciones & \cite{Sova2013micronozzle} \\
+		Microtobera (\o{} salida 1~mm) & $\leq$25~\si{\micro\metre} & Al, Cu & \cite{Sova2013micronozzle} \\
+		\bottomrule
+	\end{tabular}
+\end{table}
 
 
 \subsection{Impacto en el sustrato y adhesión}
@@ -866,6 +950,10 @@ constante [\si{J.kg^{-1}.K^{-1}}]. Los factores $F_1$ y
 $F_2$ son coeficientes adimensionales determinados 
 experimentalmente, los cuales valen, por ejemplo, 0.4 y 0.3 respectivamente para el caso del titanio, de acuerdo a Wong et al.\cite{Wong2013}.
 
+Es importante notar que el rango de velocidad crítica no es único para un mismo material, sino que depende del tamaño de partícula: las partículas de mayor diámetro presentan una $v_{cr}$ menor \cite{Schmidt2006}. Esta tendencia suele atribuirse a que, en partículas grandes, la menor relación superficie/volumen reduce las pérdidas de calor por conducción desde la zona de deformación hacia el interior de la partícula, lo que favorece la localización adiabática del corte, y a efectos de endurecimiento por velocidad de deformación. Sin embargo, esta ventaja se ve contrarrestada por la dinámica de aceleración descrita en la subsección 2.1.3: como $\tau_p \propto d_p^2$, las partículas grandes responden más lento al gas, alcanzan menor velocidad a la salida de la tobera y requieren condiciones de operación más exigentes (mayor presión y temperatura del gas, o un gas de menor masa molar como el helio) para superar su propio umbral. Por el contrario, las partículas finas se aceleran con facilidad, pero requieren una $v_{cr}$ mayor y, además, son las más susceptibles a la deflexión en el \textit{bow shock}. 
+
+En consecuencia, la ventana de deposición de la Figura~\ref{fig:ventana_deposicion} no es una propiedad solo del material, sino también del diámetro de partícula, y para un polvo con distribución granulométrica amplia cada fracción de tamaño tiene su propio par $(v_p, v_{cr})$. La condición de deposición debe entonces entenderse como $v_p(d_p) > v_{cr}(d_p)$ para cada tamaño, lo que justifica seleccionar rangos granulométricos acotados, como los discutidos en 2.1.3, en lugar de polvos de distribución amplia.
+
 \subsection{Eficiencia de deposición}
 
 La eficiencia de deposición (DE, por las siglas en inglés) es un parámetro de caracterización del proceso
@@ -1223,11 +1311,11 @@ donde $c_p$ es el costo unitario del polvo [USD/kg], $\rho$ es la densidad
 del material depositado [kg/m$^3$] y $V_{dep}$ es el volumen de depósito neto 
 [m$^3$]. Una baja eficiencia de deposición no solo incrementa el costo de 
 material sino también el tiempo de proceso, amplificando simultáneamente el 
-costo de gas. En la Tabla \ref{tab:precios_polvos} se observan rangos de precios para algunos de los materiales más frecuentes en CS.
+costo de gas. En la Tabla \ref{tab:precios_polvos} se observan rangos de precios para algunos de los materiales más frecuentes en CS. Nótese que tales tamaños coinciden con los rangos observados en la Tabla \ref{tab:tamanos_cs}.
 
 \begin{table}[h]
 	\centering
-	\caption{Precios referenciales de polvos metálicos para cold spray (2024).}
+	\caption{Precios referenciales de polvos metálicos para CS (2024).}
 	\label{tab:precios_polvos}
 	\begin{tabular}{llcp{5cm}}
 		\hline
@@ -1255,7 +1343,7 @@ costo de gas. En la Tabla \ref{tab:precios_polvos} se observan rangos de precios
 	\end{tabular}
 \end{table}
 
-Finalmente, las \textbf{operaciones de postproceso} pueden incrementar 
+Finalmente, las operaciones de postproceso pueden incrementar 
 significativamente el costo total, ya sean tratamientos térmicos o rectificados. Ambas operaciones añaden tiempo, 
 equipamiento especializado y costo de mano de obra, por lo que la viabilidad 
 económica del proceso depende en gran medida de la capacidad de obtener 

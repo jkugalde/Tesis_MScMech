@@ -56,7 +56,7 @@ class ConfigP(Config):
     Cd_o: float = 0.8                  # coef. de descarga del orificio
     modo_portador: str = "caudal"      # "caudal" (mc dado) | "presion" (p0c dada)
     mc_Lmin: float = 10              # L/min normales (0 °C, 1 atm) [modo caudal]
-    p0c_man: float = 2e5               # Pa manométrica [modo presión]
+    p0c_man: float = 2.5e5               # Pa manométrica [modo presión]
     p0c_max_man: float = 10e5          # Pa manométrica, máximo del alimentador
 
     # --- Polvo (Al esférico +45 -70 µm) ---
@@ -64,14 +64,14 @@ class ConfigP(Config):
     rho_p: float = 2700.0              # kg/m3
     c_s: float = 900.0                 # J/(kg K)
     k_p: float = 237.0                 # W/(m K) (solo para el número de Biot)
-    mdot_p_gmin: float = 1.5         # g/min (para phi y chequeos)
+    mdot_p_gmin: float = 1.0         # g/min (para phi y chequeos)
     Vp0: float | None = None           # m/s; None -> V_c cos(theta)
     Tp0_C: float | None = None         # °C;  None -> Tc
     Pr: float = 0.71
     arrastre: str = "henderson"        # "henderson" | "schiller"
 
     # --- Inyección ---
-    x_inj: float = 20e-3               # m desde la garganta (caso puntual)
+    x_inj: float = 8e-3               # m desde la garganta (caso puntual)
     x_inj_barrido: tuple = (1e-3, 60e-3)
     n_barrido: int = 25
 
@@ -397,7 +397,7 @@ def resumen_caso(r):
     print("-" * 70)
 
 
-def graficar_caso(r, archivo="perfiles_gas_particula.png"):
+def graficar_caso(r, archivo="perfiles_gas_particula.pdf"):
     c = r["cfg"]
     if r["bloqueada"]:
         return
@@ -409,7 +409,9 @@ def graficar_caso(r, archivo="perfiles_gas_particula.png"):
     paneles = [("Presión estática [bar abs]", p / 1e5), ("Temperatura [°C]", T - 273.15),
                ("Velocidad [m/s]", V), ("Presión dinámica del gas [bar]", pdin / 1e5),
                ("Densidad del gas [kg/m³]", rho), ("Número de Mach del gas", M)]
-    fig, axs = plt.subplots(2, 3, figsize=(15, 8), sharex=True)
+
+    # Disposición 3 filas x 2 columnas
+    fig, axs = plt.subplots(3, 2, figsize=(10, 12), sharex=True)
     for ax, (tit, y) in zip(axs.ravel(), paneles):
         ax.plot(X, y, lw=2, color="k", label="gas")
         ax.axvline(0, color="gray", ls=":", lw=1)
@@ -417,21 +419,29 @@ def graficar_caso(r, archivo="perfiles_gas_particula.png"):
         ax.axvline(r["xi"] * 1e3, color="r", ls=":", lw=1.2)
         ax.set_title(tit, fontsize=10)
         ax.grid(alpha=0.3)
+
     axs[0, 0].axhline(c.p_atm / 1e5, color="r", ls="--", lw=1, label="$p_a$")
     axs[0, 0].legend()
+
+    # Temperatura -> axs[0, 1] ; Velocidad -> axs[1, 0]
+    ax_T, ax_V = axs[0, 1], axs[1, 0]
     for d, pt in r["particulas"].items():
-        axs[0, 2].plot(pt["x"] * 1e3, pt["Vp"], lw=1.8, label=f"partícula {d*1e6:.1f} µm")
-        axs[0, 1].plot(pt["x"] * 1e3, pt["Tp"] - 273.15, lw=1.8, label=f"partícula {d*1e6:.1f} µm")
-    axs[0, 2].legend(fontsize=8)
-    axs[0, 1].legend(fontsize=8)
-    for ax in axs[1]:
+        ax_V.plot(pt["x"] * 1e3, pt["Vp"], lw=1.8, label=f"partícula {d*1e6:.1f} µm")
+        ax_T.plot(pt["x"] * 1e3, pt["Tp"] - 273.15, lw=1.8, label=f"partícula {d*1e6:.1f} µm")
+    ax_V.legend(fontsize=8)
+    ax_T.legend(fontsize=8)
+
+    # Etiqueta x solo en la última fila
+    for ax in axs[2]:
         ax.set_xlabel("x desde la garganta [mm]")
+
     fig.suptitle(f"N2 $p_0$={c.p0/1e5:.1f} bar abs, $T_0$={c.T0_C:.0f} °C | inyección en "
-                 f"{r['xi']*1e3:.1f} mm (línea roja), θ={c.theta_deg:.0f}°, $D_o$={c.D_o*1e3:.1f} mm, "
-                 f"$\\dot m_c$={r['car']['mc']*1e3:.2f} g/s | línea punteada gris: salida del divergente",
+                 f"{r['xi']*1e3:.1f} mm (línea roja), θ={c.theta_deg:.0f}°\n"
+                 f"$D_o$={c.D_o*1e3:.1f} mm, $\\dot m_c$={r['car']['mc']*1e3:.2f} g/s | "
+                 f"línea punteada gris: salida del divergente",
                  fontsize=10)
-    fig.tight_layout()
-    fig.savefig(archivo, dpi=150)
+    fig.tight_layout(rect=[0, 0, 1, 0.96])
+    fig.savefig(archivo)
     plt.close(fig)
 
 
@@ -467,7 +477,7 @@ def _sombrear(ax, xs, mask, color, label=None):
             i += 1
 
 
-def barrido_inyeccion(c, base, archivo="barrido_inyeccion.png", csv="barrido_inyeccion.csv"):
+def barrido_inyeccion(c, base, archivo="barrido_inyeccion.pdf", csv="barrido_inyeccion.csv"):
     """Barre x_i y entrega V_p, T_p de salida y requisitos del portador."""
     xis = np.linspace(c.x_inj_barrido[0], c.x_inj_barrido[1], c.n_barrido)
     n, nd = len(xis), len(c.d_p)
@@ -521,7 +531,7 @@ def barrido_inyeccion(c, base, archivo="barrido_inyeccion.png", csv="barrido_iny
                  f"{'$\\dot m_c$ = %.1f L/min N' % c.mc_Lmin if c.modo_portador == 'caudal' else '$p_{0c}$ = %.1f bar man' % (c.p0c_man/1e5)}",
                  fontsize=10)
     fig.tight_layout()
-    fig.savefig(archivo, dpi=150)
+    fig.savefig(archivo)
     plt.close(fig)
 
     head = "x_inj_mm,p_g_bar,p0c_min_bar,p0c_nec_bar,M_gas,M_mezcla,bloqueada,alimentador_ok"
@@ -542,4 +552,4 @@ if __name__ == "__main__":
     graficar_caso(caso)
     exportar_csv_caso(caso)
     barrido_inyeccion(cfg, base)
-    print("\nArchivos: perfiles_gas_particula.png/.csv, barrido_inyeccion.png/.csv")
+    print("\nArchivos: perfiles_gas_particula.pdf/.csv, barrido_inyeccion.pdf/.csv")

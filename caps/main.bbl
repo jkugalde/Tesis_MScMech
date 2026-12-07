@@ -41,7 +41,7 @@ A.~Moridi, S.~M. Hassani-Gangaraj, M.~Guagliano, and M.~Dao, ``Cold spray
   Engineering}, vol.~30, no.~6, pp.~369--395, 2014.
 
 \bibitem{Kotoban2017}
-D.~Kotoban, S.~Grigoriev, A.~Okunkova, and A.~Sova, ``Influence of a shape of
+D.~Kotoban, S.~Grigoriev, A.~Okunkova, and A.~, ``Influence of a shape of
   single track on deposition efficiency of metal powder in cold spray,'' {\em
   Surface and coating technologies}, vol.~309, pp.~951--958, 2017.
 
@@ -88,16 +88,52 @@ B.~M. Cerda~Lobos, ``Dimensionamiento de microtoberas de cold spray para
   fluidodinámico,'' tesis de magíster, Universidad de Chile, Santiago, Chile,
   2024.
 
+\bibitem{schiller1935}
+L.~Schiller and A.~Naumann, ``{\"U}ber die grundlegenden berechnungen bei der
+  schwerkraftaufbereitung,'' {\em Zeitschrift des Vereines Deutscher
+  Ingenieure}, vol.~77, pp.~318--320, 1935.
+
+\bibitem{henderson1976}
+C.~B. Henderson, ``Drag coefficients of spheres in continuum and rarefied
+  flows,'' {\em AIAA Journal}, vol.~14, no.~6, pp.~707--708, 1976.
+
 \bibitem{Pattison2008}
 J.~Pattison, S.~Celotto, A.~Khan, and W.~O'Neill, ``Standoff distance and bow
   shock phenomena in the {Cold Spray} process,'' {\em Surface and Coatings
   Technology}, vol.~202, no.~8, pp.~1443--1454, 2007.
+
+\bibitem{Bird1994}
+G.~A. Bird, {\em Molecular Gas Dynamics and the Direct Simulation of Gas
+  Flows}.
+\newblock Oxford University Press, 1994.
+
+\bibitem{Schmidt2009}
+T.~Schmidt, H.~Assadi, F.~Gärtner, H.~Richter, T.~Stoltenhoff, H.~Kreye, and
+  T.~Klassen, ``From particle acceleration to impact and bonding in cold
+  spraying,'' {\em Journal of Thermal Spray Technology}, vol.~18, no.~5,
+  pp.~794--808, 2009.
 
 \bibitem{Wong2013}
 W.~Wong, P.~Vo, E.~Irissou, A.~N. Ryabinin, J.~G. Legoux, and S.~Yue, ``Effect
   of particle morphology and size distribution on cold-sprayed pure titanium
   coatings,'' {\em Journal of Thermal Spray Technology}, vol.~22, no.~6--7,
   pp.~1140--1153, 2013.
+
+\bibitem{Li2019}
+W.~li, H.~Assadi, F.~Gärtner, and S.~Yin, ``A review of advanced composite and
+  nanostructured coatings by solid-state cold spraying process,'' {\em Critical
+  Reviews in Solid State and Materials Sciences}, vol.~44, pp.~109--156, 01
+  2018.
+
+\bibitem{Fardan2021}
+A.~Fardan, C.~C. Berndt, and R.~Ahmed, ``Numerical modelling of particle impact
+  and residual stresses in cold sprayed coatings: A review,'' {\em Surface and
+  Coatings Technology}, vol.~409, p.~126835, 2021.
+
+\bibitem{2017micronozzle}
+A.~Sova, M.~Doubenskaia, S.~Grigoriev, A.~Okunkova, and I.~Smurov, ``Deposition
+  of aluminum powder by cold spray micronozzle,'' {\em The International
+  Journal of Advanced Manufacturing Technology}, vol.~95, pp.~3745--3752, 2017.
 
 \bibitem{Marsh1980}
 S.~P. Marsh, {\em {LASL} Shock Hugoniot Data}.
@@ -147,12 +183,6 @@ S.~Yin, X.~Suo, J.~Su, Z.~Guo, H.~Liao, and X.~Wang, ``Effects of substrate
   hardness and spray angle on the deposition behavior of cold-sprayed {Ti}
   particles,'' {\em Journal of Thermal Spray Technology}, vol.~23, no.~1--2,
   pp.~76--83, 2013.
-
-\bibitem{Schmidt2009}
-T.~Schmidt, H.~Assadi, F.~Gärtner, H.~Richter, T.~Stoltenhoff, H.~Kreye, and
-  T.~Klassen, ``From particle acceleration to impact and bonding in cold
-  spraying,'' {\em Journal of Thermal Spray Technology}, vol.~18, no.~5,
-  pp.~794--808, 2009.
 
 \bibitem{Bae2009}
 G.~Bae, S.~Kumar, S.~Yoon, K.~Kang, H.~Na, H.-J. Kim, and C.~Lee, ``Bonding
@@ -275,11 +305,6 @@ W.-Y. Li, H.~Liao, G.~Douchy, and C.~Coddet, ``Optimal design of a cold spray
   with {316L} stainless steel powder,'' {\em Materials \& Design}, vol.~28,
   no.~7, pp.~2129--2137, 2007.
 
-\bibitem{2017micronozzle}
-A.~Sova, M.~Doubenskaia, S.~Grigoriev, A.~Okunkova, and I.~Smurov, ``Deposition
-  of aluminum powder by cold spray micronozzle,'' {\em The International
-  Journal of Advanced Manufacturing Technology}, vol.~95, pp.~3745--3752, 2017.
-
 \bibitem{Sova2013AMpotential}
 A.~Sova, S.~Grigoriev, A.~Okunkova, and I.~Smurov, ``Potential of cold gas
   dynamic spray as additive manufacturing technology,'' {\em The International
@@ -339,10 +364,6 @@ R.~Falco, M.~Jalayer, and S.~Bagherifard, ``Enhanced geometrical control in
 F.~P. Ricou and D.~B. Spalding, ``Measurements of entrainment by axisymmetrical
   turbulent jets,'' {\em Journal of Fluid Mechanics}, vol.~11, no.~1,
   pp.~21--32, 1961.
-
-\bibitem{White2016}
-F.~M. White, {\em Fluid Mechanics}.
-\newblock McGraw-Hill Education, 8~ed., 2016.
 
 \bibitem{Bruera2023adhesion}
 A.~Bruera, M.~Vedani, S.~Valet, F.~Gärtner, and T.~Klassen, ``Adhesion of cold
