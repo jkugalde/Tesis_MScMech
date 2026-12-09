@@ -71,7 +71,7 @@ class ConfigP(Config):
     arrastre: str = "henderson"        # "henderson" | "schiller"
 
     # --- Inyección ---
-    x_inj: float = 8e-3               # m desde la garganta (caso puntual)
+    x_inj: float = 12e-3               # m desde la garganta (caso puntual)
     x_inj_barrido: tuple = (1e-3, 60e-3)
     n_barrido: int = 25
 

@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.4.1)  7 DEC 2026 00:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.28 (MiKTeX 25.12) (preloaded format=pdflatex 2026.4.1)  9 DEC 2026 01:18
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -822,7 +822,7 @@ Cap\'{\i }tulo 1.
 
 ] [2] [3]) (cap2.tex [4]
 Cap\'{\i }tulo 2.
-<imgs/syspray.pdf, id=568, 528.23502pt x 362.68494pt>
+<imgs/syspray.pdf, id=572, 528.23502pt x 362.68494pt>
 File: imgs/syspray.pdf Graphic file (type pdf)
 <use imgs/syspray.pdf>
 Package pdftex.def Info: imgs/syspray.pdf  used on input line 13.
@@ -830,13 +830,13 @@ Package pdftex.def Info: imgs/syspray.pdf  used on input line 13.
 [5
 
  <./imgs/syspray.pdf>] [6]
-<imgs/tobera.pdf, id=588, 417.68225pt x 268.0467pt>
+<imgs/tobera.pdf, id=592, 417.68225pt x 268.0467pt>
 File: imgs/tobera.pdf Graphic file (type pdf)
 <use imgs/tobera.pdf>
 Package pdftex.def Info: imgs/tobera.pdf  used on input line 54.
 (pdftex.def)             Requested size: 283.22162pt x 181.76625pt.
  [7 <./imgs/tobera.pdf>] [8] [9] [10] [11]
-<imgs/prandtl.pdf, id=651, 392.46625pt x 294.09875pt>
+<imgs/prandtl.pdf, id=655, 392.46625pt x 294.09875pt>
 File: imgs/prandtl.pdf Graphic file (type pdf)
 <use imgs/prandtl.pdf>
 Package pdftex.def Info: imgs/prandtl.pdf  used on input line 243.
@@ -846,48 +846,48 @@ Package pdftex.def Info: imgs/prandtl.pdf  used on input line 243.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [12] [13 <./imgs/prandtl.pdf>]
-<imgs/diamonblank.png, id=675, 1129.21875pt x 316.93407pt>
+<imgs/diamonblank.png, id=679, 1129.21875pt x 316.93407pt>
 File: imgs/diamonblank.png Graphic file (type png)
 <use imgs/diamonblank.png>
 Package pdftex.def Info: imgs/diamonblank.png  used on input line 267.
 (pdftex.def)             Requested size: 472.03123pt x 132.48271pt.
  [14 <./imgs/diamonblank.png>] [15] [16] [17]
 [18] [19]
-<imgs/bowshick.pdf, id=737, 654.46982pt x 244.24957pt>
+<imgs/bowshick.pdf, id=741, 654.46982pt x 244.24957pt>
 File: imgs/bowshick.pdf Graphic file (type pdf)
 <use imgs/bowshick.pdf>
 Package pdftex.def Info: imgs/bowshick.pdf  used on input line 480.
 (pdftex.def)             Requested size: 424.82523pt x 158.55162pt.
  [20 <./imgs/bowshick.pdf>] [21] [22] [23] [24]
-<imgs/pop.jpg, id=815, 341.40347pt x 137.60208pt>
+<imgs/pop.jpg, id=819, 341.40347pt x 137.60208pt>
 File: imgs/pop.jpg Graphic file (type jpg)
 <use imgs/pop.jpg>
 Package pdftex.def Info: imgs/pop.jpg  used on input line 675.
 (pdftex.def)             Requested size: 401.22942pt x 161.72653pt.
-<imgs/pip.jpg, id=818, 341.40347pt x 191.5155pt>
+<imgs/pip.jpg, id=822, 341.40347pt x 191.5155pt>
 File: imgs/pip.jpg Graphic file (type jpg)
 <use imgs/pip.jpg>
 Package pdftex.def Info: imgs/pip.jpg  used on input line 682.
 (pdftex.def)             Requested size: 401.22942pt x 225.09209pt.
  [25 <./imgs/pop.jpg> <./imgs/pip.jpg>]
-<imgs/jett.jpg, id=828, 341.40347pt x 149.16528pt>
+<imgs/jett.jpg, id=832, 341.40347pt x 149.16528pt>
 File: imgs/jett.jpg Graphic file (type jpg)
 <use imgs/jett.jpg>
 Package pdftex.def Info: imgs/jett.jpg  used on input line 703.
 (pdftex.def)             Requested size: 377.62642pt x 165.0041pt.
  [26 <./imgs/jett.jpg>]
-<imgs/partipangli.jpg, id=840, 399.894pt x 298.716pt>
+<imgs/partipangli.jpg, id=844, 399.894pt x 298.716pt>
 File: imgs/partipangli.jpg Graphic file (type jpg)
 <use imgs/partipangli.jpg>
 Package pdftex.def Info: imgs/partipangli.jpg  used on input line 739.
 (pdftex.def)             Requested size: 377.62642pt x 282.0921pt.
  [27 <./imgs/partipangli.jpg>] [28]
-<imgs/partpart.jpg, id=869, 399.894pt x 163.0893pt>
+<imgs/partpart.jpg, id=873, 399.894pt x 163.0893pt>
 File: imgs/partpart.jpg Graphic file (type jpg)
 <use imgs/partpart.jpg>
 Package pdftex.def Info: imgs/partpart.jpg  used on input line 819.
 (pdftex.def)             Requested size: 330.42041pt x 134.76184pt.
-<imgs/porosi.jpg, id=876, 421.62318pt x 104.7915pt>
+<imgs/porosi.jpg, id=880, 421.62318pt x 104.7915pt>
 File: imgs/porosi.jpg Graphic file (type jpg)
 <use imgs/porosi.jpg>
 Package pdftex.def Info: imgs/porosi.jpg  used on input line 835.
@@ -896,7 +896,7 @@ Package pdftex.def Info: imgs/porosi.jpg  used on input line 835.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<imgs/porosiang.jpg, id=879, 421.62318pt x 105.65874pt>
+<imgs/porosiang.jpg, id=883, 421.62318pt x 105.65874pt>
 File: imgs/porosiang.jpg Graphic file (type jpg)
 <use imgs/porosiang.jpg>
 Package pdftex.def Info: imgs/porosiang.jpg  used on input line 842.
@@ -904,7 +904,7 @@ Package pdftex.def Info: imgs/porosiang.jpg  used on input line 842.
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<imgs/morfo.jpg, id=882, 335.91096pt x 255.8358pt>
+<imgs/morfo.jpg, id=886, 335.91096pt x 255.8358pt>
 File: imgs/morfo.jpg Graphic file (type jpg)
 <use imgs/morfo.jpg>
 Package pdftex.def Info: imgs/morfo.jpg  used on input line 849.
@@ -917,42 +917,42 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 LaTeX Warning: Text page 30 contains only floats.
 
 [30 <./imgs/porosi.jpg> <./imgs/porosiang.jpg> <./imgs/morfo.jpg>]
-<imgs/deposiwindow.jpeg, id=899, 1632.0975pt x 1039.885pt>
+<imgs/deposiwindow.jpeg, id=903, 1632.0975pt x 1039.885pt>
 File: imgs/deposiwindow.jpeg Graphic file (type jpg)
 <use imgs/deposiwindow.jpeg>
 Package pdftex.def Info: imgs/deposiwindow.jpeg  used on input line 885.
 (pdftex.def)             Requested size: 377.62642pt x 240.59657pt.
  [31 <./imgs/deposiwindow.jpeg>]
-<imgs/tempvel.png, id=909, 1954.30125pt x 1183.42125pt>
+<imgs/tempvel.png, id=913, 1954.30125pt x 1183.42125pt>
 File: imgs/tempvel.png Graphic file (type png)
 <use imgs/tempvel.png>
 Package pdftex.def Info: imgs/tempvel.png  used on input line 900.
 (pdftex.def)             Requested size: 330.42041pt x 200.07744pt.
  [32 <./imgs/tempvel.png>] [33]
-<imgs/wongde.png, id=940, 1352.80406pt x 1108.8928pt>
+<imgs/wongde.png, id=944, 1352.80406pt x 1108.8928pt>
 File: imgs/wongde.png Graphic file (type png)
 <use imgs/wongde.png>
 Package pdftex.def Info: imgs/wongde.png  used on input line 993.
 (pdftex.def)             Requested size: 283.22162pt x 232.14679pt.
  [34 <./imgs/wongde.png>]
-<imgs/kotoban.jpg, id=955, 493.74864pt x 117.94464pt>
+<imgs/kotoban.jpg, id=959, 493.74864pt x 117.94464pt>
 File: imgs/kotoban.jpg Graphic file (type jpg)
 <use imgs/kotoban.jpg>
 Package pdftex.def Info: imgs/kotoban.jpg  used on input line 1042.
 (pdftex.def)             Requested size: 472.03123pt x 112.76303pt.
-<imgs/scaspis.jpg, id=958, 362.50632pt x 132.54318pt>
+<imgs/scaspis.jpg, id=962, 362.50632pt x 132.54318pt>
 File: imgs/scaspis.jpg Graphic file (type jpg)
 <use imgs/scaspis.jpg>
 Package pdftex.def Info: imgs/scaspis.jpg  used on input line 1049.
 (pdftex.def)             Requested size: 472.03123pt x 172.59126pt.
 
 [35 <./imgs/kotoban.jpg> <./imgs/scaspis.jpg>]
-<imgs/masspeed.png, id=968, 944.7797pt x 639.89063pt>
+<imgs/masspeed.png, id=972, 944.7797pt x 639.89063pt>
 File: imgs/masspeed.png Graphic file (type png)
 <use imgs/masspeed.png>
 Package pdftex.def Info: imgs/masspeed.png  used on input line 1063.
 (pdftex.def)             Requested size: 424.82523pt x 287.7333pt.
-<imgs/ncaps.jpg, id=973, 309.02652pt x 79.78609pt>
+<imgs/ncaps.jpg, id=977, 309.02652pt x 79.78609pt>
 File: imgs/ncaps.jpg Graphic file (type jpg)
 <use imgs/ncaps.jpg>
 Package pdftex.def Info: imgs/ncaps.jpg  used on input line 1082.
@@ -962,7 +962,7 @@ Package pdftex.def Info: imgs/ncaps.jpg  used on input line 1082.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [36 <./imgs/masspeed.png>]
-<imgs/hatching.png, id=983, 855.94781pt x 799.48688pt>
+<imgs/hatching.png, id=987, 855.94781pt x 799.48688pt>
 File: imgs/hatching.png Graphic file (type png)
 <use imgs/hatching.png>
 Package pdftex.def Info: imgs/hatching.png  used on input line 1106.
@@ -976,13 +976,13 @@ LaTeX Warning: `!h' float specifier changed to `!ht'.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [38 <./imgs/hatching.png>] [39]
-<imgs/aniled.jpg, id=1012, 361.35pt x 123.43716pt>
+<imgs/aniled.jpg, id=1016, 361.35pt x 123.43716pt>
 File: imgs/aniled.jpg Graphic file (type jpg)
 <use imgs/aniled.jpg>
 Package pdftex.def Info: imgs/aniled.jpg  used on input line 1195.
 (pdftex.def)             Requested size: 424.82523pt x 145.12154pt.
  [40 <./imgs/aniled.jpg>]
-<imgs/hipi.png, id=1024, 747.54282pt x 549.55313pt>
+<imgs/hipi.png, id=1028, 747.54282pt x 549.55313pt>
 File: imgs/hipi.png Graphic file (type png)
 <use imgs/hipi.png>
 Package pdftex.def Info: imgs/hipi.png  used on input line 1215.
@@ -996,59 +996,59 @@ Overfull \hbox (1.5844pt too wide) in paragraph at lines 1320--1344
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [42] [43]
-<imgs/repari.jpg, id=1065, 361.35pt x 218.68903pt>
+<imgs/repari.jpg, id=1069, 361.35pt x 218.68903pt>
 File: imgs/repari.jpg Graphic file (type jpg)
 <use imgs/repari.jpg>
 Package pdftex.def Info: imgs/repari.jpg  used on input line 1384.
 (pdftex.def)             Requested size: 401.22942pt x 242.82443pt.
-<imgs/modifi.jpg, id=1070, 361.35pt x 84.12228pt>
+<imgs/modifi.jpg, id=1074, 361.35pt x 84.12228pt>
 File: imgs/modifi.jpg Graphic file (type jpg)
 <use imgs/modifi.jpg>
 Package pdftex.def Info: imgs/modifi.jpg  used on input line 1393.
 (pdftex.def)             Requested size: 424.82523pt x 98.90016pt.
  [44 <./imgs/repari.jpg> <./imgs/modifi.jpg>] [45]
-<imgs/optam.png, id=1091, 1779.64874pt x 450.68375pt>
+<imgs/optam.png, id=1095, 1779.64874pt x 450.68375pt>
 File: imgs/optam.png Graphic file (type png)
 <use imgs/optam.png>
 Package pdftex.def Info: imgs/optam.png  used on input line 1480.
 (pdftex.def)             Requested size: 472.03123pt x 119.53377pt.
  [46 <./imgs/optam.png>]
-<imgs/nonpla.png, id=1107, 1397.22pt x 514.92375pt>
+<imgs/nonpla.png, id=1111, 1397.22pt x 514.92375pt>
 File: imgs/nonpla.png Graphic file (type png)
 <use imgs/nonpla.png>
 Package pdftex.def Info: imgs/nonpla.png  used on input line 1527.
 (pdftex.def)             Requested size: 424.82523pt x 156.56044pt.
  [47 <./imgs/nonpla.png>]
-<imgs/sinter.png, id=1120, 931.22906pt x 494.59781pt>
+<imgs/sinter.png, id=1124, 931.22906pt x 494.59781pt>
 File: imgs/sinter.png Graphic file (type png)
 <use imgs/sinter.png>
 Package pdftex.def Info: imgs/sinter.png  used on input line 1559.
 (pdftex.def)             Requested size: 377.62642pt x 200.5676pt.
-<imgs/poro.jpg, id=1123, 433.62pt x 129.19061pt>
+<imgs/poro.jpg, id=1127, 433.62pt x 129.19061pt>
 File: imgs/poro.jpg Graphic file (type jpg)
 <use imgs/poro.jpg>
 Package pdftex.def Info: imgs/poro.jpg  used on input line 1587.
 (pdftex.def)             Requested size: 472.03123pt x 140.6415pt.
  [48 <./imgs/sinter.png>] [49 <./imgs/poro.jpg>]
-<imgs/residual.png, id=1143, 2116.15594pt x 1589.1872pt>
+<imgs/residual.png, id=1147, 2116.15594pt x 1589.1872pt>
 File: imgs/residual.png Graphic file (type png)
 <use imgs/residual.png>
 Package pdftex.def Info: imgs/residual.png  used on input line 1658.
 (pdftex.def)             Requested size: 377.62642pt x 283.59221pt.
 
 [50 <./imgs/residual.png>] [51]
-<imgs/lynch.png, id=1170, 803.25093pt x 505.13719pt>
+<imgs/lynch.png, id=1174, 803.25093pt x 505.13719pt>
 File: imgs/lynch.png Graphic file (type png)
 <use imgs/lynch.png>
 Package pdftex.def Info: imgs/lynch.png  used on input line 1761.
 (pdftex.def)             Requested size: 377.62642pt x 237.48387pt.
  [52 <./imgs/lynch.png>]
-<imgs/microtobi.png, id=1185, 1001.24063pt x 353.82187pt>
+<imgs/microtobi.png, id=1189, 1001.24063pt x 353.82187pt>
 File: imgs/microtobi.png Graphic file (type png)
 <use imgs/microtobi.png>
 Package pdftex.def Info: imgs/microtobi.png  used on input line 1778.
 (pdftex.def)             Requested size: 472.03123pt x 166.80919pt.
-<imgs/spotsis.png, id=1193, 1432.60219pt x 539.01375pt>
+<imgs/spotsis.png, id=1197, 1432.60219pt x 539.01375pt>
 File: imgs/spotsis.png Graphic file (type png)
 <use imgs/spotsis.png>
 Package pdftex.def Info: imgs/spotsis.png  used on input line 1788.
@@ -1058,19 +1058,19 @@ Package pdftex.def Info: imgs/spotsis.png  used on input line 1788.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [53 <./imgs/microtobi.png>] [54 <./imgs/spotsis.png>]
-<imgs/stratti.jpg, id=1223, 313.21819pt x 245.28438pt>
+<imgs/stratti.jpg, id=1227, 313.21819pt x 245.28438pt>
 File: imgs/stratti.jpg Graphic file (type jpg)
 <use imgs/stratti.jpg>
 Package pdftex.def Info: imgs/stratti.jpg  used on input line 1892.
 (pdftex.def)             Requested size: 283.22162pt x 221.81308pt.
  [55]
-<imgs/stratti2.jpg, id=1234, 481.75182pt x 188.48016pt>
+<imgs/stratti2.jpg, id=1238, 481.75182pt x 188.48016pt>
 File: imgs/stratti2.jpg Graphic file (type jpg)
 <use imgs/stratti2.jpg>
 Package pdftex.def Info: imgs/stratti2.jpg  used on input line 1899.
 (pdftex.def)             Requested size: 472.03123pt x 184.67477pt.
  [56 <./imgs/stratti.jpg> <./imgs/stratti2.jpg>]
-<imgs/Vargas.jpg, id=1246, 2147.77406pt x 2160.57187pt>
+<imgs/Vargas.jpg, id=1250, 2147.77406pt x 2160.57187pt>
 File: imgs/Vargas.jpg Graphic file (type jpg)
 <use imgs/Vargas.jpg>
 Package pdftex.def Info: imgs/Vargas.jpg  used on input line 1953.
@@ -1084,29 +1084,29 @@ Cap\'{\i }tulo 3.
 [59
 
 ]
-<imgs/etapas.pdf, id=1273, 777.90625pt x 430.60875pt>
+<imgs/etapas.pdf, id=1277, 777.90625pt x 430.60875pt>
 File: imgs/etapas.pdf Graphic file (type pdf)
 <use imgs/etapas.pdf>
 Package pdftex.def Info: imgs/etapas.pdf  used on input line 19.
 (pdftex.def)             Requested size: 472.03123pt x 261.2977pt.
  [60 <./imgs/etapas.pdf>]
-<imgs/pocketnc.jpg, id=1284, 1080.035pt x 705.63625pt>
+<imgs/pocketnc.jpg, id=1288, 1080.035pt x 705.63625pt>
 File: imgs/pocketnc.jpg Graphic file (type jpg)
 <use imgs/pocketnc.jpg>
 Package pdftex.def Info: imgs/pocketnc.jpg  used on input line 36.
 (pdftex.def)             Requested size: 283.22162pt x 185.0331pt.
-<imgs/kalefa.png, id=1285, 632.3625pt x 387.69844pt>
+<imgs/kalefa.png, id=1289, 1276.01718pt x 772.38562pt>
 File: imgs/kalefa.png Graphic file (type png)
 <use imgs/kalefa.png>
 Package pdftex.def Info: imgs/kalefa.png  used on input line 67.
-(pdftex.def)             Requested size: 424.82523pt x 260.46057pt.
+(pdftex.def)             Requested size: 424.82523pt x 257.15088pt.
  [61 <./imgs/pocketnc.jpg>] [62 <./imgs/kalefa.png>]
-<imgs/alimentador.png, id=1299, 435.87843pt x 596.2275pt>
+<imgs/alimentador.png, id=1303, 435.87843pt x 596.2275pt>
 File: imgs/alimentador.png Graphic file (type png)
 <use imgs/alimentador.png>
 Package pdftex.def Info: imgs/alimentador.png  used on input line 88.
 (pdftex.def)             Requested size: 141.61081pt x 193.69885pt.
-<imgs/toberasblanki.png, id=1302, 682.80093pt x 373.395pt>
+<imgs/toberasblanki.png, id=1306, 682.80093pt x 373.395pt>
 File: imgs/toberasblanki.png Graphic file (type png)
 <use imgs/toberasblanki.png>
 Package pdftex.def Info: imgs/toberasblanki.png  used on input line 102.
@@ -1116,190 +1116,210 @@ Package pdftex.def Info: imgs/toberasblanki.png  used on input line 102.
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [63 <./imgs/alimentador.png>] [64 <./imgs/toberasblanki.png>]
-<imgs/3dsys.png, id=1317, 575.90157pt x 406.51875pt>
+<imgs/3dsys.png, id=1321, 1237.62375pt x 589.4522pt>
 File: imgs/3dsys.png Graphic file (type png)
 <use imgs/3dsys.png>
 Package pdftex.def Info: imgs/3dsys.png  used on input line 141.
-(pdftex.def)             Requested size: 354.02342pt x 249.90518pt.
-<imgs/parte1.png, id=1318, 913.91437pt x 406.51875pt>
-File: imgs/parte1.png Graphic file (type png)
-<use imgs/parte1.png>
-Package pdftex.def Info: imgs/parte1.png  used on input line 156.
-(pdftex.def)             Requested size: 424.82523pt x 188.96722pt.
+(pdftex.def)             Requested size: 472.03123pt x 224.82164pt.
+<imgs/calefzoom.png, id=1323, 1186.4325pt x 776.9025pt>
+File: imgs/calefzoom.png Graphic file (type png)
+<use imgs/calefzoom.png>
+Package pdftex.def Info: imgs/calefzoom.png  used on input line 150.
+(pdftex.def)             Requested size: 424.82523pt x 278.17915pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-<imgs/parte2.png, id=1320, 633.86812pt x 402.75468pt>
-File: imgs/parte2.png Graphic file (type png)
-<use imgs/parte2.png>
-Package pdftex.def Info: imgs/parte2.png  used on input line 174.
-(pdftex.def)             Requested size: 377.62642pt x 239.94621pt.
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[65 <./imgs/3dsys.png>] [66 <./imgs/parte1.png> <./imgs/parte2.png>] [67]
-<imgs/sphere.png, id=1346, 544.28343pt x 499.11469pt>
+[65 <./imgs/3dsys.png>]
+<imgs/silizoom.png, id=1330, 1243.64626pt x 396.7322pt>
+File: imgs/silizoom.png Graphic file (type png)
+<use imgs/silizoom.png>
+Package pdftex.def Info: imgs/silizoom.png  used on input line 167.
+(pdftex.def)             Requested size: 472.03123pt x 150.57819pt.
+ [66 <./imgs/calefzoom.png> <./imgs/silizoom.png>]
+[67]
+<imgs/sphere.png, id=1350, 544.28343pt x 499.11469pt>
 File: imgs/sphere.png Graphic file (type png)
 <use imgs/sphere.png>
-Package pdftex.def Info: imgs/sphere.png  used on input line 233.
+Package pdftex.def Info: imgs/sphere.png  used on input line 218.
 (pdftex.def)             Requested size: 330.42041pt x 302.99725pt.
 
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [68 <./imgs/sphere.png>]
-<imgs/diagsys.pdf, id=1355, 694.20033pt x 385.91145pt>
+<imgs/diagsys.pdf, id=1359, 694.20033pt x 385.91145pt>
 File: imgs/diagsys.pdf Graphic file (type pdf)
 <use imgs/diagsys.pdf>
-Package pdftex.def Info: imgs/diagsys.pdf  used on input line 309.
+Package pdftex.def Info: imgs/diagsys.pdf  used on input line 294.
 (pdftex.def)             Requested size: 424.82523pt x 236.16525pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
 [69]
-<imgs/anguli.png, id=1362, 1776.6375pt x 892.08281pt>
-File: imgs/anguli.png Graphic file (type png)
-<use imgs/anguli.png>
-Package pdftex.def Info: imgs/anguli.png  used on input line 346.
-(pdftex.def)             Requested size: 424.82523pt x 213.30113pt.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[70 <./imgs/diagsys.pdf>] Excluding 'comment' comment.
 
 LaTeX Warning: `h' float specifier changed to `ht'.
 
-[71 <./imgs/anguli.png>] [72]
-<imgs/pg.pdf, id=1389, 722.7pt x 867.24pt>
+<imgs/anguli.png, id=1367, 1776.6375pt x 892.08281pt>
+File: imgs/anguli.png Graphic file (type png)
+<use imgs/anguli.png>
+Package pdftex.def Info: imgs/anguli.png  used on input line 334.
+(pdftex.def)             Requested size: 424.82523pt x 213.30113pt.
+[70 <./imgs/diagsys.pdf>] Excluding 'comment' comment. [71 <./imgs/anguli.png>]
+[72]
+<imgs/pg.pdf, id=1394, 722.7pt x 867.24pt>
 File: imgs/pg.pdf Graphic file (type pdf)
 <use imgs/pg.pdf>
-Package pdftex.def Info: imgs/pg.pdf  used on input line 476.
+Package pdftex.def Info: imgs/pg.pdf  used on input line 466.
 (pdftex.def)             Requested size: 472.03123pt x 566.43857pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+
+LaTeX Warning: `h' float specifier changed to `ht'.
 
 [73] [74 <./imgs/pg.pdf>]
-<imgs/barrido_rugosidad.pdf, id=1475, 794.97pt x 289.08pt>
+<imgs/barrido_rugosidad.pdf, id=1480, 794.97pt x 289.08pt>
 File: imgs/barrido_rugosidad.pdf Graphic file (type pdf)
 <use imgs/barrido_rugosidad.pdf>
-Package pdftex.def Info: imgs/barrido_rugosidad.pdf  used on input line 506.
+Package pdftex.def Info: imgs/barrido_rugosidad.pdf  used on input line 496.
 (pdftex.def)             Requested size: 472.03123pt x 171.65405pt.
-<imgs/pgp.pdf, id=1479, 722.7pt x 867.24pt>
+ [75 <./imgs/barrido_rugosidad.pdf>]
+<imgs/pgp.pdf, id=1530, 722.7pt x 867.24pt>
 File: imgs/pgp.pdf Graphic file (type pdf)
 <use imgs/pgp.pdf>
-Package pdftex.def Info: imgs/pgp.pdf  used on input line 543.
+Package pdftex.def Info: imgs/pgp.pdf  used on input line 533.
 (pdftex.def)             Requested size: 472.03123pt x 566.43857pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[75 <./imgs/barrido_rugosidad.pdf>]
-<imgs/barrido_inyeccion.pdf, id=1528, 939.51pt x 578.16pt>
+<imgs/barrido_inyeccion.pdf, id=1533, 939.51pt x 578.16pt>
 File: imgs/barrido_inyeccion.pdf Graphic file (type pdf)
 <use imgs/barrido_inyeccion.pdf>
-Package pdftex.def Info: imgs/barrido_inyeccion.pdf  used on input line 555.
+Package pdftex.def Info: imgs/barrido_inyeccion.pdf  used on input line 545.
 (pdftex.def)             Requested size: 472.03123pt x 290.48198pt.
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[76] [77 <./imgs/pgp.pdf>] [78 <./imgs/barrido_inyeccion.pdf>]
+<imgs/arenad.png, id=1704, 1220.30907pt x 501.37312pt>
+File: imgs/arenad.png Graphic file (type png)
+<use imgs/arenad.png>
+Package pdftex.def Info: imgs/arenad.png  used on input line 593.
+(pdftex.def)             Requested size: 472.03123pt x 193.9358pt.
+<imgs/deposit.png, id=1706, 1054.6903pt x 362.10281pt>
+File: imgs/deposit.png Graphic file (type png)
+<use imgs/deposit.png>
+Package pdftex.def Info: imgs/deposit.png  used on input line 602.
+(pdftex.def)             Requested size: 472.03123pt x 162.05519pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[76] [77 <./imgs/pgp.pdf>] [78 <./imgs/barrido_inyeccion.pdf>] [79]
-<imgs/preview_mapa.png, id=1704, 631.60968pt x 963.6pt>
+[79 <./imgs/arenad.png>]
+
+LaTeX Warning: Reference `tubb' on page 80 undefined on input line 612.
+
+[80 <./imgs/deposit.png>] [81]
+<imgs/preview_mapa.png, id=1740, 631.60968pt x 963.6pt>
 File: imgs/preview_mapa.png Graphic file (type png)
 <use imgs/preview_mapa.png>
-Package pdftex.def Info: imgs/preview_mapa.png  used on input line 635.
+Package pdftex.def Info: imgs/preview_mapa.png  used on input line 675.
 (pdftex.def)             Requested size: 330.42041pt x 504.10378pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[80] [81 <./imgs/preview_mapa.png>]
-<imgs/perfiltob2.png, id=1722, 843.15pt x 313.17pt>
+[82] [83 <./imgs/preview_mapa.png>] [84]
+<imgs/perfiltob2.png, id=1765, 843.15pt x 313.17pt>
 File: imgs/perfiltob2.png Graphic file (type png)
 <use imgs/perfiltob2.png>
-Package pdftex.def Info: imgs/perfiltob2.png  used on input line 698.
+Package pdftex.def Info: imgs/perfiltob2.png  used on input line 738.
 (pdftex.def)             Requested size: 472.03123pt x 175.3262pt.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[82]
-<imgs/transversal.pdf, id=1733, 702.62653pt x 372.91187pt>
+ [85 <./imgs/perfiltob2.png>]
+<imgs/transversal.pdf, id=1776, 702.62653pt x 372.91187pt>
 File: imgs/transversal.pdf Graphic file (type pdf)
 <use imgs/transversal.pdf>
-Package pdftex.def Info: imgs/transversal.pdf  used on input line 747.
+Package pdftex.def Info: imgs/transversal.pdf  used on input line 787.
 (pdftex.def)             Requested size: 424.82523pt x 225.47865pt.
-
-
-LaTeX Warning: `!h' float specifier changed to `!ht'.
-
-[83 <./imgs/perfiltob2.png>]
-<imgs/metris.png, id=1740, 779.91376pt x 432.86719pt>
+ [86 <./imgs/transversal.pdf>]
+<imgs/metris.png, id=1787, 779.91376pt x 432.86719pt>
 File: imgs/metris.png Graphic file (type png)
 <use imgs/metris.png>
-Package pdftex.def Info: imgs/metris.png  used on input line 776.
+Package pdftex.def Info: imgs/metris.png  used on input line 816.
 (pdftex.def)             Requested size: 377.62642pt x 209.59026pt.
+ [87 <./imgs/metris.png>]
+<imgs/efectosombra.png, id=1797, 808.52063pt x 417.81094pt>
+File: imgs/efectosombra.png Graphic file (type png)
+<use imgs/efectosombra.png>
+Package pdftex.def Info: imgs/efectosombra.png  used on input line 875.
+(pdftex.def)             Requested size: 424.82523pt x 219.53253pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[84 <./imgs/transversal.pdf>] [85 <./imgs/metris.png>]
-<imgs/efectosombra.png, id=1759, 808.52063pt x 417.81094pt>
-File: imgs/efectosombra.png Graphic file (type png)
-<use imgs/efectosombra.png>
-Package pdftex.def Info: imgs/efectosombra.png  used on input line 835.
-(pdftex.def)             Requested size: 424.82523pt x 219.53253pt.
- [86 <./imgs/efectosombra.png>]
-<imgs/multicapi.png, id=1767, 721.94719pt x 411.03563pt>
+[88]
+<imgs/multicapi.png, id=1805, 721.94719pt x 411.03563pt>
 File: imgs/multicapi.png Graphic file (type png)
 <use imgs/multicapi.png>
-Package pdftex.def Info: imgs/multicapi.png  used on input line 877.
+Package pdftex.def Info: imgs/multicapi.png  used on input line 917.
 (pdftex.def)             Requested size: 377.62642pt x 215.0004pt.
- [87 <./imgs/multicapi.png>]
-<imgs/3dmods.png, id=1776, 1084.80281pt x 481.8pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[89 <./imgs/efectosombra.png>]
+<imgs/3dmods.png, id=1814, 1084.80281pt x 481.8pt>
 File: imgs/3dmods.png Graphic file (type png)
 <use imgs/3dmods.png>
-Package pdftex.def Info: imgs/3dmods.png  used on input line 925.
+Package pdftex.def Info: imgs/3dmods.png  used on input line 965.
 (pdftex.def)             Requested size: 424.82523pt x 188.68051pt.
- [88 <./imgs/3dmods.png>] [89] [90]
-<imgs/flowi.png, id=1799, 988.44281pt x 599.23875pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[90 <./imgs/multicapi.png>] [91 <./imgs/3dmods.png>] [92] [93]
+<imgs/flowi.png, id=1841, 988.44281pt x 599.23875pt>
 File: imgs/flowi.png Graphic file (type png)
 <use imgs/flowi.png>
-Package pdftex.def Info: imgs/flowi.png  used on input line 1032.
+Package pdftex.def Info: imgs/flowi.png  used on input line 1072.
 (pdftex.def)             Requested size: 424.82523pt x 257.54877pt.
- [91 <./imgs/flowi.png>]
-<imgs/claud.png, id=1807, 1135.24126pt x 529.22719pt>
+<imgs/claud.png, id=1844, 1135.24126pt x 529.22719pt>
 File: imgs/claud.png Graphic file (type png)
 <use imgs/claud.png>
-Package pdftex.def Info: imgs/claud.png  used on input line 1046.
+Package pdftex.def Info: imgs/claud.png  used on input line 1086.
 (pdftex.def)             Requested size: 424.82523pt x 198.04785pt.
- [92 <./imgs/claud.png>]
-<imgs/maps.png, id=1817, 738.50906pt x 810.02625pt>
+
+
+LaTeX Warning: `!h' float specifier changed to `!ht'.
+
+[94 <./imgs/flowi.png>]
+<imgs/maps.png, id=1855, 738.50906pt x 810.02625pt>
 File: imgs/maps.png Graphic file (type png)
 <use imgs/maps.png>
-Package pdftex.def Info: imgs/maps.png  used on input line 1090.
+Package pdftex.def Info: imgs/maps.png  used on input line 1130.
 (pdftex.def)             Requested size: 472.03123pt x 517.74759pt.
 
 
 LaTeX Warning: `!h' float specifier changed to `!ht'.
 
-[93] Excluding 'comment' comment. [94 <./imgs/maps.png>]) (cap4.tex [95]
+[95 <./imgs/claud.png>] [96 <./imgs/maps.png>] Excluding 'comment' comment.)
+(cap4.tex [97]
 Cap\'{\i }tulo 4.
-) (conclu.tex [96
+) (conclu.tex [98
 
 ]
 Cap\'{\i }tulo 5.
-) (main.bbl [97
+) (main.bbl [99
 
-] [98
+] [100
 
-] [99] [100] [101] [102]) (anexoA.tex [103]
+] [101] [102] [103] [104]) (anexoA.tex [105]
 Ap\'{e}ndice A.
-) [104
+) [106
 
 ] (main.aux
 LaTeX Info: Redefining \. on input line 11.
@@ -1309,14 +1329,18 @@ LaTeX Info: Redefining \% on input line 11.
 LaTeX2e <2025-11-01>
 L3 programming layer <2025-12-24>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: 198BEBB872F8E5C52DFCC2E005CF4CEF;10579.
+(rerunfilecheck)             Checksum: 855E717D48BBD907A15F9DB6CFBC9443;10579.
  ) 
 Here is how much of TeX's memory you used:
- 26129 strings out of 467871
- 509643 string characters out of 5419829
- 947883 words of memory out of 5000000
- 54267 multiletter control sequences out of 15000+600000
+ 26167 strings out of 467871
+ 510191 string characters out of 5419829
+ 948055 words of memory out of 5000000
+ 54284 multiletter control sequences out of 15000+600000
  639954 words of font info for 86 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
  90i,13n,93p,1258b,1402s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1341,9 +1365,9 @@ fb><C:/Users/Hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts/cm/cm
 ti12.pfb><C:/Users/Hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/amsfonts
 /cm/cmtt12.pfb><C:/Users/Hp/AppData/Local/Programs/MiKTeX/fonts/type1/public/am
 sfonts/symbols/msam10.pfb>
-Output written on main.pdf (113 pages, 28928897 bytes).
+Output written on main.pdf (115 pages, 31809900 bytes).
 PDF statistics:
- 2041 PDF objects out of 2073 (max. 8388607)
- 407 named destinations out of 1000 (max. 500000)
- 775 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 2084 PDF objects out of 2487 (max. 8388607)
+ 428 named destinations out of 1000 (max. 500000)
+ 785 words of extra memory for PDF output out of 10000 (max. 10000000)
 

@@ -60,7 +60,7 @@ La conversión de esta máquina para uso en CS requiere dos adaptaciones princip
 
 \subsubsection{Calefactor de gases}
 
-El calefactor de gases es de fabricación propia. Consiste en una estructura tubular de acero inoxidable con dos cámaras concéntricas: el gas ingresa radialmente hacia la cámara 1, y fluye axialmente hasta la entrada de la cámara 2 y luego hasta la salida, donde se conecta con la tobera mediante una rosca NPT 1/4 hembra. En la cámara interior se aloja un calefactor eléctrico de inmersión de 2 kW monofásico. Esta configuración de doble cámara permite mantener la superficie exterior del calefactor refrigerada, reduciendo el riesgo térmico sobre los componentes cercanos.
+El calefactor de gases es de fabricación propia. Consiste en una estructura tubular de acero inoxidable con dos cámaras concéntricas: el gas ingresa radialmente hacia la cámara 1, y fluye axialmente hasta la entrada de la cámara 2 y luego hasta la salida, donde se conecta con la tobera mediante una rosca NPT 1/4 hembra. En la cámara interior se aloja un calefactor eléctrico de inmersión tubular de 2 kW monofásico. Esta configuración de doble cámara permite mantener la superficie exterior del calefactor refrigerada, reduciendo el riesgo térmico sobre los componentes cercanos.
 
 \begin{figure}[h!]
 	\centering
@@ -132,62 +132,47 @@ Esta componente es fundamental para definir los parámetros operativos y proyect
 
 \subsection{Adaptaciones mecánicas}
 
-En la Figura~\ref{montfinal} se muestra el modelo 3D de las modificaciones 
+En la Figura~\ref{montfinal} se muestra el modelo 3D de las modificaciones principales 
 realizadas en torno a la máquina CNC para la integración del sistema de CS. 
-A continuación se describen cada una de ellas de acuerdo a la numeración en la Figura.
+
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.75\linewidth]{imgs/3dsys.png}
-	\caption[Modelo 3D de las adaptaciones para la máquina CNC ]{Modelo 3D de las adaptaciones para la máquina CNC.}
+	\includegraphics[width=1.0\linewidth]{imgs/3dsys.png}
+	\caption[Modelo 3D de las adaptaciones para la máquina CNC ]{Modelo 3D de las adaptaciones para la máquina CNC, a) Vista isométrica, b) Vista lateral.}
 	\label{montfinal}
 \end{figure}
 
-
-\textbf{1)} Dado que la masa del calefactor es considerable en relación a la capacidad 
-de carga del cabezal de la Pocket NC (y además genera volteo), se incorporó un apoyo rodante en la parte posterior del calefactor. Este consiste en soportes de acero 
-inoxidable cortado en láser, perfiles de aluminio T-slot 3030 y un par rodamientos
-axiales, permitiendo que el calefactor deslice libremente sobre la mesa de 
-trabajo sin sobrecargar el cabezal.
-
+El husillo de la máquina es reemplazado por el calefactor de gas. En la Figura \ref{fig:carro} a) se observa un acercamiento a la zona de anclaje en el cabezal de la máquina. La salida de gases se inserta a presión entre pernos M5 anclados a placas de acero que se fijan al carro del riel lineal en X. Tal sector del calefactor es cubierto de un aislante cerámico (se omite en el modelo 3D), cuya función principal es el aislamiento eléctrico entre calefactor y máquina CNC, para que no se generen cortes por las fugas a tierra que podría presentar el calefactor a través de la armadura de la CNC. Adicionalmente, tal aislante disminuye las pérdidas térmicas y facilita el ajuste a presión del calefactor entre los pernos.
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.9\linewidth]{imgs/parte1.png}
-	\caption[Adaptaciones a la máquina CNC, ejes X y Z]{Adaptaciones a la máquina CNC, ejes X y Z. a) Modificación 1: Soporte y anclaje para el calefactor en X y Z, b) Modificación 2: soporte posterior para el calefactor.}
+	\includegraphics[width=0.9\linewidth]{imgs/calefzoom.png}
+	\caption[Adaptación a la máquina CNC para la fijación del calefactor]{Adaptación a la máquina CNC para la fijación del calefactor, a) vista isométrica y superior de la zona de anclaje al carro lineal del eje X, b) Vista isométrica del soporte posterior del calefactor.}
 	\label{fig:carro}
 \end{figure}
 
-\textbf{2)}Para confinar el flujo de gases y polvo, el espacio de trabajo se encierra 
-mediante un fuelle de silicona fabricado a medida. El material empleado es 
-silicona de alta temperatura (hasta \SI{290}{\celsius}) de la marca 
-Smooth-On, la cual combina resistencia térmica con alta elasticidad, 
-permitiendo el desplazamiento libre de la tobera sobre el sustrato sin 
+En la vista superior se observan piezas metálicas que permiten el soporte de un imán, con posición ajustable. Tal imán activa el sensor magnético de fin de carrera para el eje Z.
+
+Finalmente, en la imagen b) de la misma figura, se muestra la estructura de soporte posterior para el calefactor construida con perfiles de aluminio, la cual se apoya en rodamientos axiales descubiertos. Esta modificación evita que el peso del calefactor volteee a la máquina CNC.
+
+
+El espacio de trabajo original de la máquina CNC es reemplazado por un set de placas de acero y una protección de silicona (Figura \ref{fig:parte2}) para confinar el flujo de gases y polvo. El material empleado es 
+silicona de alta temperatura (hasta \SI{290}{\celsius}) de la marca Smooth-On, la cual combina resistencia térmica con alta elasticidad, permitiendo el desplazamiento libre de la tobera sobre el sustrato sin 
 comprometer el sellado del espacio.
-
-\textbf{3)} Sobre el espacio de trabajo se montan piezas circulares de acero, la primera fija al fuelle al eje B de rotación, mientras que la segunda, se fija encima de la primera pieza mediante separadores de bronce hexagonales y pernos. Como se observa en la Figura \ref{fig:parte2} la segunda pieza se transforma en la superficie de trabajo, los orificios permiten no solo la evacuación de polvo que no logra adherirse, sino que también sostiene al sustrato por vacío.
-
 
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.8\linewidth]{imgs/parte2.png}
-	\caption[Vista en corte de las adaptaciones en el espacio de trabajo]{Vista en corte de las adaptaciones en el espacio de trabajo.}
+	\includegraphics[width=1.0\linewidth]{imgs/silizoom.png}
+	\caption[Vistas isométricas para el espacio de trabajo el sistema CSAM]{Vistas isométricas para el espacio de trabajo el sistema CSAM.}
 	\label{fig:parte2}
 \end{figure}
 
-\textbf{4)} Los rieles lineales de la máquina CNC se protegen mediante 
-placas de aluminio compuesto fijadas a las partes móviles de la máquina, 
-previniendo el desgaste por polvo sobre los mecanismos de guía.
 
-\textbf{5)} En la salida del calefactor se instala una extensión tubular de bronce cuya 
-función es aumentar la distancia entre el cuerpo principal del calefactor y 
-la estructura de la máquina CNC, reduciendo así los efectos de transferencia 
-de calor por radiación. Esta extensión se ancla a la máquina mediante el 
-conjunto de soportes mostrado en la Figura~\ref{fig:carro}, sincronizando 
-sus movimientos con los ejes $X$ y $Z$. Esta modificación es opcional en función de los experimentos, alternativamente se puede montar el extremo del calefactor directamente en los soportes de acero en lugar de la extensión de bronce.
+Las placas de acero inferiores sujetan al fuelle de silicona en su lugar, y cuentan con un vaciado central para permitir la extracción de gases y polvo desde la parte posterior mediante un sistema de extracción a definir. 
 
-\textbf{6)} Desde uno de los pernos del anclaje al eje X se fija una pieza metálica que porta un imán permanente, cuya función es activar el sensor de fin de carrera del eje $Z$ en la posición de referencia.
+La placa perforada actúa de mesa de trabajo, de altura regulable mediante distintos separadores hexagonales de bronce. Las perforaciones no solamente permiten la evacuación del polvo y los gases, sino que se postula que también permita la fijación del sustrato por vacío.
 
 
 \subsection{Sistema de extracción}
@@ -302,7 +287,7 @@ de las condiciones superficiales.
 
 \subsection{Sistema final}
 
-El diagrama del sistema final se observa en la Figura \ref{esqumesis}. El eje A de la máquina debe posicionarse por defecto a 90° respecto a su referencia, de modo que el sustrato quede orientado normal al eje de la tobera. La máquina CNC se conecta mediante USB a un computador, a través del cual se carga y ejecuta el código G generado para cada trayectoria. 
+El diagrama del sistema final se observa en la Figura \ref{esqumesis}, la Figura (falta) muestra una fotografía del sistema real implementado. Como se observa, el eje A de la máquina debe posicionarse por defecto a 90° respecto a su referencia, de modo que el sustrato quede orientado normal al eje de la tobera. La máquina CNC se conecta mediante USB a un computador, a través del cual se carga y ejecuta el código G generado para cada trayectoria. 
 
 \begin{figure}[h!]
 	\centering
@@ -311,12 +296,15 @@ El diagrama del sistema final se observa en la Figura \ref{esqumesis}. El eje A 
 	\label{esqumesis}
 \end{figure}
 
-
 Este código G se escribe a través de programas específicos implementados en Python para cada experimento y estrategia o pieza a lograr, pues no se cuenta con un software CAM para el proceso.
 
 La máquina no dispone de un sistema de deflexión o bloqueo del jet, por lo que no es posible detener la proyección de partículas en los movimientos sin fabricar de las trayectorias, o durante la preparación del jet antes de fabricar.
 
-La máquina se aperna a una mesa, la cual se cierra con paneles de acrílico y una compuerta frontal abatible.
+Se observa que el movimiento del calefactor desplaza a la máquina CNC de lugar, por lo que se decide apernar la máquina a una armadura de perfiles de aluminio que a su vez se fija a la superficie de emplazamiento (una mesa). Por consecuencia, el perfil vertical de la estructura estabilizadora del calefactor aumenta su longitud respecto al diseño planteado en la Figura \ref{montfinal} para compensar.
+
+El sistema es encerrado mediante paneles de acrílico sostenidos en la mesa y en perfiles de aluminio con el objetivo de contener el polvo. La puerta delantera es abatible y el resto de paneles cuenta con espacios para el paso de mangueras y cables.
+
+El alimentador de polvos se conecta mediante una manguera de teflón de 4 mm de diámetro interior y adaptadores a un tubo de acero de 3 mm de diámetro interior, el cual se aperna en el extremo opuesto con rosca M5 macho a la perforación de la alimentación de la tobera.
 
 \subsection{Caracterización del espacio de trabajo}
 
@@ -350,6 +338,7 @@ La combinación de estos valores está sustancialmente determinada por la orient
 
 Por tal razón, no es sencillo imponer una limitación directa en este eje, su rango se explorará principalmente mediante experimentos de deposición oblicua, como se propone en los trabajos de Chepillo et al.~\cite{Chepillo2024} y Wu et al.~\cite{WU2025642}.
 
+
 \begin{comment}
 Es importante notar que en FA tridimensional se generan nuevas superficies al construir las paredes que definen un objeto. En un sistema cartesiano convencional, la deposición ocurre siempre sobre la cara superior de la pared en construcción, siguiendo un paradigma de fabricación estrictamente planar. Sin embargo, un sistema con mayor número de grados de libertad ofrece capacidades adicionales: permite depositar de manera oblicua o normal a las caras laterales de las paredes ya fabricadas (Figura~\ref{fig:deposicion_oblicua}), eliminando la necesidad de soportes. En este caso, el ángulo crítico se evalúa respecto a la cara lateral de la pared, lo cual resulta más favorable geométricamente que respecto a la cara superior. Este modo de deposición queda fuera del alcance de la presente investigación, ya que la protección de silicona restringe el acceso lateral a las paredes fabricadas.
 
@@ -376,6 +365,7 @@ Dado que no es factible la deposición completamente normal a las caras laterale
 \end{comment}
 
 La velocidad máxima de cada eje se verifica con el sistema completamente ensamblado, incluyendo todas las conexiones de polvo, gases y alimentación eléctrica. Durante estas pruebas no se detecta pérdida de pasos ni se registra el sonido característico de desincronización en ninguno de los ejes. Dado que el control de los motores paso a paso de la Pocket NC opera en lazo abierto la ausencia de estos indicadores constituye el criterio de validación disponible, por lo que se estima que las velocidades máximas nominales se mantienen bajo las condiciones de carga impuestas.
+
 
 \subsection{Resumen de parámetros operativos}
 
@@ -585,30 +575,80 @@ El número de Biot máximo es del orden de $10^{-3}$, muy inferior al criterio h
 
 El número de Knudsen máximo, ubicado al final de la divergencia, es de 0.002, cinco veces menor que el umbral de 0.01 definido anteriormente. Así, el gas puede tratarse como un medio continuo en torno a las partículas y las correcciones por rarefacción resultan despreciables. En el punto de estancamiento frente al sustrato, tras el choque, el Knudsen máximo (correspondiente a las partículas más pequeñas) es de aproximadamente 0.00078, también dentro del régimen continuo.
 
-El número de Stokes a la salida, calculado con la velocidad del gas en ese punto y tomando como longitud característica la distancia de separación completa de \SI{10}{mm}, está entre 789 y 1820 según el tamaño de partícula (de menor a mayor diámetro), es decir, casi tres órdenes de magnitud sobre la referencia unitaria. Esto indica que la inercia de las partículas domina y que su trayectoria no se ve afectada de forma significativa por el \textit{bow shock}. Los valores de la tabla corresponden a un barril de \SI{70}{mm}, más largo que el de \SI{50}{mm} de la tobera construida. Como en una tobera más corta la velocidad del gas a la salida es mayor, el número de Stokes aumenta, de modo que los valores tabulados constituyen el extremo inferior para la tobera real. Además, al emplear el $\tau_p$ de Stokes el método sobreestima la inercia de las partículas, ya que el arrastre real es mayor para $Re_p > 1$. Sin embargo, para alcanzar el rango $St \sim 1$ se requeriría una reducción de aproximadamente tres órdenes de magnitud, de modo que la conclusión se mantiene con holgura.
+El número de Stokes a la salida, calculado con la velocidad del gas en ese punto y tomando como longitud característica la distancia de separación completa de \SI{10}{mm}, está entre 789 y 1820 según el tamaño de partícula (de menor a mayor diámetro), es decir, casi tres órdenes de magnitud sobre la referencia unitaria. Esto indica que la inercia de las partículas domina y que su trayectoria no se ve afectada de forma significativa por el \textit{bow shock}.
+
+ Se debe considerar que los valores de la Tabla \ref{tab:valores_modelo} corresponden a un barril de \SI{70}{mm}, más largo que el de \SI{50}{mm} de la tobera construida. Como en una tobera más corta la velocidad del gas a la salida es mayor, el número de Stokes aumenta, de modo que los valores tabulados constituyen el extremo inferior para la tobera real. Además, al emplear el $\tau_p$ de Stokes el método sobreestima la inercia de las partículas, ya que el arrastre real es mayor para $Re_p > 1$. Sin embargo, para alcanzar el rango $St \sim 1$ se requeriría una reducción de aproximadamente tres órdenes de magnitud, de modo que la conclusión se mantiene con holgura.
 
 La razón de carga de partículas, $\phi \approx 0.005$, es muy inferior a la unidad. En consecuencia, el efecto de las partículas sobre el gas (transferencia de momentum y de energía) es despreciable, y es válida la hipótesis de acoplamiento unidireccional: el gas afecta a las partículas, pero no al revés.
 
 La razón entre los flujos másicos de gas portador y de proceso es $\psi = 0.05$, es decir, el portador aporta alrededor de un 5\% del flujo másico total. Aun siendo pequeña, su contribución se incluyó en el balance de masa, momentum y energía en el plano de inyección, dado que ingresa a menor temperatura que el gas de proceso. Para el caudal fijado nominalmente en el alimentador, su influencia sobre el estado del gas es acotada, como se observa en los gráficos.
 
 
-
-
-
-
 \subsubsection{Pruebas parciales de deposición}
 
-Se experimenta primero con la tobera corta, la cual no posee sección de barril. Se observan impactos en la superficie del sustrato que modifican su rugosidad, semejante a un arenado, pero no se logra una adhesión perceptible, por lo que se descarta esta tobera.
+Se experimenta primero con la tobera corta, la cual no posee sección de barril. Se observan impactos en la superficie del sustrato que modifican su rugosidad y aspecto, semejante a un arenado, pero no se logra una adhesión perceptible (Figura \ref{fig:arenad}) en todo el rango de parámetros de oepración, por lo que se descarta esta tobera.
 
-La segunda tobera (con barril de 50 mm) se ensaya en condiciones análogas, logrando deposición desde temperaturas cercanas a los 320° C y en presión manométrica cercana a 25 bares, como se observa en la (Figura con el spot). Se presume que la altura máxima alcanzada en el depósito es consecuencia del cambio en el ángulo de impacto, el cual se vuelve desfavorable y requiere mayor velocidad para asegurar la adhesión.
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/arenad.png}
+	\caption[Pruebas de deposición con tobera corta]{Pruebas de deposición con tobera corta, a) Fotografía del sustrato, b) Fotografía SEM.}
+	\label{fig:arenad}
+\end{figure}
 
-Además, la deposición no es estable, pues solamente se observa durante fracciones de segundo y no se logra generar trazos, pues el canal de alimentación tiende a taparse rapidamente. \textbf{fenómeno en estudio}
+La segunda tobera (con barril de 50 mm) se ensaya en condiciones análogas, logrando deposición desde temperaturas cercanas a los 320° C y en presión manométrica cercana a 25 bares, como se observa en la Figura \ref{fig:deposit}, sector superior de la imagen a). Se presume que la altura máxima alcanzada en el depósito es consecuencia del cambio en el ángulo de impacto, el cual se vuelve desfavorable y requiere mayor velocidad para asegurar la adhesión. Nótese como el diámetro aproximado del spot depositado es semejante al diámetro de salida de la tobera (3 mm).
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=1.0\linewidth]{imgs/deposit.png}
+	\caption[Pruebas de deposición con tobera larga]{Pruebas de deposición con tobera larga, a) Fotografía del sustrato, b) Fotografías SEM.}
+	\label{fig:deposit}
+\end{figure}
+
+En la misma imagen, vemos que también hay un incipiente spot de deposición en el sector inferior de a), y trazos sin deposición apreciable. Esta deposición no es estable, pues el canal de alimentación tiende a taparse rapidamente. El ensayo se detiene cuando se deja de observar el efecto de arenado en la superficie, que indica que ya no salen polvos. Adicionalmente, se observan circunferencias con acumulación de material en los bordes donde la tobera estuvo detenida tiempos largos. 
+
+
+\subsubsection{Análisis de taponamiento}
+
+ Aguas arriba del orificio de alimentación, la línea de transporte consta de un tubo de acero de $3\,\mathrm{mm}$ de diámetro interno y $100\,\mathrm{mm}$ de largo (se rosca sobre el orificio de alimentación con rosca M5), una manguera de $8\,\mathrm{mm}$ de diámetro interno y cerca de $30\,\mathrm{mm}$ de largo, un acople rápido y una manguera de PTFE de $4\,\mathrm{mm}$ de diámetro interno y $2\,\mathrm{m}$ de largo conectada al alimentador. Se observa en la Figura \ref{tubb} el tubo de alimnetación. Debe notarse que el flujo de polvo se puede controlar, mas no se puede medir actualmente.
+
+Las observaciones experimentales relevantes fueron las siguientes:
+
+\begin{enumerate}
+	\item La deposición ocurre solo durante fracciones de segundo y luego cesa, aunque la tobera se mantenga en operación. El depósito obtenido tuvo un diámetro cercano a $3\,\mathrm{mm}$ y una altura inferior a $0{,}5\,\mathrm{mm}$.
+	\item Mover la manguera o variar rápidamente el caudal de gas portador suele restablecer la deposición de forma transitoria.
+	\item Al finalizar el ensayo, al soltar el acople rápido sale polvo a presión en una cantidad semejante a 3 o 4 cc.
+	\item Al finalizar la mayoría de los ensayos no se observó polvo en el orificio de inyección ni en el extremo del tubo de $3\,\mathrm{mm}$. La situación opuesta sucede pero no de manera frecuente.
+\end{enumerate}
+
+De estas observaciones se desprende que el tapón no necesariamente sucede en la interfaz de alimentación, sino que podría darse aguas arriba. Las causas más probables se enumeran en la siguiente lista:
+
+\begin{enumerate}
+	\item \textbf{Ensanchamiento de la línea (4~mm a 8~mm) y acople rápido:} Para los caudales de operación (10-45 SLPM), la velocidad del gas en la manguera de $4\,\mathrm{mm}$ se estima en $9$--$12\,\mathrm{m/s}$ y en el tramo de $8\,\mathrm{mm}$ cae por un factor cercano a cuatro, hasta $2$--$3\,\mathrm{m/s}$. Este valor es probablemente inferior a la velocidad mínima de transporte de partículas de $45$--$70\,\mu\mathrm{m}$, lo que favorece su sedimentación. Además, el acople rápido podría tener estructuras internas que atrapan el polvo.
+	\item \textbf{Carga electrostática:} La combinación de teflón (PTFE), polvo de aluminio seco y nitrógeno seco es propensa a la electrificación por contacto, con adhesión del polvo a las paredes de la manguera. La liberación del polvo al mover la manguera es consistente con este mecanismo.
+	\item \textbf{Caudal de portador:} En el extremo inferior del rango (10 SLPM), la velocidad de transporte podría ser cercana al límite de fluidización, y las curvas y pendientes de la manguera de $2\,\mathrm{m}$ agravan la sedimentación.
+	\item \textbf{Margen de presión entre el portador y el flujo principal:} La presión en el alimentador es determinada por el flujo y el diámetro del orificio en condiciones supersónicas. Para flujos muy bajos, el diferencial de presión también podría serlo, luego cambios súbitos de presión (como separación del flujo) podrían invertir la dirección de flujo del portador.
+	\item \textbf{Masa de gas portador no despreciable:} El caudal másico de portador ($0{,}2$--$0{,}9\,\mathrm{g/s}$) representa entre $5$ y $22\%$ del caudal másico del flujo principal ($\approx 4{,}0\,\mathrm{g/s}$). Su inyección en un canal de $1{,}8\,\mathrm{mm}$ de diámetro con flujo supersónico perturba el campo de flujo local y eleva la presión en el punto de inyección, como se observa en la Figura \ref{fig:dpgp}
+	\item \textbf{Volumen muerto en la unión M5:} Existe una contracción de $3\,\mathrm{mm}$ a $1\,\mathrm{mm}$ (razón de áreas de 9), con posible holgura si es que la punta del tubo se no apoya en el fondo de la perforación con rosca hembra, donde puede acumularse polvo
+\end{enumerate}
+
+Se estima que los siguientes cambios deberían reducir la probabilidad de taponamiento:
+
+\begin{enumerate}
+	\item Reducir la longitud de la manguera de alimentación para reducir las pérdidas.
+	\item Conectar la manguera a tierra.
+	\item Conectar la manguera directamente al tubo de alimentación, o al menos, evitar el acople o aumentos de diámetro interior.
+	\item Verificar el ajuste entre las caras de las roscas M5 en la perforación de alimentación.
+	\item Ajustar el caudal para asegurar estrangulamiento en el orificio de alimentación, de tal manera estabilizar el proceso al desacoplarse del flujo aguas abajo.
+	\item Desplazar el orificio de alimentación ligeramente en dirección aguas abajo, reduciendo su impacto relativo al área de la divergencia, y disminuyendo la barrera de presión estática de entrada.
+\end{enumerate}
+
+El análisis anterior implica entonces cambios en el subsistema de alimentación, y adicionalmente, y en función de los gráficos obtenidos, un rediseño de la tobera.
+
+Una solución que no implica modificaciones en el hardware es cambiar el polvo a uno más fino (en torno a 20 o 30 micrones), lo cual disminuye directamente el riesgo de taponamiento, y además, alcanzaría mayor velocidad a la salida, no obstante, no se cuenta con tal recurso. 
 
 \subsubsection{Rediseño de toberas}
 
-El problema crítico para lograr la deposición estable está relacionado con el punto de inyección. Se plantea alejarlo de la garganta, en condiciones de presión estática más favorables (bajo la presión ambiental, y orificio en estrangulamiento) y con menor efecto en la divergente, o aumentar su diámetro, o utilizar partículas más pequeñas. Se toma la primera alternativa como parámetro de diseño, y la segunda como alternativa luego de las pruebas. La reducción de tamaño de las partículas es la solución más sencilla, pues no solo reduciría el riesgo de colapso del orificio de alimentación, sino que las velocidades de salida aumentarían considerablemente para tamaños en torno a los 30 $\mu$m (alcanzando 500 m/s en promedio), no obstante (no se en verdad, suena bien si es que es factible hacer la compra rapidamente).
-
-Se estima que una buena posición es a 16 mm de la garganta, donde la presión baja de la ambiental y el área de la divergencia aumenta (poner cifras). La inyección en este punto implica velocidades menores a la salida, como se observa en la Figura que aun no pongo. Las curvas de velocidad a lo largo de la sección de barril se vuelven asitóticas cercanas a los 400 m/s en promedio para los tamaños de partícula, lo cual se vuelve estable para un barril de 40 mm de largo. Se plantea una modificación en la tobera para acoplar por roscado barriles intercambiables, de tal manera poder experimentar con este parámetro y contrastar la tendencia de los cálculos con los experimentos reales.
+Se estima que una buena posición para la perforación de alimentación es a 12 mm de la garganta, donde la presión baja de la ambiental y se da la condición de estrangulamiento en el orificio de alimentación. La inyección en este punto implica velocidades menores a la salida, como se observa en la Figura que aun no pongo. Las curvas de velocidad a lo largo de la sección de barril se vuelven asintóticas cercanas a los 400 m/s en promedio para los tamaños de partícula, lo cual se vuelve estable para un barril de 40 mm de largo. Se plantea una modificación en la tobera para acoplar por roscado barriles intercambiables, de tal manera poder experimentar con este parámetro y contrastar la tendencia de los cálculos ideales con los experimentos reales.
 
 \section{Planificación de experimentos de una capa}
 

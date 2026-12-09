@@ -48,27 +48,28 @@
 \contentsline {subsubsection}{Dinámica del gas}{73}{section*.75}%
 \contentsline {subsubsection}{Dinámica de las partículas}{75}{section*.79}%
 \contentsline {subsubsection}{Pruebas parciales de deposición}{79}{section*.84}%
-\contentsline {subsubsection}{Rediseño de toberas}{79}{section*.85}%
-\contentsline {section}{\numberline {3.4}Planificación de experimentos de una capa}{80}{section.3.4}%
-\contentsline {subsection}{\numberline {3.4.1}Caracterización del PD}{80}{subsection.3.4.1}%
-\contentsline {subsection}{\numberline {3.4.2}Estrategia de deposición planar}{82}{subsection.3.4.2}%
-\contentsline {section}{\numberline {3.5}Planificación de experimentos multicapa}{86}{section.3.5}%
-\contentsline {subsection}{\numberline {3.5.1}Estrategias multicapa}{86}{subsection.3.5.1}%
-\contentsline {subsection}{\numberline {3.5.2}Geometrías 3D}{88}{subsection.3.5.2}%
-\contentsline {section}{\numberline {3.6}Medición de resultados}{89}{section.3.6}%
-\contentsline {subsection}{\numberline {3.6.1}Caracterización mecánica de probetas}{89}{subsection.3.6.1}%
-\contentsline {subsection}{\numberline {3.6.2}Caracterización de piezas tridimensionales}{91}{subsection.3.6.2}%
-\contentsline {subsection}{\numberline {3.6.3}Análisis de desempeño del proceso}{95}{subsection.3.6.3}%
-\contentsline {section}{\numberline {3.7}Resumen de experimentos}{95}{section.3.7}%
-\contentsline {chapter}{\numberline {4}Resultados y discusión}{96}{chapter.4}%
-\contentsline {section}{\numberline {4.1}Configuración de deposición estable}{96}{section.4.1}%
-\contentsline {section}{\numberline {4.2}Caracterización del perfil}{96}{section.4.2}%
-\contentsline {section}{\numberline {4.3}Estrategias de compensación}{96}{section.4.3}%
-\contentsline {section}{\numberline {4.4}Ensayos mecánicos}{96}{section.4.4}%
-\contentsline {section}{\numberline {4.5}Fidelidad geométrica}{96}{section.4.5}%
-\contentsline {section}{\numberline {4.6}Estructura de costos}{96}{section.4.6}%
-\contentsline {chapter}{\numberline {5}Conclusiones y trabajo futuro}{97}{chapter.5}%
-\contentsline {section}{\numberline {5.1}Conclusiones}{97}{section.5.1}%
-\contentsline {section}{\numberline {5.2}Trabajo futuro}{97}{section.5.2}%
-\contentsline {chapter}{\numberline {}Bibliograf\'ia}{103}{chapter*.96}%
-\contentsline {chapter}{Ap\'{e}ndice \numberline {A}Anexo}{104}{Appendix.1.Alph1}%
+\contentsline {subsubsection}{Análisis de taponamiento}{80}{section*.87}%
+\contentsline {subsubsection}{Rediseño de toberas}{82}{section*.88}%
+\contentsline {section}{\numberline {3.4}Planificación de experimentos de una capa}{82}{section.3.4}%
+\contentsline {subsection}{\numberline {3.4.1}Caracterización del PD}{82}{subsection.3.4.1}%
+\contentsline {subsection}{\numberline {3.4.2}Estrategia de deposición planar}{85}{subsection.3.4.2}%
+\contentsline {section}{\numberline {3.5}Planificación de experimentos multicapa}{88}{section.3.5}%
+\contentsline {subsection}{\numberline {3.5.1}Estrategias multicapa}{88}{subsection.3.5.1}%
+\contentsline {subsection}{\numberline {3.5.2}Geometrías 3D}{90}{subsection.3.5.2}%
+\contentsline {section}{\numberline {3.6}Medición de resultados}{91}{section.3.6}%
+\contentsline {subsection}{\numberline {3.6.1}Caracterización mecánica de probetas}{91}{subsection.3.6.1}%
+\contentsline {subsection}{\numberline {3.6.2}Caracterización de piezas tridimensionales}{93}{subsection.3.6.2}%
+\contentsline {subsection}{\numberline {3.6.3}Análisis de desempeño del proceso}{97}{subsection.3.6.3}%
+\contentsline {section}{\numberline {3.7}Resumen de experimentos}{97}{section.3.7}%
+\contentsline {chapter}{\numberline {4}Resultados y discusión}{98}{chapter.4}%
+\contentsline {section}{\numberline {4.1}Configuración de deposición estable}{98}{section.4.1}%
+\contentsline {section}{\numberline {4.2}Caracterización del perfil}{98}{section.4.2}%
+\contentsline {section}{\numberline {4.3}Estrategias de compensación}{98}{section.4.3}%
+\contentsline {section}{\numberline {4.4}Ensayos mecánicos}{98}{section.4.4}%
+\contentsline {section}{\numberline {4.5}Fidelidad geométrica}{98}{section.4.5}%
+\contentsline {section}{\numberline {4.6}Estructura de costos}{98}{section.4.6}%
+\contentsline {chapter}{\numberline {5}Conclusiones y trabajo futuro}{99}{chapter.5}%
+\contentsline {section}{\numberline {5.1}Conclusiones}{99}{section.5.1}%
+\contentsline {section}{\numberline {5.2}Trabajo futuro}{99}{section.5.2}%
+\contentsline {chapter}{\numberline {}Bibliograf\'ia}{105}{chapter*.99}%
+\contentsline {chapter}{Ap\'{e}ndice \numberline {A}Anexo}{106}{Appendix.1.Alph1}%

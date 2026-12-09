@@ -43,14 +43,14 @@ class Config:
     S_mu: float = 107.0                # K
 
     # --- Condiciones de operación ---
-    p0_man: float = 35e5               # Pa, presión de estancamiento MANOMÉTRICA
+    p0_man: float = 32e5               # Pa, presión de estancamiento MANOMÉTRICA
     T0_C: float = 340.0                # °C, temperatura de estancamiento
     altitud: float = 570.0             # m (Santiago); p_atm por atmósfera estándar
     p_atm_override: float | None = None  # Pa; si se define, reemplaza a la ISA
 
     # --- Geometría ---
     D_t: float = 1.0e-3                # m, diámetro de garganta
-    D_e: float = 3.0e-3                # m, diámetro de salida del divergente (= barril)
+    D_e: float = 2.5e-3                # m, diámetro de salida del divergente (= barril)
     L_div: float = 20e-3               # m, largo del divergente cónico
     L_barril: float = 70e-3            # m, largo del barril (0 = sin barril)
     Cd: float = 1.0                    # coef. de descarga de la garganta (solo afecta al flujo másico)
