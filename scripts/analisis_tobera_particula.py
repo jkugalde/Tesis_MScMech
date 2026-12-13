@@ -51,11 +51,11 @@ from analisis_gas_tobera import (Config, R_UNIV, area_ratio, mach_supersonico,
 class ConfigP(Config):
     # --- Gas portador ---
     Tc_C: float = 25.0                 # °C, temperatura de estancamiento del portador
-    theta_deg: float = 90            # ° respecto del eje (90 = perpendicular)
+    theta_deg: float = 90         # ° respecto del eje (90 = perpendicular)
     D_o: float = 1.0e-3                # m, diámetro del orificio de inyección
     Cd_o: float = 0.8                  # coef. de descarga del orificio
     modo_portador: str = "caudal"      # "caudal" (mc dado) | "presion" (p0c dada)
-    mc_Lmin: float = 10              # L/min normales (0 °C, 1 atm) [modo caudal]
+    mc_Lmin: float = 15             # L/min normales (0 °C, 1 atm) [modo caudal]
     p0c_man: float = 2.5e5               # Pa manométrica [modo presión]
     p0c_max_man: float = 10e5          # Pa manométrica, máximo del alimentador
 
@@ -64,7 +64,7 @@ class ConfigP(Config):
     rho_p: float = 2700.0              # kg/m3
     c_s: float = 900.0                 # J/(kg K)
     k_p: float = 237.0                 # W/(m K) (solo para el número de Biot)
-    mdot_p_gmin: float = 1.0         # g/min (para phi y chequeos)
+    mdot_p_gmin: float = 8.6         # g/min (para phi y chequeos)
     Vp0: float | None = None           # m/s; None -> V_c cos(theta)
     Tp0_C: float | None = None         # °C;  None -> Tc
     Pr: float = 0.71

@@ -36,21 +36,28 @@ R_UNIV = 8.314462618  # J/(mol K)
 @dataclass
 class Config:
     # --- Gas propulsor (N2) ---
+    
     gamma: float = 1.4
     M_mol: float = 28.0134e-3          # kg/mol
     mu_ref: float = 1.663e-5           # Pa s  (Sutherland, N2)
     T_ref_mu: float = 273.0            # K
     S_mu: float = 107.0                # K
-
+    """
+    gamma: float = 1.667
+    M_mol: float = 4.0026e-3           # kg/mol
+    mu_ref: float = 1.87e-5            # Pa s  (Sutherland, He)
+    T_ref_mu: float = 273.0            # K
+    S_mu: float = 79.4                 # K
+    """
     # --- Condiciones de operación ---
-    p0_man: float = 32e5               # Pa, presión de estancamiento MANOMÉTRICA
+    p0_man: float = 30e5               # Pa, presión de estancamiento MANOMÉTRICA
     T0_C: float = 340.0                # °C, temperatura de estancamiento
     altitud: float = 570.0             # m (Santiago); p_atm por atmósfera estándar
     p_atm_override: float | None = None  # Pa; si se define, reemplaza a la ISA
 
     # --- Geometría ---
     D_t: float = 1.0e-3                # m, diámetro de garganta
-    D_e: float = 2.5e-3                # m, diámetro de salida del divergente (= barril)
+    D_e: float = 3.0e-3                # m, diámetro de salida del divergente (= barril)
     L_div: float = 20e-3               # m, largo del divergente cónico
     L_barril: float = 70e-3            # m, largo del barril (0 = sin barril)
     Cd: float = 1.0                    # coef. de descarga de la garganta (solo afecta al flujo másico)

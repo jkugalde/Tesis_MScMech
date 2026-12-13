@@ -90,7 +90,22 @@ El alimentador de polvos utilizado es un modelo PF-SB-2855 de marca \textit{Meta
 	\label{fig:alim}
 \end{figure}
 
-La alimentación por disco rotatorio no permite conocer directamente el flujo másico de polvo transportado hacia el sistema, pues se controlan las RPM del disco y no una medida de volumen ni masa. El flujo debe ser medido experimentalmente en varios puntos para generar una curva de referencia.
+La alimentación por disco rotatorio perforado no permite conocer directamente el flujo másico de polvo transportado hacia el sistema, pues se controlan las RPM del disco y no una medida de volumen ni masa. El flujo debe ser medido experimentalmente en varios puntos para generar una curva de referencia, no obstante, la siguiente estimación se puede usar como referencia:
+
+\begin{equation}
+	\dot{m}=\rho_{a}N n v_{p} 
+	\label{polvoflow}
+\end{equation}
+
+donde $\dot{m}$ es el flujo másico en gramos por minuto, $N$ las RPM, $n$ el número de perforaciones, $v_{p}$ el volumen de cada perforación, y $\rho_{a}$ la densidad aparente del polvo. Tal estimación corresponde a un máximo teórico considerando que no es posible asegurar que se llenen efectivamente los orificios, por fenómenos de cohesión o falta de fluidización. Un factor que podría incrementar el rendimiento másico es la compactación del polvo, por fenómenos como la vibración, no obstante, se considera poco probable.
+
+Para estos experimientos se decide utilizar el disco disponible de agujeros más pequeños y de mayor número, para evitar un flujo pulsante a bajas revoluciones. Tal disco posee $n=320$ perforaciones, de diámetro 3.5 mm, y profundidad 5 mm, de tal forma:
+
+
+\begin{equation}
+	 v_{p}=0.25\times \pi\times  3.5 \times 5 = 13.7 = 0.0137\, \mathrm{cm^{3}}
+\end{equation}
+
 
 
 \subsubsection{Microtoberas}
@@ -233,7 +248,7 @@ Tabla~\ref{tab:polvo_cpti}. Las características de un depósito estándar se ob
 		Morfología & Esférico \\
 		Distribución granulométrica & $-75{+}45~\mu$m \\
 		Temperatura de fusión & \SI{660}{\celsius} \\
-		Densidad aparente & 1{,}3 $\mathrm{g/cm^{3}}$ \\
+		Densidad aparente $\rho_{a}$ & 1{,}3 $\mathrm{g/cm^{3}}$ \\
 		\hline
 	\end{tabular}
 \end{table}
@@ -287,14 +302,22 @@ de las condiciones superficiales.
 
 \subsection{Sistema final}
 
-El diagrama del sistema final se observa en la Figura \ref{esqumesis}, la Figura (falta) muestra una fotografía del sistema real implementado. Como se observa, el eje A de la máquina debe posicionarse por defecto a 90° respecto a su referencia, de modo que el sustrato quede orientado normal al eje de la tobera. La máquina CNC se conecta mediante USB a un computador, a través del cual se carga y ejecuta el código G generado para cada trayectoria. 
+El diagrama del sistema final se observa en la Figura \ref{esqumesis}, la Figura \ref{esquemsysreal} muestra una fotografía del sistema real implementado. Como se observa, el eje A de la máquina debe posicionarse por defecto a 90° respecto a su referencia, de modo que el sustrato quede orientado normal al eje de la tobera. La máquina CNC se conecta mediante USB a un computador, a través del cual se carga y ejecuta el código G generado para cada trayectoria. 
 
 \begin{figure}[h!]
 	\centering
-	\includegraphics[width=0.9\linewidth]{imgs/diagsys.pdf}
+	\includegraphics[width=0.8\linewidth]{imgs/diagsys.pdf}
 	\caption[Diagrama del sistema de CS implementado]{Diagrama del sistema de CS implementado.}
 	\label{esqumesis}
 \end{figure}
+
+\begin{figure}[h!]
+	\centering
+	\includegraphics[width=0.9\linewidth]{imgs/systema.png}
+	\caption[Fotografías del sistema de CS implementado]{Fotografías del sistema de CS implementado, a) Vista del sistema encapsulado en cámara de acrílico con ventanilla frontal levantada, b) acercamiento a la zona de trabajo, c) Tubo de alimentación.}
+	\label{esqumesisreal}
+\end{figure}
+
 
 Este código G se escribe a través de programas específicos implementados en Python para cada experimento y estrategia o pieza a lograr, pues no se cuenta con un software CAM para el proceso.
 
@@ -377,16 +400,17 @@ El rango de presiones y temperaturas se obtuvieron mediante pruebas sin polvo. E
 	\centering
 	\caption[Parámetros operativos del sistema de CS implementado y sus rangos de operación]{Parámetros operativos del sistema de CS implementado y sus rangos de operación. La distancia máxima de standoff real dependerá de la altura de ensamble de la cama, la cual es ajustable.}
 	\label{tab:parametros}
-	\begin{tabular}{clcc}
+	\begin{tabular}{clc}
 		\hline
-		Símbolo & Parámetro & Mínimo & Máximo \\
+		Símbolo & Parámetro & Máximo \\
 		\hline
-		$T_0$       & Temperatura de estancamiento [°C]   & 25 & 340 \\
-		$p_0$       & Presión de estancamiento [bar]      & 0   & 35   \\
-		$p_{p}$     & Presión de alimentación [bar] & 0 & 10\\
-		$\theta$    & Ángulo de deposición [°]            & -  & 90  \\
-		$v_f$       & Velocidad de avance [mm/min]          & 0 & 1524 \\
-		$d_s^{*}$       & Distancia de standoff [mm]          & 0 & 50 \\
+		$T_0$       & Temperatura de estancamiento [°C]   &  340 \\
+		$p_0$       & Presión de estancamiento [bar]      &  35   \\
+		$p_{p}$     & Presión de alimentación [bar] & 10\\
+		$\theta$    & Ángulo de deposición [°]            &  90  \\
+		$v_f$       & Velocidad de avance [mm/min]          &  1524 \\
+		$d_s^{*}$       & Distancia de standoff [mm]          &  50 \\
+		$Q_{N2}$ & Flujo de portador &  32 SLPM \\
 		\hline
 	\end{tabular}
 \end{table}
@@ -502,7 +526,13 @@ Adicionalmente, se realiza un barrido para diferentes rugosidades expuesto en la
 
 \subsubsection{Dinámica de las partículas}
 
-Se utilizan las ecuaciones de la sección 2.1.3 para la estimación unidimensional del comportamiento de la mezcla de gases y partículas, obteniendo el set de gráficos de la Figura \ref{fig:dpgp}. Se observa un punto de discontinuidad en cada gráfico producto de la inyección del gas portador. La Tabla \ref{tab:parametros_modelo} contiene los parámetros de entrada más relevantes y/o que no han sido especificados hasta ahora utilizados en los cálculos. Se toma un valor para el flujo másico de polvos de 1.5 gramos por minutos de manera arbitraria [MEDIR EL DISCO].
+Se utilizan las ecuaciones de la sección 2.1.3 para la estimación unidimensional del comportamiento de la mezcla de gases y partículas, obteniendo el set de gráficos de la Figura \ref{fig:dpgp}. Se observa un punto de discontinuidad en cada gráfico producto de la inyección del gas portador. La Tabla \ref{tab:parametros_modelo} contiene los parámetros de entrada más relevantes y/o que no han sido especificados hasta ahora utilizados en los cálculos. Se toma un valor referencial para el flujo másico de polvo fijando las RPM en 1.5, lo cual corresponde a (usando la ecuación \ref{polvoflow}):
+
+\begin{equation}
+	\dot{m}= 1.3 \times 1.5 \times 320 \times 0.0137   = 8.55\,\mathrm{g/min} 
+\end{equation}
+
+Tal valor es una estimación, pues el llenado completo de los orificios manteniendo la densidad aparente indicada por el proveedor de polvos está sujeta a la fluidización de estos y fenómenos cohesivos, entre otros factores.
 
 \begin{table}[htbp]
 	\centering
@@ -519,7 +549,7 @@ Se utilizan las ecuaciones de la sección 2.1.3 para la estimación unidimension
 		Densidad bulk & $\rho_p$ & \SI{2700}{kg.m^{-3}}  \\
 		Calor específico & $c_s$ & \SI{900}{J.kg^{-1}.K^{-1}} \\
 		Conductividad térmica & $k_p$ & \SI{237}{W.m^{-1}.K^{-1}}  \\
-		Flujo másico de polvo & $\dot m_p$ & \SI{1.5}{g.min^{-1}} \\
+		Flujo másico de polvo & $\dot m_p$ & \SI{8.6}{g.min^{-1}} \\
 	    Flujo másico de portador & $\dot m_c$ & \SI{0.2}{g.s^{-1}}\\
 		\bottomrule
 	\end{tabular}
@@ -535,7 +565,7 @@ Se utiliza el modelo de Henderson para el cálculo de arrastre, se usan 3 diáme
 	\label{fig:dpgp}
 \end{figure}
 
-Debe notarse que, para estas condiciones ideales, las partículas no alcanzarían nominalmente las velocidades críticas más citadas para el aluminio según se observa en la Figura \ref{fig:dpgp}. Debe tomarse en cuenta que el polvo utilizado se encuentra en el rango grueso para el estándar del CS convencional de acuerdo a la Tabla \ref{tab:tamanos_cs}, por lo que resulta más difícil arrastrar las partículas. No obstante, estas requieren una menor velocidad crítica para adherirse, ya que su mayor inercia les permite atravesar el \textit{bow shock} con menor desaceleración, además, su menor relación superficie-volumen reduce la fracción de óxido superficial que debe ser fracturada durante el impacto. 
+Debe notarse que, para estas condiciones ideales, las partículas no alcanzarían nominalmente las velocidades críticas más citadas para el aluminio según se observa en la Figura \ref{fig:dpgp}. Tómese en cuenta que el polvo utilizado se encuentra en el rango grueso para el estándar del CS convencional de acuerdo a la Tabla \ref{tab:tamanos_cs}, por lo que resulta más difícil arrastrar las partículas. No obstante, estas requieren una menor velocidad crítica para adherirse, ya que su mayor inercia les permite atravesar el \textit{bow shock} con menor desaceleración, además, su menor relación superficie-volumen reduce la fracción de óxido superficial que debe ser fracturada durante el impacto. 
 
 A esto se suma que las partículas de mayor tamaño conservan mejor la energía térmica adquirida en el flujo, y que en el impacto se favorece la localización del calentamiento por deformación y la inestabilidad de corte adiabática en la interfaz, lo que facilita la unión metalúrgica a velocidades menores. Por ello, los valores de la literatura, obtenidos en general para polvos más finos, deben interpretarse como referenciales y no como un umbral estricto para este caso. Por otro lado, se observa que la temperatura de las partículas no varía de manera apreciable, en parte por su tamaño, y además, por el breve tiempo de residencia.
 
@@ -565,7 +595,7 @@ En la Tabla \ref{tab:valores_modelo} se resumen las variables más influyentes c
 		Camino libre medio & $\lambda$ &  \SI{35}{\nano\metre}  \\
 		Número máximo de Knusses & Kn & 0.002 \\
 		Tiempo de residencia promedio & $t$ &  \SI{200}{\micro\metre}  \\
-		Carga de partículas &	$\phi$ & 0.0053 \\
+		Carga de partículas &	$\phi$ & 0.034 \\
 		Razón de flujos másicos & $\psi$ & 0.05 \\ 
 		\bottomrule
 	\end{tabular}
@@ -579,7 +609,7 @@ El número de Stokes a la salida, calculado con la velocidad del gas en ese punt
 
  Se debe considerar que los valores de la Tabla \ref{tab:valores_modelo} corresponden a un barril de \SI{70}{mm}, más largo que el de \SI{50}{mm} de la tobera construida. Como en una tobera más corta la velocidad del gas a la salida es mayor, el número de Stokes aumenta, de modo que los valores tabulados constituyen el extremo inferior para la tobera real. Además, al emplear el $\tau_p$ de Stokes el método sobreestima la inercia de las partículas, ya que el arrastre real es mayor para $Re_p > 1$. Sin embargo, para alcanzar el rango $St \sim 1$ se requeriría una reducción de aproximadamente tres órdenes de magnitud, de modo que la conclusión se mantiene con holgura.
 
-La razón de carga de partículas, $\phi \approx 0.005$, es muy inferior a la unidad. En consecuencia, el efecto de las partículas sobre el gas (transferencia de momentum y de energía) es despreciable, y es válida la hipótesis de acoplamiento unidireccional: el gas afecta a las partículas, pero no al revés.
+La razón de carga de partículas, $\phi \approx 0.035$, es bastante inferior a la unidad. En consecuencia, el efecto de las partículas sobre el gas (transferencia de momentum y de energía) es despreciable, y es válida la hipótesis de acoplamiento unidireccional: el gas afecta a las partículas, pero no al revés.
 
 La razón entre los flujos másicos de gas portador y de proceso es $\psi = 0.05$, es decir, el portador aporta alrededor de un 5\% del flujo másico total. Aun siendo pequeña, su contribución se incluyó en el balance de masa, momentum y energía en el plano de inyección, dado que ingresa a menor temperatura que el gas de proceso. Para el caudal fijado nominalmente en el alimentador, su influencia sobre el estado del gas es acotada, como se observa en los gráficos.
 
@@ -609,7 +639,11 @@ En la misma imagen, vemos que también hay un incipiente spot de deposición en 
 
 \subsubsection{Análisis de taponamiento}
 
- Aguas arriba del orificio de alimentación, la línea de transporte consta de un tubo de acero de $3\,\mathrm{mm}$ de diámetro interno y $100\,\mathrm{mm}$ de largo (se rosca sobre el orificio de alimentación con rosca M5), una manguera de $8\,\mathrm{mm}$ de diámetro interno y cerca de $30\,\mathrm{mm}$ de largo, un acople rápido y una manguera de PTFE de $4\,\mathrm{mm}$ de diámetro interno y $2\,\mathrm{m}$ de largo conectada al alimentador. Se observa en la Figura \ref{tubb} el tubo de alimnetación. Debe notarse que el flujo de polvo se puede controlar, mas no se puede medir actualmente.
+Considerando un tamaño máximo de partícula de \SI{70}{\micro\meter}, la razón entre el diámetro del orificio de alimentación y dicho tamaño corresponde a un factor de entre 14 y 15. Este valor se encuentra por encima del rango típicamente asociado al bloqueo mecánico por una o pocas partículas, por lo que el taponamiento puramente geométrico es improbable. Sin embargo, la razón no es suficientemente grande como para despreciar el puenteo cohesivo, es decir, la formación de arcos estabilizados por fuerzas de adhesión, humedad o electrostática entre partículas y con la pared, fenómeno que se ve favorecido en polvos finos y en ausencia de un diámetro de orificio muy superior al de partícula.
+
+El volumen de un orificio del disco alimentador es de \SI{0.00137}{cc} (\SI{1.37}{\milli\meter\cubed}). Para una partícula esférica de \SI{70}{\micro\meter}, de volumen aproximado $1.8\times10^{-4}\,\si{\milli\meter\cubed}$, esto implica que en cada orificio caben del orden de $5\times10^{3}$ partículas (considerando una fracción de empaquetamiento de 0.6 por la geometría esférica), y hasta $7.6\times10^{3}$ en el límite de ocupación total. Este valor constituye una cota inferior, pues la distribución real incluye partículas de menor diámetro y, por lo tanto, una mayor cantidad por orificio. En consecuencia, el paso de un orificio por la zona de descarga libera, de forma casi instantánea, varios miles de partículas hacia la línea de transporte, las cuales son arrastradas a alta velocidad por el gas portador. Esto genera un pulso local de carga másica superior al valor promedio $\phi$, y una mayor probabilidad de contacto partícula-pared y partícula-partícula en el tramo inicial de la manguera, lo que favorece la acumulación de polvo por adhesión y tribocarga.
+
+ Aguas arriba del orificio de alimentación, la línea de transporte consta de un tubo de acero de $3\,\mathrm{mm}$ de diámetro interno y $100\,\mathrm{mm}$ de largo (se rosca sobre el orificio de alimentación con rosca M5), una manguera de $8\,\mathrm{mm}$ de diámetro interno y cerca de $30\,\mathrm{mm}$ de largo, un acople rápido y una manguera de PTFE de $4\,\mathrm{mm}$ de diámetro interno y $2\,\mathrm{m}$ de largo conectada al alimentador. Se observa en la Figura \ref{tubb} el tubo de alimentación. Debe notarse que el flujo de polvo se puede controlar, mas no se puede medir actualmente.
 
 Las observaciones experimentales relevantes fueron las siguientes:
 
@@ -635,7 +669,6 @@ Se estima que los siguientes cambios deberían reducir la probabilidad de tapona
 
 \begin{enumerate}
 	\item Reducir la longitud de la manguera de alimentación para reducir las pérdidas.
-	\item Conectar la manguera a tierra.
 	\item Conectar la manguera directamente al tubo de alimentación, o al menos, evitar el acople o aumentos de diámetro interior.
 	\item Verificar el ajuste entre las caras de las roscas M5 en la perforación de alimentación.
 	\item Ajustar el caudal para asegurar estrangulamiento en el orificio de alimentación, de tal manera estabilizar el proceso al desacoplarse del flujo aguas abajo.
